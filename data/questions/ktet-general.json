@@ -1,0 +1,214 @@
+[
+  {
+    "id": "KTET-CDP-0001",
+    "exams": ["ktet"],
+    "papers": ["cat-1", "cat-2", "cat-3", "cat-4"],
+    "subject": "cdp",
+    "topic": { "en": "Cognitive Development (Piaget)", "ml": "വൈജ്ഞാനിക വികസനം (പിയാഷെ)" },
+    "difficulty": "easy",
+    "answer": "B",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "According to Jean Piaget, during which stage of cognitive development do children typically develop the concept of 'Conservation'?",
+      "options": ["Pre-operational stage", "Concrete operational stage", "Sensorimotor stage", "Formal operational stage"],
+      "hint": "This stage spans roughly from 7 to 11 years of age.",
+      "explanation": "In Piaget's Concrete Operational stage (approx. 7–11 years), children understand conservation — the idea that quantity remains the same despite changes in shape or container appearance."
+    },
+    "ml": {
+      "question": "ജീൻ പിയാഷെയുടെ വൈജ്ഞാനിക വികസന സിദ്ധാന്തപ്രകാരം കുട്ടികളിൽ 'സംരക്ഷണ ബോധം' (Conservation) രൂപപ്പെടുന്ന ഘട്ടം ഏതാണ്?",
+      "options": ["പ്രീ-ഓപ്പറേഷണൽ ഘട്ടം", "മൂർത്ത ക്രിയാത്മക ഘട്ടം (Concrete Operational)", "ഇന്ദ്രിയചാലക ഘട്ടം", "ഔപചാരിക ക്രിയാത്മക ഘട്ടം"],
+      "hint": "ഏകദേശം 7 മുതൽ 11 വയസ്സുവരെയുള്ള പ്രായമാണ് ഈ ഘട്ടം.",
+      "explanation": "മൂർത്ത ക്രിയാത്മക ഘട്ടത്തിലാണ് (7–11 വയസ്സ്) ആകൃതി മാറിയാലും വസ്തുവിന്റെ അളവ് മാറുന്നില്ല എന്ന സംരക്ഷണ ബോധം (Conservation) കുട്ടികൾക്ക് കൈവരുന്നത്."
+    }
+  },
+  {
+    "id": "KTET-CDP-0002",
+    "exams": ["ktet"],
+    "papers": ["cat-1", "cat-2", "cat-3", "cat-4"],
+    "subject": "cdp",
+    "topic": { "en": "Social Constructivism (Vygotsky)", "ml": "സാമൂഹിക ജ്ഞാനനിർമ്മിതിവാദം (വൈഗോട്സ്കി)" },
+    "difficulty": "easy",
+    "answer": "C",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "In Lev Vygotsky's theory, the temporary support provided by a teacher or more knowledgeable peer that is gradually withdrawn as the learner becomes independent is called:",
+      "options": ["Assimilation", "Conditioning", "Scaffolding", "Equilibration"],
+      "hint": "The term is borrowed from construction support structures.",
+      "explanation": "Scaffolding refers to guided, temporary support offered within the learner's Zone of Proximal Development (ZPD) until the learner can perform the task independently."
+    },
+    "ml": {
+      "question": "ലെവ് വൈഗോട്സ്കിയുടെ സിദ്ധാന്തത്തിൽ, കുട്ടി സ്വയം പഠിക്കാൻ പ്രാപ്തനാകുന്നതുവരെ അധ്യാപകനോ മുതിർന്നവരോ നൽകുന്ന താൽക്കാലിക സഹായത്തെ എന്തു വിളിക്കുന്നു?",
+      "options": ["സ്വാംശീകരണം (Assimilation)", "അനുബന്ധനം (Conditioning)", "സ്കാഫോൾഡിംഗ് (Scaffolding)", "സന്തുലനം (Equilibration)"],
+      "hint": "കെട്ടിട നിർമ്മാണത്തിന് ഉപയോഗിക്കുന്ന താൽക്കാലിക താങ്ങിന്റെ പേരിൽ നിന്നാണ് ഈ പദം വന്നത്.",
+      "explanation": "കുട്ടിയുടെ വികസന സാമീപ്യ മേഖലയിൽ (ZPD) നൽകുന്ന താൽക്കാലിക പിന്തുണയെയാണ് സ്കാഫോൾഡിംഗ് (Scaffolding) എന്ന് പറയുന്നത്."
+    }
+  },
+  {
+    "id": "KTET-IE-0003",
+    "exams": ["ktet", "kerala-set"],
+    "papers": ["cat-1", "cat-2", "cat-3", "cat-4", "paper-1"],
+    "subject": "inclusive-education",
+    "topic": { "en": "Inclusive Education & RPwD Act 2016", "ml": "ഉൾച്ചേർക്കൽ വിദ്യാഭ്യാസവും RPwD നിയമവും" },
+    "difficulty": "medium",
+    "answer": "D",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "How many specified disabilities are recognised under the Rights of Persons with Disabilities (RPwD) Act, 2016 in India?",
+      "options": ["7", "14", "18", "21"],
+      "hint": "It expanded the earlier list of 7 disabilities from the 1995 Act to three times that number.",
+      "explanation": "The RPwD Act, 2016 increased the number of recognised disabilities from 7 (under the 1995 Act) to 21, including blindness, low vision, specific learning disabilities, autism spectrum disorder, and others."
+    },
+    "ml": {
+      "question": "ഇന്ത്യയിലെ Rights of Persons with Disabilities (RPwD) Act, 2016 പ്രകാരം എത്ര തരം ഭിന്നശേഷി വിഭാഗങ്ങളാണ് ഔദ്യോഗികമായി അംഗീകരിച്ചിട്ടുള്ളത്?",
+      "options": ["7", "14", "18", "21"],
+      "hint": "1995-ലെ നിയമത്തിലുണ്ടായിരുന്ന 7 വിഭാഗങ്ങളുടെ മൂന്നിരട്ടിയായി ഇത് ഉയർത്തി.",
+      "explanation": "2016-ലെ RPwD നിയമം അംഗീകൃത ഭിന്നശേഷി വിഭാഗങ്ങളുടെ എണ്ണം 7-ൽ നിന്ന് 21 ആയി ഉയർത്തി."
+    }
+  },
+  {
+    "id": "KTET-PSY-0004",
+    "exams": ["ktet"],
+    "papers": ["cat-2", "cat-3", "cat-4"],
+    "subject": "ed-psychology",
+    "topic": { "en": "Adolescent Psychology", "ml": "കൗമാര മനഃശാസ്ത്രം" },
+    "difficulty": "easy",
+    "answer": "A",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "Who described adolescence as a period of 'Storm and Stress'?",
+      "options": ["G. Stanley Hall", "Erik Erikson", "Howard Gardner", "B. F. Skinner"],
+      "hint": "He is widely regarded as the pioneer of adolescent psychology.",
+      "explanation": "G. Stanley Hall famously characterised adolescence as a period of 'Storm and Stress' due to rapid biological, emotional, and social transitions."
+    },
+    "ml": {
+      "question": "കൗമാരത്തെ 'കൊടുങ്കാറ്റിന്റെയും സമ്മർദ്ദത്തിന്റെയും കാലഘട്ടം' (Storm and Stress) എന്ന് വിശേഷിപ്പിച്ച മനഃശാസ്ത്രജ്ഞൻ ആരാണ്?",
+      "options": ["ജി. സ്റ്റാൻലി ഹാൾ", "എറിക് എറിക്സൺ", "ഹോവാർഡ് ഗാർഡ്നർ", "ബി. എഫ്. സ്കിന്നർ"],
+      "hint": "കൗമാര മനഃശാസ്ത്രത്തിന്റെ പിതാവായി അറിയപ്പെടുന്ന വ്യക്തിയാണ് ഇദ്ദേഹം.",
+      "explanation": "ശാരീരികവും വൈകാരികവുമായ വലിയ മാറ്റങ്ങൾ നടക്കുന്നതിനാൽ ജി. സ്റ്റാൻലി ഹാൾ കൗമാരത്തെ 'Storm and Stress' കാലഘട്ടം എന്ന് വിശേഷിപ്പിച്ചു."
+    }
+  },
+  {
+    "id": "KTET-TM-0005",
+    "exams": ["ktet"],
+    "papers": ["cat-1", "cat-2", "cat-3", "cat-4"],
+    "subject": "teaching-methodology",
+    "topic": { "en": "Assessment & Evaluation", "ml": "വിലയിരുത്തലും മൂല്യനിർണ്ണയവും" },
+    "difficulty": "medium",
+    "answer": "B",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "Which type of assessment is primarily conducted during the learning process to provide ongoing feedback and improve instruction?",
+      "options": ["Summative Assessment", "Formative Assessment", "Placement Assessment", "Norm-referenced Grading"],
+      "hint": "It is also known as 'Assessment for Learning'.",
+      "explanation": "Formative Assessment (Assessment for Learning) takes place continuously during teaching so teachers can identify learning gaps early and adapt instruction."
+    },
+    "ml": {
+      "question": "പഠനപ്രക്രിയ നടന്നുകൊണ്ടിരിക്കുമ്പോൾ തന്നെ കുട്ടികൾക്ക് നിരന്തരമായ ഫീഡ്‌ബാക്ക് നൽകാനും പഠനം മെച്ചപ്പെടുത്താനും നടത്തുന്ന വിലയിരുത്തൽ ഏതാണ്?",
+      "options": ["സമ്മേറ്റീവ് വിലയിരുത്തൽ", "ഫോർമേറ്റീവ് വിലയിരുത്തൽ", "പ്ലേസ്‌മെന്റ് വിലയിരുത്തൽ", "നോം-റഫറൻസ്ഡ് ഗ്രേഡിംഗ്"],
+      "hint": "ഇതിനെ 'പഠനത്തിനായുള്ള വിലയിരുത്തൽ' (Assessment for Learning) എന്നും വിളിക്കുന്നു.",
+      "explanation": "പഠനസമയത്ത് തന്നെ കുട്ടികളുടെ പ്രയാസങ്ങൾ കണ്ടെത്തി തിരുത്താൻ സഹായിക്കുന്നതാണ് ഫോർമേറ്റീവ് വിലയിരുത്തൽ (Formative Assessment)."
+    }
+  },
+  {
+    "id": "KTET-PSY-0006",
+    "exams": ["ktet"],
+    "papers": ["cat-1", "cat-2", "cat-3", "cat-4"],
+    "subject": "ed-psychology",
+    "topic": { "en": "Multiple Intelligences", "ml": "ബഹുമുഖ ബുദ്ധി സിദ്ധാന്തം" },
+    "difficulty": "medium",
+    "answer": "C",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "A learner who excels at understanding the feelings, motivations, and moods of other people demonstrates high strength in which of Howard Gardner's intelligences?",
+      "options": ["Intrapersonal intelligence", "Spatial intelligence", "Interpersonal intelligence", "Naturalistic intelligence"],
+      "hint": "Notice the difference between 'intra' (within oneself) and 'inter' (between people).",
+      "explanation": "Interpersonal intelligence is the capacity to understand and interact effectively with others. Intrapersonal intelligence refers to self-awareness."
+    },
+    "ml": {
+      "question": "മറ്റുള്ളവരുടെ വികാരങ്ങളും ലക്ഷ്യങ്ങളും മനോഭാവങ്ങളും വേഗത്തിൽ മനസ്സിലാക്കാൻ കഴിവുള്ള ഒരു വിദ്യാർത്ഥിയിൽ ഹോവാർഡ് ഗാർഡ്നറുടെ ഏത് ബുദ്ധിയാണ് കൂടുതലായി കാണപ്പെടുന്നത്?",
+      "options": ["ആന്തരിക വൈയക്തിക ബുദ്ധി (Intrapersonal)", "സ്ഥലപരമായ ബുദ്ധി (Spatial)", "വ്യക്ത്യാന്തര ബുദ്ധി (Interpersonal)", "പ്രകൃതിപരമായ ബുദ്ധി (Naturalistic)"],
+      "hint": "'Intra' എന്നത് സ്വന്തം ഉള്ളിലേക്കുള്ളതും 'Inter' എന്നത് മറ്റുള്ളവരുമായുള്ള ബന്ധവുമാണ്.",
+      "explanation": "മറ്റുള്ളവരെ മനസ്സിലാക്കാനും അവരുമായി മികച്ച രീതിയിൽ ഇടപഴകാനുമുള്ള കഴിവാണ് വ്യക്ത്യാന്തര ബുദ്ധി (Interpersonal Intelligence)."
+    }
+  },
+  {
+    "id": "KTET-IE-0007",
+    "exams": ["ktet"],
+    "papers": ["cat-1", "cat-2", "cat-3", "cat-4"],
+    "subject": "inclusive-education",
+    "topic": { "en": "Universal Design for Learning (UDL)", "ml": "സാർവത്രിക പഠന രൂപകൽപ്പന (UDL)" },
+    "difficulty": "hard",
+    "questionType": "assertion-reason",
+    "noShuffle": true,
+    "answer": "A",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "Assertion (A): Universal Design for Learning (UDL) encourages teachers to provide multiple means of representation, expression, and engagement.\nReason (R): Learners in any classroom differ naturally in how they perceive information, process concepts, and stay motivated.\nChoose the correct option:",
+      "options": [
+        "Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+        "(A) is true, but (R) is false",
+        "(A) is false, but (R) is true"
+      ],
+      "hint": "Think about why UDL offers flexible ways to learn instead of one rigid method for everyone.",
+      "explanation": "Both Assertion and Reason are true, and Reason directly explains Assertion. UDL is built on the recognition of learner variability, benefiting both students with disabilities and sighted/non-disabled peers alike."
+    },
+    "ml": {
+      "question": "പ്രസ്താവന (A): Universal Design for Learning (UDL) അധ്യാപകരോട് വിവരങ്ങൾ അവതരിപ്പിക്കാനും പ്രകടിപ്പിക്കാനും കുട്ടികളെ പങ്കാളികളാക്കാനും ഒന്നിലധികം വഴികൾ ഉപയോഗിക്കാൻ നിർദ്ദേശിക്കുന്നു.\nകാരണം (R): ഏതൊരു ക്ലാസ്സ്മുറിയിലും കുട്ടികൾ വിവരങ്ങൾ ഗ്രഹിക്കുന്നതിലും പഠിക്കുന്നതിലും പ്രചോദനം നേടുന്നതിലും സ്വാഭാവികമായും വ്യത്യസ്തരാണ്.\nശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക:",
+      "options": [
+        "(A) യും (R) ഉം ശരിയാണ്, (R) എന്നത് (A) യുടെ ശരിയായ വിശദീകരണമാണ്",
+        "(A) യും (R) ഉം ശരിയാണ്, പക്ഷേ (R) എന്നത് (A) യുടെ ശരിയായ വിശദീകരണമല്ല",
+        "(A) ശരിയാണ്, പക്ഷേ (R) തെറ്റാണ്",
+        "(A) തെറ്റാണ്, പക്ഷേ (R) ശരിയാണ്"
+      ],
+      "hint": "എല്ലാവർക്കും ഒരേ രീതിക്ക് പകരം വൈവിധ്യമാർന്ന പഠനരീതികൾ എന്തുകൊണ്ട് ആവശ്യമാണ് എന്ന് ചിന്തിക്കൂ.",
+      "explanation": "രണ്ടും ശരിയാണ്; കുട്ടികൾ തമ്മിലുള്ള സ്വാഭാവിക വൈവിധ്യമാണ് UDL-ന്റെ അടിസ്ഥാനം."
+    }
+  },
+  {
+    "id": "KTET-TM-0008",
+    "exams": ["ktet"],
+    "papers": ["cat-1", "cat-2", "cat-3", "cat-4"],
+    "subject": "teaching-methodology",
+    "topic": { "en": "Revised Bloom's Taxonomy", "ml": "പരിഷ്കരിച്ച ബ്ലൂംസ് ടാക്സോണമി" },
+    "difficulty": "medium",
+    "answer": "D",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (KTET Common Paper)",
+    "en": {
+      "question": "In Anderson and Krathwohl's Revised Bloom's Taxonomy (2001), which is the highest level of the cognitive domain?",
+      "options": ["Evaluating", "Analysing", "Applying", "Creating"],
+      "hint": "The top two levels were swapped compared to Bloom's original 1956 taxonomy.",
+      "explanation": "In the 2001 revised taxonomy, the cognitive levels from lowest to highest are: Remembering, Understanding, Applying, Analysing, Evaluating, and Creating."
+    },
+    "ml": {
+      "question": "ആൻഡേഴ്സണും ക്രാത്ത്‌വോളും 2001-ൽ പരിഷ്കരിച്ച ബ്ലൂംസ് ടാക്സോണമിയിൽ വൈജ്ഞാനിക മേഖലയിലെ ഏറ്റവും ഉയർന്ന തലം ഏതാണ്?",
+      "options": ["വിലയിരുത്തൽ (Evaluating)", "വിശകലനം (Analysing)", "പ്രയോഗിക്കൽ (Applying)", "സൃഷ്ടിക്കൽ (Creating)"],
+      "hint": "1956-ലെ പഴയ പട്ടികയിലെ മുകളിലത്തെ രണ്ട് തലങ്ങൾ ഇതിൽ പരസ്പരം മാറ്റിയിട്ടുണ്ട്.",
+      "explanation": "പരിഷ്കരിച്ച ബ്ലൂംസ് ടാക്സോണമിയിലെ ക്രമം: Remembering -> Understanding -> Applying -> Analysing -> Evaluating -> Creating (ഏറ്റവും ഉയർന്നത്)."
+    }
+  }
+]

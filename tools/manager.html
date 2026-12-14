@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PREPSPHERE — Question Bank Manager</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <a href="#mgr-main" class="skip-link">Skip to manager content</a>
+  <div id="mgr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <span class="brand-title">PREPSPHERE — Question Bank Manager</span>
+        <span class="brand-subtitle">Add, import (CSV / Excel / JSON), validate, preview, and export question packs</span>
+      </div>
+      <div class="row">
+        <a href="../index.html" class="btn btn-sm">Back to PREPSPHERE App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="mgr-main" class="app-main stack" tabindex="-1">
+    <div class="alert alert-info" role="note">
+      <strong>Important:</strong> Changes made here stay in your browser until you click <strong>Export JSON Pack</strong>, save the file into <code>data/questions/</code>, and publish it to GitHub. Ordinary students never see this manager while practising.
+    </div>
+
+    <!-- Load / Import / Export Bar -->
+    <section class="card stack" aria-labelledby="io-heading">
+      <h1 id="io-heading">1. Load, Import or Export Question Collection</h1>
+      <div class="row">
+        <select id="load-pack-select" class="select" style="max-width: 280px;" aria-label="Select existing pack to load">
+          <option value="">Load an existing pack...</option>
+          <option value="psc-general.json">psc-general.json (Kerala PSC)</option>
+          <option value="ktet-general.json">ktet-general.json (KTET)</option>
+          <option value="set-paper1.json">set-paper1.json (Kerala SET)</option>
+          <option value="ugc-net-paper1.json">ugc-net-paper1.json (UGC NET Model)</option>
+          <option value="ugc-net-2025-june-22-m.json">ugc-net-2025-june-22-m.json (UGC NET 22 June Morning PYQ)</option>
+          <option value="ugc-net-2025-pyq-collection.json">ugc-net-2025-pyq-collection.json (UGC NET 14 Shifts PYQ Collection)</option>
+        </select>
+        <button type="button" class="btn" id="load-pack-btn">Load Selected Pack</button>
+
+        <label class="btn btn-secondary" for="import-file-input" tabindex="0" role="button">Import CSV (Excel) or JSON</label>
+        <input type="file" id="import-file-input" accept=".json,.csv,text/csv,application/json" class="sr-only">
+
+        <button type="button" class="btn" id="download-csv-tpl">Download Excel CSV Template</button>
+        <button type="button" class="btn btn-primary" id="export-json-btn">Export JSON Pack</button>
+      </div>
+      <div id="mgr-status" class="alert hidden" role="status"></div>
+    </section>
+
+    <!-- Quality Control & Validation -->
+    <section class="card stack" aria-labelledby="qc-heading">
+      <div class="row-between">
+        <h2 id="qc-heading">2. Quality Control &amp; Duplicate Checker</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="run-qc-btn">Run Quality Check Now</button>
+      </div>
+      <div id="qc-output"><p class="field-hint">Click "Run Quality Check Now" to scan for duplicate IDs, duplicate questions, missing options, invalid answers, or unverified items.</p></div>
+    </section>
+
+    <!-- Add / Edit Single Question Form -->
+    <section class="card stack" aria-labelledby="form-heading">
+      <h2 id="form-heading">3. Add or Edit a Question</h2>
+      <form id="q-form" class="stack">
+        <input type="hidden" id="edit-index" value="-1">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-id">Permanent Question ID (unique)</label>
+            <input id="f-id" class="input" required placeholder="e.g. PSC-LDC2024-0001">
+          </div>
+          <div class="field">
+            <label for="f-exams">Examinations (comma-separated IDs)</label>
+            <input id="f-exams" class="input" required value="kerala-psc" placeholder="kerala-psc, ktet, kerala-set, ugc-net">
+          </div>
+          <div class="field">
+            <label for="f-subject">Subject ID</label>
+            <input id="f-subject" class="input" required value="gk" placeholder="e.g. kerala-history, cdp, set-teaching, net-research">
+          </div>
+          <div class="field">
+            <label for="f-topic">Topic / Chapter</label>
+            <input id="f-topic" class="input" placeholder="e.g. Kerala Renaissance">
+          </div>
+          <div class="field">
+            <label for="f-difficulty">Difficulty</label>
+            <select id="f-difficulty" class="select">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Difficult (Hard)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-answer">Correct Answer</label>
+            <select id="f-answer" class="select">
+              <option value="A">A (Option 1)</option>
+              <option value="B">B (Option 2)</option>
+              <option value="C">C (Option 3)</option>
+              <option value="D">D (Option 4)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-source">Source Name</label>
+            <input id="f-source" class="input" placeholder="e.g. Kerala PSC LDC 2024 Final Answer Key">
+          </div>
+          <div class="field">
+            <label for="f-year">Exam Year (optional, for PYQs)</label>
+            <input id="f-year" type="number" class="input" placeholder="2024">
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="row"><input type="checkbox" id="f-pyq" style="width:20px;height:20px;"><span>Official Previous Year Question (PYQ)</span></label>
+          <label class="row"><input type="checkbox" id="f-verified" checked style="width:20px;height:20px;"><span>Verified against Final Answer Key</span></label>
+          <label class="row"><input type="checkbox" id="f-needsreview" style="width:20px;height:20px;"><span>Needs Review (hide from students)</span></label>
+          <label class="row"><input type="checkbox" id="f-noshuffle" style="width:20px;height:20px;"><span>Do not shuffle options</span></label>
+        </div>
+
+        <h3>English Version (leave blank if Malayalam-only)</h3>
+        <div class="field">
+          <label for="f-en-q">Question (English)</label>
+          <textarea id="f-en-q" class="textarea" rows="3"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="f-en-a">Option A</label><input id="f-en-a" class="input"></div>
+          <div class="field"><label for="f-en-b">Option B</label><input id="f-en-b" class="input"></div>
+          <div class="field"><label for="f-en-c">Option C</label><input id="f-en-c" class="input"></div>
+          <div class="field"><label for="f-en-d">Option D</label><input id="f-en-d" class="input"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="f-en-hint">Hint (optional)</label><input id="f-en-hint" class="input"></div>
+          <div class="field"><label for="f-en-exp">Explanation</label><input id="f-en-exp" class="input"></div>
+        </div>
+
+        <h3>Malayalam Version (leave blank for UGC NET or English-only papers)</h3>
+        <div class="field">
+          <label for="f-ml-q">ചോദ്യം (മലയാളം)</label>
+          <textarea id="f-ml-q" class="textarea" rows="3"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="f-ml-a">ഓപ്ഷൻ A</label><input id="f-ml-a" class="input"></div>
+          <div class="field"><label for="f-ml-b">ഓപ്ഷൻ B</label><input id="f-ml-b" class="input"></div>
+          <div class="field"><label for="f-ml-c">ഓപ്ഷൻ C</label><input id="f-ml-c" class="input"></div>
+          <div class="field"><label for="f-ml-d">ഓപ്ഷൻ D</label><input id="f-ml-d" class="input"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="f-ml-hint">സൂചന (Hint)</label><input id="f-ml-hint" class="input"></div>
+          <div class="field"><label for="f-ml-exp">വിശദീകരണം</label><input id="f-ml-exp" class="input"></div>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn btn-primary btn-lg" id="save-q-btn">Save Question to List</button>
+          <button type="button" class="btn btn-lg" id="clear-form-btn">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Current Questions Preview Table -->
+    <section class="card stack" aria-labelledby="list-heading">
+      <h2 id="list-heading">4. Questions in Working Collection (<span id="q-count">0</span>)</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Working question collection</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Exam / Subject</th>
+              <th scope="col">Question Preview</th>
+              <th scope="col">Ans</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="q-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reported Issues from App -->
+    <section class="card stack" aria-labelledby="rep-heading">
+      <h2 id="rep-heading">5. Locally Reported Question Issues</h2>
+      <div id="reported-list"><p class="field-hint">No issues reported locally.</p></div>
+    </section>
+  </main>
+
+  <script type="module" src="manager.js"></script>
+</body>
+</html>

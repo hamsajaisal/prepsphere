@@ -1,0 +1,54 @@
+[
+  {
+    "id": "NOTE-PSC-01",
+    "examId": "kerala-psc",
+    "subject": "Kerala History & Renaissance",
+    "title": {
+      "en": "Key Kerala Renaissance Milestones (Quick Revision)",
+      "ml": "കേരള നവോത്ഥാനത്തിലെ പ്രധാന നാഴികക്കല്ലുകൾ"
+    },
+    "body": {
+      "en": "• 1888: Aruvippuram Siva Prathishta by Sree Narayana Guru.\n• 1893: Villuvandi Yatra by Mahatma Ayyankali.\n• 1903: Founding of SNDP Yogam (First President: Sree Narayana Guru; First General Secretary: Kumaran Asan).\n• 1907: Founding of Sadhu Jana Paripalana Sangham (SJPS) by Ayyankali.\n• 1924–1925: Vaikom Satyagraha for freedom of movement on temple approach roads.\n• 1931–1932: Guruvayur Satyagraha (Leader: K. Kelappan; Volunteer Captain: A. K. Gopalan).\n• 1936 (Nov 12): Temple Entry Proclamation by Sree Chithira Thirunal Balarama Varma.",
+      "ml": "• 1888: ശ്രീനാരായണ ഗുരുവിന്റെ അരുവിപ്പുറം പ്രതിഷ്ഠ.\n• 1893: അയ്യങ്കാളിയുടെ വില്ലുവണ്ടി സമരം.\n• 1903: SNDP യോഗം സ്ഥാപനം (ആദ്യ പ്രസിഡന്റ്: ശ്രീനാരായണ ഗുരു; ആദ്യ സെക്രട്ടറി: കുമാരനാശാൻ).\n• 1907: അയ്യങ്കാളി സാധുജന പരിപാലന സംഘം (SJPS) സ്ഥാപിച്ചു.\n• 1924–1925: വൈക്കം സത്യാഗ്രഹം.\n• 1931–1932: ഗുരുവായൂർ സത്യാഗ്രഹം (നേതാവ്: കെ. കേളപ്പൻ).\n• 1936 നവംബർ 12: ക്ഷേത്രപ്രവേശന വിളംബരം (ശ്രീ ചിത്തിര തിരുനാൾ)."
+    }
+  },
+  {
+    "id": "NOTE-PSC-02",
+    "examId": "kerala-psc",
+    "subject": "Mathematics & Mental Ability",
+    "title": {
+      "en": "Essential Arithmetic Formulas for Competitive Exams",
+      "ml": "മത്സരപ്പരീക്ഷകൾക്കുള്ള പ്രധാന ഗണിത സൂത്രവാക്യങ്ങൾ"
+    },
+    "body": {
+      "en": "• Successive % change of +x% and -x%: Always a net decrease of (x² / 100)%.\n• Time & Work (A in x days, B in y days): Together = (x × y) / (x + y) days.\n• Simple Interest: SI = (P × R × T) / 100.\n• Average Speed (equal distances at u and v): 2uv / (u + v).\n• Speed conversion: km/hr to m/s -> multiply by 5/18; m/s to km/hr -> multiply by 18/5.",
+      "ml": "• തുടർച്ചയായ +x% വർദ്ധനവും -x% കുറവും: എപ്പോഴും (x² / 100)% കുറവ്.\n• സമയവും ജോലിയും (A = x ദിവസം, B = y ദിവസം): ഒരുമിച്ച് = (x × y) / (x + y) ദിവസം.\n• സാധാരണ പലിശ: SI = (P × R × T) / 100.\n• ശരാശരി വേഗത (തുല്യ ദൂരം u, v വേഗതകളിൽ): 2uv / (u + v).\n• km/hr -> m/s മാറ്റാൻ 5/18 കൊണ്ട് ഗുണിക്കുക."
+    }
+  },
+  {
+    "id": "NOTE-KTET-01",
+    "examId": "ktet",
+    "subject": "Child Development & Pedagogy",
+    "title": {
+      "en": "Vygotsky's Socio-Cultural Theory — Core Concepts",
+      "ml": "വൈഗോട്സ്കിയുടെ സാമൂഹിക-സാംസ്കാരിക സിദ്ധാന്തം"
+    },
+    "body": {
+      "en": "• Zone of Proximal Development (ZPD): The gap between what a learner can do independently and what they can do with guidance.\n• More Knowledgeable Other (MKO): Teacher, parent, or peer with higher understanding.\n• Scaffolding: Temporary guided support gradually withdrawn as competence grows.\n• Private Speech: Self-directed speech children use to guide problem-solving (viewed positively by Vygotsky, unlike Piaget's egocentric speech).",
+      "ml": "• ZPD (വികസന സാമീപ്യ മേഖല): കുട്ടി സ്വയം ചെയ്യുന്നതും സഹായത്തോടെ ചെയ്യാൻ കഴിയുന്നതും തമ്മിലുള്ള വിടവ്.\n• MKO: അധ്യാപകനോ കൂടുതൽ അറിവുള്ള സഹപാഠിയോ.\n• Scaffolding: കുട്ടി സ്വയം പ്രാപ്തനാകുന്നതുവരെ നൽകുന്ന താൽക്കാലിക സഹായം."
+    }
+  },
+  {
+    "id": "NOTE-NET-01",
+    "examId": "ugc-net",
+    "subject": "Research & Higher Education",
+    "title": {
+      "en": "Probability vs Non-Probability Sampling (UGC NET Paper I)",
+      "ml": "Probability vs Non-Probability Sampling (UGC NET Paper I)"
+    },
+    "body": {
+      "en": "• Probability Sampling (every unit has known non-zero chance): Simple Random, Systematic, Stratified Random, Cluster, Multi-stage.\n• Non-Probability Sampling (subjective/purposive selection): Convenience, Purposive (Judgmental), Quota, Snowball.\n• Exam Tip: Generalisability is strongest in Probability Sampling; Snowball sampling is used for hidden or hard-to-reach populations.",
+      "ml": "• Probability Sampling: Simple Random, Systematic, Stratified, Cluster.\n• Non-Probability Sampling: Convenience, Purposive, Quota, Snowball."
+    }
+  }
+]

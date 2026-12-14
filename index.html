@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="normal" data-mode="engaging">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e40af">
+  <meta name="description" content="PREPSPHERE — Your Complete Competitive Exam Preparation Hub for Kerala PSC, KTET, Kerala SET, and UGC NET.">
+  <title>PREPSPHERE — Your Complete Competitive Exam Preparation Hub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/fun-zone.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <!-- Screen Reader Live Regions (polite for feedback, assertive for urgent exam alerts) -->
+  <div id="sr-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Non-intrusive App Update / Offline Banner -->
+  <div id="status-banner" class="status-banner hidden" role="region" aria-label="Application status">
+    <div class="status-banner-inner">
+      <span id="status-banner-text"></span>
+      <div class="row" id="status-banner-actions"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" id="brand-home-btn" aria-label="PREPSPHERE Home">
+        <img src="assets/icons/icon-192.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>
+          <span class="brand-title" id="brand-title">PREPSPHERE</span>
+          <span class="brand-subtitle" id="brand-subtitle">Your Complete Competitive Exam Preparation Hub</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="quick-lang-btn" aria-label="Switch interface language">മലയാളം</button>
+        <button type="button" class="btn btn-sm" id="quick-theme-btn" aria-label="Switch colour theme">Theme</button>
+        <button type="button" class="btn btn-sm btn-primary hidden" id="install-app-btn">Install App</button>
+      </div>
+    </div>
+
+    <nav class="app-nav" id="primary-nav" aria-label="Primary navigation">
+      <div class="nav-inner" id="nav-links"></div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="app-main" tabindex="-1">
+    <div class="card">
+      <h1>Loading PREPSPHERE...</h1>
+      <p>Preparing your examinations and offline study workspace.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span id="footer-tagline">PREPSPHERE — Designed for everyone. Accessible to everyone. Enjoyable by everyone.</span>
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-ghost" data-route="credits" id="footer-credits-btn">Credits &amp; Sources</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-route="settings" id="footer-settings-btn">Settings</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Modal Dialog Root -->
+  <div id="modal-root"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

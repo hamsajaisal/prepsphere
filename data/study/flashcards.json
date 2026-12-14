@@ -1,0 +1,93 @@
+[
+  {
+    "id": "FC-PSC-01",
+    "examId": "kerala-psc",
+    "subject": "Kerala History & Renaissance",
+    "front": {
+      "en": "Aruvippuram Siva Prathishta — Year & Leader",
+      "ml": "അരുവിപ്പുറം ശിവപ്രതിഷ്ഠ — വർഷവും നേതാവും"
+    },
+    "back": {
+      "en": "1888, performed by Sree Narayana Guru on Maha Shivaratri night.",
+      "ml": "1888-ലെ മഹാശിവരാത്രി നാളിൽ ശ്രീനാരായണ ഗുരു നടത്തി."
+    }
+  },
+  {
+    "id": "FC-PSC-02",
+    "examId": "kerala-psc",
+    "subject": "Indian Constitution",
+    "front": {
+      "en": "Article 32 vs Article 226 (Writ Jurisdiction)",
+      "ml": "അനുച്ഛേദം 32 ഉം അനുച്ഛേദം 226 ഉം (റിട്ട് അധികാരം)"
+    },
+    "back": {
+      "en": "Article 32 empowers the Supreme Court to issue writs for Fundamental Rights. Article 226 empowers High Courts to issue writs for Fundamental Rights and other legal rights.",
+      "ml": "അനുച്ഛേദം 32 സുപ്രീം കോടതിക്കും അനുച്ഛേദം 226 ഹൈക്കോടതികൾക്കും റിട്ടുകൾ പുറപ്പെടുവിക്കാനുള്ള അധികാരം നൽകുന്നു."
+    }
+  },
+  {
+    "id": "FC-KTET-01",
+    "examId": "ktet",
+    "subject": "Child Development & Pedagogy",
+    "front": {
+      "en": "Piaget's Four Stages of Cognitive Development",
+      "ml": "പിയാഷെയുടെ നാല് വൈജ്ഞാനിക വികസന ഘട്ടങ്ങൾ"
+    },
+    "back": {
+      "en": "1. Sensorimotor (0–2 yrs)\n2. Pre-operational (2–7 yrs)\n3. Concrete Operational (7–11 yrs)\n4. Formal Operational (11+ yrs)",
+      "ml": "1. ഇന്ദ്രിയചാലക ഘട്ടം (0–2)\n2. പ്രീ-ഓപ്പറേഷണൽ ഘട്ടം (2–7)\n3. മൂർത്ത ക്രിയാത്മക ഘട്ടം (7–11)\n4. ഔപചാരിക ക്രിയാത്മക ഘട്ടം (11+)"
+    }
+  },
+  {
+    "id": "FC-KTET-02",
+    "examId": "ktet",
+    "subject": "Inclusive Education",
+    "front": {
+      "en": "RPwD Act, 2016 — Key Education Provision",
+      "ml": "RPwD നിയമം 2016 — പ്രധാന വിദ്യാഭ്യാസ വ്യവസ്ഥ"
+    },
+    "back": {
+      "en": "Recognises 21 disabilities and mandates free education for children with benchmark disabilities from age 6 to 18 (extended from 14).",
+      "ml": "21 ഭിന്നശേഷി വിഭാഗങ്ങളെ അംഗീകരിക്കുന്നു; 6 മുതൽ 18 വയസ്സുവരെ സൗജന്യ വിദ്യാഭ്യാസം ഉറപ്പാക്കുന്നു."
+    }
+  },
+  {
+    "id": "FC-SET-01",
+    "examId": "kerala-set",
+    "subject": "Aptitude in Teaching",
+    "front": {
+      "en": "Three Levels of Teaching & Their Proponents",
+      "ml": "മൂന്ന് അധ്യാപന തലങ്ങളും ഉപജ്ഞാതാക്കളും"
+    },
+    "back": {
+      "en": "Memory Level — Herbart\nUnderstanding Level — Morrison\nReflective Level — Hunt",
+      "ml": "ഓർമ്മ തലം — ഹെർബർട്ട്\nധാരണാ തലം — മോറിസൺ\nപ്രതിഫലന തലം — ഹണ്ട്"
+    }
+  },
+  {
+    "id": "FC-NET-01",
+    "examId": "ugc-net",
+    "subject": "Research Aptitude",
+    "front": {
+      "en": "Type I Error vs Type II Error",
+      "ml": "Type I Error vs Type II Error"
+    },
+    "back": {
+      "en": "Type I Error (Alpha): Rejecting a TRUE null hypothesis (false positive).\nType II Error (Beta): Failing to reject a FALSE null hypothesis (false negative).",
+      "ml": "Type I Error (Alpha): Rejecting a TRUE null hypothesis.\nType II Error (Beta): Failing to reject a FALSE null hypothesis."
+    }
+  },
+  {
+    "id": "FC-NET-02",
+    "examId": "ugc-net",
+    "subject": "Higher Education & ICT",
+    "front": {
+      "en": "Four Quadrants of SWAYAM",
+      "ml": "Four Quadrants of SWAYAM"
+    },
+    "back": {
+      "en": "1. Video Lecture\n2. Specially Prepared Reading Material\n3. Self-Assessment Tests / Quizzes\n4. Online Discussion Forum",
+      "ml": "1. Video Lecture\n2. Reading Material\n3. Self-Assessment Tests\n4. Online Discussion Forum"
+    }
+  }
+]

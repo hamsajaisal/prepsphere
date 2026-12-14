@@ -1,0 +1,188 @@
+[
+  {
+    "id": "NET-P1-0001",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-teaching",
+    "topic": { "en": "SWAYAM & Digital Initiatives", "ml": "SWAYAM & Digital Initiatives" },
+    "difficulty": "easy",
+    "answer": "B",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "Which of the following is NOT one of the four quadrants of the SWAYAM platform?",
+      "options": [
+        "Video lectures",
+        "Mandatory physical classroom attendance",
+        "Specially prepared reading material that can be downloaded/printed",
+        "Self-assessment tests through tests and quizzes"
+      ],
+      "hint": "SWAYAM is a completely online MOOC platform; its fourth quadrant is an online discussion forum.",
+      "explanation": "The four quadrants of SWAYAM are: (1) Video lecture, (2) Specially prepared reading material, (3) Self-assessment tests/quizzes, and (4) Online discussion forum for clearing doubts. Mandatory physical attendance is not a quadrant."
+    }
+  },
+  {
+    "id": "NET-P1-0002",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-research",
+    "topic": { "en": "Sampling Methods", "ml": "Sampling Methods" },
+    "difficulty": "medium",
+    "answer": "C",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "Which of the following is a NON-PROBABILITY sampling technique?",
+      "options": [
+        "Simple Random Sampling",
+        "Stratified Random Sampling",
+        "Snowball Sampling",
+        "Cluster Sampling"
+      ],
+      "hint": "In this technique, existing study participants recruit future subjects from among their acquaintances.",
+      "explanation": "Snowball sampling is a non-probability sampling method often used when studying hard-to-reach populations. Simple random, stratified, and cluster sampling are all probability sampling techniques."
+    }
+  },
+  {
+    "id": "NET-P1-0003",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-research",
+    "topic": { "en": "Hypothesis Testing", "ml": "Hypothesis Testing" },
+    "difficulty": "hard",
+    "answer": "A",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "In statistical hypothesis testing, rejecting a Null Hypothesis (H0) when it is actually true is known as:",
+      "options": [
+        "Type I Error (Alpha error)",
+        "Type II Error (Beta error)",
+        "Sampling Bias",
+        "Standard Error"
+      ],
+      "hint": "It is also called a 'false positive' and its probability is denoted by α (alpha).",
+      "explanation": "A Type I Error occurs when a true Null Hypothesis is wrongly rejected. Failing to reject a false Null Hypothesis is a Type II Error (Beta error)."
+    }
+  },
+  {
+    "id": "NET-P1-0004",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-communication",
+    "topic": { "en": "Barriers to Communication", "ml": "Barriers to Communication" },
+    "difficulty": "easy",
+    "answer": "D",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "When a receiver misunderstands a message because the speaker used unfamiliar technical jargon or ambiguous words, this is an example of a:",
+      "options": [
+        "Physical barrier",
+        "Physiological barrier",
+        "Mechanical barrier",
+        "Semantic barrier"
+      ],
+      "hint": "The word relates to language and the meaning of words.",
+      "explanation": "Semantic barriers arise from differences in language interpretation, technical jargon, or ambiguous wording between sender and receiver."
+    }
+  },
+  {
+    "id": "NET-P1-0005",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-reasoning",
+    "topic": { "en": "Number Series", "ml": "Number Series" },
+    "difficulty": "medium",
+    "answer": "B",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+      "options": ["125", "127", "128", "129"],
+      "hint": "Notice how each term relates to double the previous term.",
+      "explanation": "Step 1: 3 × 2 + 1 = 7.\nStep 2: 7 × 2 + 1 = 15.\nStep 3: 15 × 2 + 1 = 31.\nStep 4: 31 × 2 + 1 = 63.\nStep 5: 63 × 2 + 1 = 127."
+    }
+  },
+  {
+    "id": "NET-P1-0006",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-ict",
+    "topic": { "en": "Computer Memory & Storage", "ml": "Computer Memory & Storage" },
+    "difficulty": "medium",
+    "questionType": "statement",
+    "noShuffle": true,
+    "answer": "C",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "Given below are two statements:\nStatement I: RAM (Random Access Memory) is volatile memory, meaning its contents are lost when power is turned off.\nStatement II: Cache memory is faster than main RAM and sits closer to the CPU to speed up frequently accessed instructions.\nIn the light of the above statements, choose the correct answer:",
+      "options": [
+        "Only Statement I is true",
+        "Only Statement II is true",
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false"
+      ],
+      "hint": "Compare volatility of RAM and the speed hierarchy of CPU cache vs main memory.",
+      "explanation": "Both statements are true. RAM requires continuous power to retain data (volatile), and CPU cache is high-speed SRAM located close to the processor to reduce memory access latency."
+    }
+  },
+  {
+    "id": "NET-P1-0007",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-environment",
+    "topic": { "en": "Sustainable Development Goals", "ml": "Sustainable Development Goals" },
+    "difficulty": "easy",
+    "answer": "A",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "Which United Nations Sustainable Development Goal (SDG) specifically focuses on 'Quality Education'?",
+      "options": ["SDG 4", "SDG 5", "SDG 7", "SDG 13"],
+      "hint": "It comes right after Good Health and Well-being (SDG 3).",
+      "explanation": "SDG 4 aims to 'Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all' by 2030. SDG 5 is Gender Equality, SDG 7 is Clean Energy, and SDG 13 is Climate Action."
+    }
+  },
+  {
+    "id": "NET-P1-0008",
+    "exams": ["ugc-net"],
+    "papers": ["paper-1"],
+    "subject": "net-higher-ed",
+    "topic": { "en": "Ancient Indian Education & NEP 2020", "ml": "Ancient Indian Education & NEP 2020" },
+    "difficulty": "medium",
+    "questionType": "assertion-reason",
+    "noShuffle": true,
+    "answer": "A",
+    "permittedLanguages": ["en"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (UGC NET Paper I)",
+    "en": {
+      "question": "Assertion (A): The National Education Policy (NEP) 2020 recommends establishing the Academic Bank of Credits (ABC).\nReason (R): ABC digitally stores academic credits earned from recognised higher education institutions to facilitate multiple entry and exit options.\nChoose the most appropriate answer:",
+      "options": [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "(A) is true but (R) is false",
+        "(A) is false but (R) is true"
+      ],
+      "hint": "Think about how credit storage enables flexible multidisciplinary higher education.",
+      "explanation": "Both (A) and (R) are true and (R) directly explains (A). The Academic Bank of Credits allows learners to accumulate, transfer, and redeem credits across recognised institutions."
+    }
+  }
+]

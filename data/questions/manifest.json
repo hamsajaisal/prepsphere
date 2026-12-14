@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14",
+  "packs": [
+    {
+      "id": "psc-general",
+      "examId": "kerala-psc",
+      "file": "psc-general.json",
+      "version": "1.0.0",
+      "sizeKB": 28,
+      "title": {
+        "en": "Kerala PSC — General Foundation Pack",
+        "ml": "കേരള PSC — പൊതു അടിസ്ഥാന ചോദ്യശേഖരം"
+      },
+      "description": {
+        "en": "Bilingual (Malayalam & English) syllabus-aligned practice questions covering Kerala History, Constitution, GK, Science, Geography, and Mental Ability.",
+        "ml": "കേരള ചരിത്രം, ഭരണഘടന, പൊതുവിജ്ഞാനം, ശാസ്ത്രം, ഭൂമിശാസ്ത്രം, ഗണിതം എന്നിവയിലെ മലയാളം-ഇംഗ്ലീഷ് ചോദ്യങ്ങൾ."
+      }
+    },
+    {
+      "id": "ktet-general",
+      "examId": "ktet",
+      "file": "ktet-general.json",
+      "version": "1.0.0",
+      "sizeKB": 26,
+      "title": {
+        "en": "KTET (Categories I–IV) — Common Pedagogy & Psychology Pack",
+        "ml": "KTET (വിഭാഗം I–IV) — പൊതു മനഃശാസ്ത്രവും ബോധനശാസ്ത്രവും"
+      },
+      "description": {
+        "en": "Bilingual questions covering Child Development, Adolescent Psychology, Pedagogy, Inclusive Education, and Kerala Curriculum revisions.",
+        "ml": "ശിശുവികസനം, കൗമാര മനഃശാസ്ത്രം, ബോധനശാസ്ത്രം, ഉൾച്ചേർക്കൽ വിദ്യാഭ്യാസം എന്നിവയിലെ മലയാളം-ഇംഗ്ലീഷ് ചോദ്യങ്ങൾ."
+      }
+    },
+    {
+      "id": "ktet-pyq-collection",
+      "examId": "ktet",
+      "file": "ktet-pyq-collection.json",
+      "version": "1.0.0",
+      "sizeKB": 477,
+      "title": {
+        "en": "KTET Categories I, II & III — Previous Year Questions Collection (250 Qs)",
+        "ml": "KTET വിഭാഗം I, II, III — മുൻവർഷ ചോദ്യശേഖരം (250 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "250 authentic KTET PYQs across Category I CDP (30), Category II CDP (60) & Language I (60), and Category III Adolescent Psychology (40) & Language I (60) with expert-verified answers and explanations.",
+        "ml": "വിഭാഗം I CDP (30), വിഭാഗം II CDP (60) & ഭാഷ I (60), വിഭാഗം III കൗമാര മനഃശാസ്ത്രം (40) & ഭാഷ I (60) എന്നിവയിലെ 250 മുൻവർഷ ചോദ്യങ്ങളും വിശദീകരണങ്ങളും."
+      }
+    },
+    {
+      "id": "ktet-2026-cat2-nov",
+      "examId": "ktet",
+      "file": "ktet-2026-cat2-nov.json",
+      "version": "1.0.0",
+      "sizeKB": 489,
+      "title": {
+        "en": "KTET Category II — Nov 2026 Complete Question Paper (270 Qs)",
+        "ml": "KTET വിഭാഗം II — നവംബർ 2026 സമ്പൂർണ്ണ ചോദ്യപ്പേപ്പർ (270 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete KTET Category II (Nov 14, 2026) paper: CDP (30), Mathematics (30), General Science (30), Social Science (60), Language I Malayalam & English (60), and Language II English & Malayalam (60) with expert-verified answers.",
+        "ml": "2026 നവംബർ 14-ലെ KTET വിഭാഗം II സമ്പൂർണ്ണ ചോദ്യപ്പേപ്പർ: CDP (30), ഗണിതം (30), ശാസ്ത്രം (30), സാമൂഹ്യശാസ്ത്രം (60), ഭാഷ I (60), ഭാഷ II (60)."
+      }
+    },
+    {
+      "id": "set-paper1",
+      "examId": "kerala-set",
+      "file": "set-paper1.json",
+      "version": "1.0.0",
+      "sizeKB": 24,
+      "title": {
+        "en": "Kerala SET — Paper I (GK & Teaching Aptitude)",
+        "ml": "കേരള SET — പേപ്പർ I (പൊതുവിജ്ഞാനവും അധ്യാപന അഭിരുചിയും)"
+      },
+      "description": {
+        "en": "Bilingual Paper I practice questions covering General Knowledge and Aptitude in Teaching, including statement and assertion-reason patterns.",
+        "ml": "പൊതുവിജ്ഞാനം, അധ്യാപന അഭിരുചി എന്നിവയിലെ പേപ്പർ I ചോദ്യങ്ങൾ."
+      }
+    },
+    {
+      "id": "ugc-net-paper1",
+      "examId": "ugc-net",
+      "file": "ugc-net-paper1.json",
+      "version": "1.0.0",
+      "sizeKB": 26,
+      "title": {
+        "en": "UGC NET — Paper I (Teaching & Research Aptitude)",
+        "ml": "UGC NET — പേപ്പർ I (Teaching & Research Aptitude)"
+      },
+      "description": {
+        "en": "English-medium Paper I questions across Teaching, Research, Communication, Reasoning, ICT, Environment, and Higher Education, including Assertion-Reason & Statement patterns.",
+        "ml": "UGC NET പേപ്പർ I (ഔദ്യോഗിക ഇംഗ്ലീഷ് മാധ്യമത്തിൽ) — Teaching, Research, ICT, Higher Education ചോദ്യങ്ങൾ."
+      }
+    },
+    {
+      "id": "ugc-net-2025-june-22-m",
+      "examId": "ugc-net",
+      "file": "ugc-net-2025-june-22-m.json",
+      "version": "1.0.0",
+      "sizeKB": 48,
+      "title": {
+        "en": "UGC NET Paper I — 22 June 2025 Morning (Official PYQ)",
+        "ml": "UGC NET പേപ്പർ I — 22 ജൂൺ 2025 മോർണിംഗ് (മുൻവർഷ ചോദ്യപ്പേപ്പർ)"
+      },
+      "description": {
+        "en": "Complete 50-question Paper I (49 active verified questions + Q38 marked officially dropped) matched against the Official Answer Key.",
+        "ml": "ഔദ്യോഗിക ആൻസർ കീയുമായി ഒത്തുനോക്കിയ 22 ജൂൺ 2025 മോർണിംഗ് പേപ്പർ I (49 സജീവ ചോദ്യങ്ങൾ + Q38 ഔദ്യോഗികമായി ഒഴിവാക്കിയത്)."
+      }
+    },
+    {
+      "id": "ugc-net-2025-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2025-pyq-collection.json",
+      "version": "1.0.0",
+      "sizeKB": 620,
+      "title": {
+        "en": "UGC NET Paper I — 15 Shifts Official PYQ Collection (2025)",
+        "ml": "UGC NET പേപ്പർ I — 15 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (2025)"
+      },
+      "description": {
+        "en": "750 questions across 15 official shifts (June, July & Sept 2025; 744 active + 6 officially dropped), deduplicated and verified (24 June Evening marked pending official key).",
+        "ml": "15 ഔദ്യോഗിക ഷിഫ്റ്റുകളിലെ 750 ചോദ്യങ്ങൾ (744 സജീവ ചോദ്യങ്ങൾ + 6 ഔദ്യോഗികമായി ഒഴിവാക്കിയവ)."
+      }
+    }
+  ]
+}

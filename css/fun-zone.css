@@ -1,0 +1,187 @@
+/* ==========================================================================
+   PREPSPHERE Fun Zone — Vibrant, Engaging Visual Styles for Adult Mini-Games
+   ========================================================================== */
+
+.fun-hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #db2777 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="high-contrast"] .fun-hero {
+  background: #000000;
+  border: 2px solid #ffe600;
+}
+
+.fun-hero h1, .fun-hero p {
+  color: #ffffff;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med), border-color var(--dur-fast);
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--brand-primary);
+}
+
+.game-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Simon Sound & Colour Memory */
+.simon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 180px));
+  gap: 14px;
+  justify-content: center;
+  margin: 18px auto;
+}
+
+.simon-pad {
+  height: 120px;
+  border-radius: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: var(--text-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: var(--shadow-md);
+  transition: transform 120ms, filter 120ms, box-shadow 120ms;
+}
+
+.simon-pad[data-pad="0"] { background: linear-gradient(135deg, #16a34a, #15803d); }
+.simon-pad[data-pad="1"] { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+.simon-pad[data-pad="2"] { background: linear-gradient(135deg, #d97706, #b45309); }
+.simon-pad[data-pad="3"] { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+
+.simon-pad.lit {
+  transform: scale(1.06);
+  filter: brightness(1.35);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.75);
+}
+
+/* Tic-Tac-Toe Board */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(84px, 110px));
+  gap: 10px;
+  justify-content: center;
+  margin: 16px auto;
+}
+
+.ttt-cell {
+  height: 96px;
+  border-radius: 14px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  transition: transform 120ms, background 150ms;
+}
+
+.ttt-cell:hover:not(:disabled) {
+  background: var(--brand-primary-soft);
+  transform: scale(1.03);
+}
+
+.ttt-cell.x-mark { color: #2563eb; }
+.ttt-cell.o-mark { color: #db2777; }
+.ttt-cell.win-cell {
+  background: var(--status-success-bg);
+  border-color: var(--status-success);
+}
+
+/* 2048 Tile Board */
+.g2048-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 380px;
+  margin: 16px auto;
+  padding: 12px;
+  border-radius: 16px;
+  background: #1e293b;
+}
+
+.g2048-tile {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.45rem;
+  background: #334155;
+  color: #f8fafc;
+  transition: transform 120ms, background 150ms;
+}
+
+.g2048-tile[data-val="2"] { background: #e2e8f0; color: #0f172a; }
+.g2048-tile[data-val="4"] { background: #fef3c7; color: #78350f; }
+.g2048-tile[data-val="8"] { background: #fdba74; color: #431407; }
+.g2048-tile[data-val="16"] { background: #fb923c; color: #ffffff; }
+.g2048-tile[data-val="32"] { background: #f87171; color: #ffffff; }
+.g2048-tile[data-val="64"] { background: #ef4444; color: #ffffff; }
+.g2048-tile[data-val="128"] { background: #facc15; color: #422006; }
+.g2048-tile[data-val="256"] { background: #eab308; color: #ffffff; }
+.g2048-tile[data-val="512"] { background: #14b8a6; color: #ffffff; }
+.g2048-tile[data-val="1024"] { background: #3b82f6; color: #ffffff; }
+.g2048-tile[data-val="2048"] { background: #7c3aed; color: #ffffff; }
+
+/* Scramble Letter Tiles */
+.scramble-tiles {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.letter-tile {
+  width: 46px;
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Rock Paper Scissors Arena */
+.rps-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin: 18px 0;
+  font-size: 2.6rem;
+}

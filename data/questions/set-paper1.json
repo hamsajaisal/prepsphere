@@ -1,0 +1,184 @@
+[
+  {
+    "id": "SET-TA-0001",
+    "exams": ["kerala-set"],
+    "papers": ["paper-1"],
+    "subject": "set-teaching",
+    "topic": { "en": "Levels of Teaching", "ml": "അധ്യാപന തലങ്ങൾ" },
+    "difficulty": "easy",
+    "answer": "C",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala SET Paper I)",
+    "en": {
+      "question": "Which level of teaching focuses primarily on critical thinking, problem-solving, and independent inquiry by learners?",
+      "options": ["Memory level", "Understanding level", "Reflective level", "Conditioning level"],
+      "hint": "It is the highest and most learner-centred of the three classical levels of teaching.",
+      "explanation": "Reflective level teaching (associated with Hunt) emphasises independent problem-solving, critical reflection, and original thinking, going beyond rote recall (Memory) and comprehension (Understanding)."
+    },
+    "ml": {
+      "question": "വിമർശനാത്മക ചിന്ത, പ്രശ്നപരിഹാരം, സ്വതന്ത്രമായ അന്വേഷണം എന്നിവയ്ക്ക് പ്രാധാന്യം നൽകുന്ന അധ്യാപന തലം ഏതാണ്?",
+      "options": ["ഓർമ്മ തലം (Memory level)", "ധാരണാ തലം (Understanding level)", "പ്രതിഫലന തലം (Reflective level)", "അനുബന്ധന തലം"],
+      "hint": "മൂന്ന് അധ്യാപന തലങ്ങളിൽ ഏറ്റവും ഉയർന്നതും വിദ്യാർത്ഥി കേന്ദ്രീകൃതവുമായ തലമാണിത്.",
+      "explanation": "പ്രതിഫലന തലത്തിലാണ് (Reflective level) വിദ്യാർത്ഥികൾ സ്വതന്ത്രമായി ചിന്തിക്കാനും പ്രശ്നങ്ങൾ പരിഹരിക്കാനും ശ്രമിക്കുന്നത്."
+    }
+  },
+  {
+    "id": "SET-TA-0002",
+    "exams": ["kerala-set"],
+    "papers": ["paper-1"],
+    "subject": "set-teaching",
+    "topic": { "en": "Micro-teaching", "ml": "മൈക്രോ-ടീച്ചിംഗ്" },
+    "difficulty": "easy",
+    "answer": "A",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala SET Paper I)",
+    "en": {
+      "question": "Micro-teaching is primarily a teacher-training technique designed to:",
+      "options": [
+        "Practise one specific teaching skill at a time in a scaled-down classroom",
+        "Teach an entire semester syllabus in a single lecture",
+        "Replace classroom teaching completely with recorded videos",
+        "Evaluate students' final examination grades"
+      ],
+      "hint": "It reduces class size, lesson duration, and focuses on a single skill.",
+      "explanation": "Developed by Dwight Allen at Stanford University, micro-teaching scales down class size (5–10 peers), time (5–10 minutes), and content so trainees can master one specific skill at a time with immediate feedback."
+    },
+    "ml": {
+      "question": "അധ്യാപക പരിശീലനത്തിലെ മൈക്രോ-ടീച്ചിംഗ് (Micro-teaching) പ്രധാനമായും എന്തിനാണ് ഉപയോഗിക്കുന്നത്?",
+      "options": [
+        "ചെറിയ ക്ലാസ്സ് സാഹചര്യത്തിൽ ഒരു സമയം ഒരു പ്രത്യേക അധ്യാപന നൈപുണ്യം പരിശീലിക്കാൻ",
+        "ഒരു സെമസ്റ്ററിലെ മുഴുവൻ പാഠഭാഗവും ഒറ്റ ക്ലാസ്സിൽ പഠിപ്പിക്കാൻ",
+        "ക്ലാസ്സ്മുറി അധ്യാപനത്തിന് പകരം വീഡിയോ മാത്രം കാണിക്കാൻ",
+        "വിദ്യാർത്ഥികളുടെ വാർഷിക പരീക്ഷാ മാർക്ക് നൽകാൻ"
+      ],
+      "hint": "സമയവും കുട്ടികളുടെ എണ്ണവും കുറച്ച് ഒരു പ്രത്യേക നൈപുണ്യത്തിൽ മാത്രം ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്ന രീതിയാണിത്.",
+      "explanation": "കുറഞ്ഞ സമയത്തിൽ (5–10 മിനിറ്റ്) കുറഞ്ഞ വിദ്യാർത്ഥികൾക്ക് മുന്നിൽ ഒരു അധ്യാപന നൈപുണ്യം മാത്രം പരിശീലിച്ച് മെച്ചപ്പെടുത്താനുള്ള രീതിയാണ് മൈക്രോ-ടീച്ചിംഗ്."
+    }
+  },
+  {
+    "id": "SET-GK-0003",
+    "exams": ["kerala-set", "kerala-psc"],
+    "papers": ["paper-1", "general-100"],
+    "subject": "set-gk",
+    "topic": { "en": "Indian Polity & Institutions", "ml": "ഇന്ത്യൻ ഭരണസംവിധാനവും സ്ഥാപനങ്ങളും" },
+    "difficulty": "medium",
+    "answer": "B",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala SET Paper I)",
+    "en": {
+      "question": "Which body replaced the Planning Commission of India on 1 January 2015?",
+      "options": ["Finance Commission", "NITI Aayog", "National Development Council", "Inter-State Council"],
+      "hint": "Its full name stands for National Institution for Transforming India.",
+      "explanation": "NITI Aayog (National Institution for Transforming India) was established on 1 January 2015 as the Government of India's public policy think tank, replacing the Planning Commission."
+    },
+    "ml": {
+      "question": "2015 ജനുവരി 1-ന് ഇന്ത്യയിലെ ആസൂത്രണ കമ്മീഷന് (Planning Commission) പകരമായി നിലവിൽ വന്ന സ്ഥാപനം ഏതാണ്?",
+      "options": ["ധനകാര്യ കമ്മീഷൻ", "നീതി ആയോഗ് (NITI Aayog)", "ദേശീയ വികസന സമിതി", "അന്തർസംസ്ഥാന കൗൺസിൽ"],
+      "hint": "National Institution for Transforming India എന്നതാണ് ഇതിന്റെ പൂർണ്ണരൂപം.",
+      "explanation": "2015 ജനുവരി 1-ന് ആസൂത്രണ കമ്മീഷന് പകരമായി രൂപീകരിച്ച നയരൂപീകരണ സ്ഥാപനമാണ് നീതി ആയോഗ്."
+    }
+  },
+  {
+    "id": "SET-GK-0004",
+    "exams": ["kerala-set"],
+    "papers": ["paper-1"],
+    "subject": "set-gk",
+    "topic": { "en": "Environment & Agreements", "ml": "പരിസ്ഥിതിയും അന്താരാഷ്ട്ര ഉടമ്പടികളും" },
+    "difficulty": "medium",
+    "answer": "D",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala SET Paper I)",
+    "en": {
+      "question": "The Montreal Protocol (1987) is an international treaty primarily aimed at protecting:",
+      "options": ["Wetlands of international importance", "Endangered migratory species", "Coral reefs in tropical oceans", "The stratospheric ozone layer"],
+      "hint": "It focuses on phasing out CFCs and other ozone-depleting substances.",
+      "explanation": "The Montreal Protocol (signed in 1987) successfully phased out substances responsible for ozone depletion, such as chlorofluorocarbons (CFCs)."
+    },
+    "ml": {
+      "question": "1987-ലെ മോൺട്രിയൽ പ്രോട്ടോക്കോൾ (Montreal Protocol) പ്രധാനമായും എന്തിന്റെ സംരക്ഷണത്തിനായുള്ള അന്താരാഷ്ട്ര ഉടമ്പടിയാണ്?",
+      "options": ["തണ്ണീർത്തടങ്ങളുടെ സംരക്ഷണം", "ദേശാടന പക്ഷികളുടെ സംരക്ഷണം", "പവിഴപ്പുറ്റുകളുടെ സംരക്ഷണം", "ഓസോൺ പാളിയുടെ സംരക്ഷണം"],
+      "hint": "CFC പോലുള്ള വാതകങ്ങളുടെ ഉപയോഗം നിയന്ത്രിക്കുന്നതുമായി ബന്ധപ്പെട്ട ഉടമ്പടിയാണിത്.",
+      "explanation": "ഓസോൺ പാളിക്ക് ദോഷം ചെയ്യുന്ന CFC പോലുള്ള പദാർത്ഥങ്ങളുടെ ഉപയോഗം ഘട്ടംഘട്ടമായി ഒഴിവാക്കാനാണ് 1987-ൽ മോൺട്രിയൽ പ്രോട്ടോക്കോൾ നിലവിൽ വന്നത്."
+    }
+  },
+  {
+    "id": "SET-TA-0005",
+    "exams": ["kerala-set"],
+    "papers": ["paper-1"],
+    "subject": "set-teaching",
+    "topic": { "en": "Educational Technology", "ml": "വിദ്യാഭ്യാസ സാങ്കേതികവിദ്യ" },
+    "difficulty": "medium",
+    "answer": "B",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala SET Paper I)",
+    "en": {
+      "question": "What does MOOC stand for in modern higher education?",
+      "options": [
+        "Managed Online Orientation Curriculum",
+        "Massive Open Online Course",
+        "Modular Offline Open Classroom",
+        "Multimedia Open Official Certification"
+      ],
+      "hint": "Platforms like SWAYAM deliver these courses to large numbers of learners over the internet.",
+      "explanation": "MOOC stands for Massive Open Online Course — an online course aimed at unlimited participation and open access via the web, such as India's SWAYAM platform."
+    },
+    "ml": {
+      "question": "ആധുനിക ഉന്നത വിദ്യാഭ്യാസ രംഗത്തെ MOOC എന്നതിന്റെ പൂർണ്ണരൂപം എന്താണ്?",
+      "options": [
+        "Managed Online Orientation Curriculum",
+        "Massive Open Online Course",
+        "Modular Offline Open Classroom",
+        "Multimedia Open Official Certification"
+      ],
+      "hint": "SWAYAM പോലുള്ള ഓൺലൈൻ പഠന പ്ലാറ്റ്‌ഫോമുകൾ നൽകുന്ന കോഴ്സുകളാണിവ.",
+      "explanation": "MOOC എന്നാൽ Massive Open Online Course എന്നാണ്. ഇന്റർനെറ്റ് വഴി ആർക്കും പങ്കെടുക്കാവുന്ന ഓൺലൈൻ കോഴ്സുകളാണിവ."
+    }
+  },
+  {
+    "id": "SET-TA-0006",
+    "exams": ["kerala-set"],
+    "papers": ["paper-1"],
+    "subject": "set-teaching",
+    "topic": { "en": "Research Basics", "ml": "ഗവേഷണ അടിസ്ഥാനങ്ങൾ" },
+    "difficulty": "hard",
+    "questionType": "statement",
+    "noShuffle": true,
+    "answer": "A",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala SET Paper I)",
+    "en": {
+      "question": "Consider the following statements regarding Action Research in schools:\nStatement I: Action Research is conducted by practitioners such as teachers to solve immediate, local classroom problems.\nStatement II: The primary goal of Action Research is to formulate universal laws generalisable to all populations worldwide.\nWhich of the above statements is/are correct?",
+      "options": [
+        "Only Statement I is correct",
+        "Only Statement II is correct",
+        "Both Statement I and Statement II are correct",
+        "Neither Statement I nor Statement II is correct"
+      ],
+      "hint": "Action research focuses on immediate practical improvement in a specific setting, unlike fundamental research.",
+      "explanation": "Statement I is correct: Action Research empowers teachers to systematically solve immediate local classroom issues. Statement II is incorrect because formulating universal laws is the goal of Fundamental (Basic) Research."
+    },
+    "ml": {
+      "question": "സ്കൂളുകളിലെ ആക്ഷൻ റിസർച്ചിനെ (Action Research) സംബന്ധിച്ച പ്രസ്താവനകൾ പരിശോധിക്കുക:\nപ്രസ്താവന I: ക്ലാസ്സ്മുറിയിലെ പ്രാദേശികവും അടിയന്തരവുമായ പ്രശ്നങ്ങൾ പരിഹരിക്കാൻ അധ്യാപകർ സ്വയം നടത്തുന്ന ഗവേഷണമാണിത്.\nപ്രസ്താവന II: ലോകമെമ്പാടും ബാധകമാകുന്ന സാർവത്രിക സിദ്ധാന്തങ്ങൾ രൂപീകരിക്കുകയാണ് ആക്ഷൻ റിസർച്ചിന്റെ പ്രധാന ലക്ഷ്യം.\nഏത് പ്രസ്താവനയാണ് ശരി?",
+      "options": [
+        "പ്രസ്താവന I മാത്രം ശരി",
+        "പ്രസ്താവന II മാത്രം ശരി",
+        "പ്രസ്താവന I ഉം II ഉം ശരിയാണ്",
+        "രണ്ടും തെറ്റാണ്"
+      ],
+      "hint": "പ്രാദേശിക പ്രശ്നപരിഹാരമാണോ അതോ സാർവത്രിക സിദ്ധാന്ത നിർമ്മാണമാണോ ആക്ഷൻ റിസർച്ചിന്റെ ലക്ഷ്യം?",
+      "explanation": "പ്രസ്താവന I മാത്രമാണ് ശരി. സാർവത്രിക സിദ്ധാന്തങ്ങൾ രൂപീകരിക്കുന്നത് അടിസ്ഥാന ഗവേഷണത്തിന്റെ (Fundamental Research) ലക്ഷ്യമാണ്."
+    }
+  }
+]

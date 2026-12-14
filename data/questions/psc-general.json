@@ -1,0 +1,254 @@
+[
+  {
+    "id": "PSC-KH-0001",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "kerala-history",
+    "topic": { "en": "Kerala Renaissance", "ml": "കേരള നവോത്ഥാനം" },
+    "difficulty": "easy",
+    "answer": "B",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "In which year was the Aruvippuram Siva Prathishta performed by Sree Narayana Guru?",
+      "options": ["1885", "1888", "1891", "1903"],
+      "hint": "It took place on the night of Maha Shivaratri in the late 1880s.",
+      "explanation": "Sree Narayana Guru consecrated the Siva idol at Aruvippuram on Maha Shivaratri in 1888, marking a landmark turning point in the Kerala Renaissance movement."
+    },
+    "ml": {
+      "question": "ശ്രീനാരായണ ഗുരു അരുവിപ്പുറം ശിവപ്രതിഷ്ഠ നടത്തിയ വർഷം ഏതാണ്?",
+      "options": ["1885", "1888", "1891", "1903"],
+      "hint": "1880-കളുടെ അവസാനത്തിൽ മഹാശിവരാത്രി രാത്രിയിലാണ് ഇത് നടന്നത്.",
+      "explanation": "1888-ലെ മഹാശിവരാത്രി നാളിലാണ് ശ്രീനാരായണ ഗുരു അരുവിപ്പുറം പ്രതിഷ്ഠ നടത്തിയത്. കേരള നവോത്ഥാന ചരിത്രത്തിലെ സുപ്രധാന വഴിത്തിരിവായിരുന്നു ഇത്."
+    }
+  },
+  {
+    "id": "PSC-KH-0002",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "kerala-history",
+    "topic": { "en": "Kerala Renaissance", "ml": "കേരള നവോത്ഥാനം" },
+    "difficulty": "easy",
+    "answer": "C",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "Who founded the Sadhu Jana Paripalana Sangham (SJPS) in 1907?",
+      "options": ["Chattampi Swamikal", "Poykayil Yohannan", "Ayyankali", "Pandit Karuppan"],
+      "hint": "He also led the historic Villuvandi (bullock cart) protest in 1893.",
+      "explanation": "Mahatma Ayyankali founded the Sadhu Jana Paripalana Sangham in 1907 to fight for the educational and social upliftment of marginalised communities in Travancore."
+    },
+    "ml": {
+      "question": "1907-ൽ സാധുജന പരിപാലന സംഘം (SJPS) സ്ഥാപിച്ചത് ആരാണ്?",
+      "options": ["ചട്ടമ്പി സ്വാമികൾ", "പൊയ്കയിൽ യോഹന്നാൻ", "അയ്യങ്കാളി", "പണ്ഡിറ്റ് കറുപ്പൻ"],
+      "hint": "1893-ൽ ചരിത്രപ്രസിദ്ധമായ വില്ലുവണ്ടി സമരം നയിച്ചതും ഇദ്ദേഹമാണ്.",
+      "explanation": "തിരുവിതാംകൂറിലെ പാർശ്വവൽക്കരിക്കപ്പെട്ട വിഭാഗങ്ങളുടെ വിദ്യാഭ്യാസത്തിനും സാമൂഹിക ഉന്നമനത്തിനുമായി 1907-ൽ മഹാത്മാ അയ്യങ്കാളിയാണ് സാധുജന പരിപാലന സംഘം സ്ഥാപിച്ചത്."
+    }
+  },
+  {
+    "id": "PSC-CN-0003",
+    "exams": ["kerala-psc", "kerala-set"],
+    "papers": ["general-100", "general-90min", "paper-1"],
+    "subject": "constitution",
+    "topic": { "en": "Fundamental Rights", "ml": "മൗലികാവകാശങ്ങൾ" },
+    "difficulty": "easy",
+    "answer": "D",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "Which Article of the Indian Constitution was described by Dr. B. R. Ambedkar as the 'Heart and Soul of the Constitution'?",
+      "options": ["Article 14", "Article 19", "Article 21", "Article 32"],
+      "hint": "It guarantees the Right to Constitutional Remedies.",
+      "explanation": "Article 32 provides the Right to Constitutional Remedies, enabling citizens to approach the Supreme Court directly for the enforcement of Fundamental Rights."
+    },
+    "ml": {
+      "question": "ഇന്ത്യൻ ഭരണഘടനയുടെ 'ഹൃദയവും ആത്മാവും' എന്ന് ഡോ. ബി. ആർ. അംബേദ്കർ വിശേഷിപ്പിച്ച അനുച്ഛേദം ഏതാണ്?",
+      "options": ["അനുച്ഛേദം 14", "അനുച്ഛേദം 19", "അനുച്ഛേദം 21", "അനുച്ഛേദം 32"],
+      "hint": "ഭരണഘടനാപരമായ പ്രതിവിധികൾക്കുള്ള അവകാശം ഉറപ്പുനൽകുന്ന അനുച്ഛേദമാണിത്.",
+      "explanation": "മൗലികാവകാശങ്ങൾ സംരക്ഷിക്കുന്നതിനായി സുപ്രീം കോടതിയെ നേരിട്ട് സമീപിക്കാൻ പൗരന്മാർക്ക് അവകാശം നൽകുന്ന അനുച്ഛേദം 32-നെയാണ് ഡോ. ബി. ആർ. അംബേദ്കർ ഭരണഘടനയുടെ ഹൃദയവും ആത്മാവും എന്ന് വിശേഷിപ്പിച്ചത്."
+    }
+  },
+  {
+    "id": "PSC-CN-0004",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "constitution",
+    "topic": { "en": "Constitutional Amendments", "ml": "ഭരണഘടനാ ഭേദഗതികൾ" },
+    "difficulty": "medium",
+    "answer": "A",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "Which Constitutional Amendment inserted Article 21A, making free and compulsory education a Fundamental Right for children aged 6 to 14?",
+      "options": ["86th Amendment Act, 2002", "42nd Amendment Act, 1976", "73rd Amendment Act, 1992", "44th Amendment Act, 1978"],
+      "hint": "It was passed in the year 2002.",
+      "explanation": "The 86th Constitutional Amendment Act, 2002 inserted Article 21A into Part III of the Constitution, making elementary education for children aged 6–14 a Fundamental Right."
+    },
+    "ml": {
+      "question": "6 മുതൽ 14 വയസ്സുവരെയുള്ള കുട്ടികൾക്ക് സൗജന്യവും നിർബന്ധിതവുമായ വിദ്യാഭ്യാസം മൗലികാവകാശമാക്കുന്ന അനുച്ഛേദം 21A കൂട്ടിച്ചേർത്ത ഭേദഗതി ഏതാണ്?",
+      "options": ["86-ാം ഭേദഗതി (2002)", "42-ാം ഭേദഗതി (1976)", "73-ാം ഭേദഗതി (1992)", "44-ാം ഭേദഗതി (1978)"],
+      "hint": "2002-ലാണ് ഈ ഭരണഘടനാ ഭേദഗതി പാസാക്കിയത്.",
+      "explanation": "2002-ലെ 86-ാം ഭരണഘടനാ ഭേദഗതിയിലൂടെയാണ് അനുച്ഛേദം 21A ഭരണഘടനയിൽ ഉൾപ്പെടുത്തിയത്."
+    }
+  },
+  {
+    "id": "PSC-GEO-0005",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "geography",
+    "topic": { "en": "Kerala Geography", "ml": "കേരള ഭൂമിശാസ്ത്രം" },
+    "difficulty": "easy",
+    "answer": "B",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "Which is the longest river in Kerala?",
+      "options": ["Bharathapuzha", "Periyar", "Pamba", "Chaliyar"],
+      "hint": "Its total length is approximately 244 kilometres.",
+      "explanation": "Periyar is the longest river in Kerala (244 km), originating from the Sivagiri hills in the Western Ghats. Bharathapuzha (209 km) is the second longest."
+    },
+    "ml": {
+      "question": "കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി ഏതാണ്?",
+      "options": ["ഭാരതപ്പുഴ", "പെരിയാർ", "പമ്പ", "ചാലിയാർ"],
+      "hint": "ഏകദേശം 244 കിലോമീറ്റർ നീളമുള്ള നദിയാണിത്.",
+      "explanation": "പശ്ചിമഘട്ടത്തിലെ ശിവഗിരി മലകളിൽ നിന്ന് ഉത്ഭവിക്കുന്ന പെരിയാറാണ് (244 കി.മീ.) കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി. രണ്ടാമത്തേത് ഭാരതപ്പുഴയാണ് (209 കി.മീ.)."
+    }
+  },
+  {
+    "id": "PSC-SCI-0006",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "science",
+    "topic": { "en": "Human Biology & Vitamins", "ml": "മനുഷ്യ ശരീരവും വിറ്റാമിനുകളും" },
+    "difficulty": "easy",
+    "answer": "C",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "Deficiency of which vitamin causes Scurvy?",
+      "options": ["Vitamin A", "Vitamin B1", "Vitamin C", "Vitamin D"],
+      "hint": "Its chemical name is Ascorbic Acid and it is abundant in citrus fruits.",
+      "explanation": "Vitamin C (Ascorbic Acid) deficiency causes Scurvy, characterised by bleeding gums and slow wound healing. Vitamin A deficiency causes Night Blindness, B1 causes Beriberi, and D causes Rickets."
+    },
+    "ml": {
+      "question": "ഏത് വിറ്റാമിന്റെ അഭാവം മൂലമാണ് സ്കർവി (Scurvy) എന്ന രോഗം ഉണ്ടാകുന്നത്?",
+      "options": ["വിറ്റാമിൻ A", "വിറ്റാമിൻ B1", "വിറ്റാമിൻ C", "വിറ്റാമിൻ D"],
+      "hint": "അസ്കോർബിക് ആസിഡ് എന്ന രാസനാമമുള്ളതും നാരങ്ങാവർഗ്ഗ പഴങ്ങളിൽ ധാരാളമായി കാണപ്പെടുന്നതുമായ വിറ്റാമിനാണിത്.",
+      "explanation": "വിറ്റാമിൻ C (അസ്കോർബിക് ആസിഡ്) യുടെ കുറവാണ് മോണയിൽ നിന്ന് രക്തം വരുന്ന സ്കർവി രോഗത്തിന് കാരണം."
+    }
+  },
+  {
+    "id": "PSC-MATH-0007",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "maths-mental",
+    "topic": { "en": "Percentages", "ml": "ശതമാനം" },
+    "difficulty": "medium",
+    "answer": "B",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "The price of an article is increased by 20% and then decreased by 20%. What is the net percentage change in its price?",
+      "options": ["No change (0%)", "4% decrease", "4% increase", "2% decrease"],
+      "hint": "Try calculating with an initial price of 100.",
+      "explanation": "Step 1: Let initial price = 100.\nStep 2: After 20% increase -> 100 + 20 = 120.\nStep 3: After 20% decrease -> 120 - (20% of 120) = 120 - 24 = 96.\nStep 4: Net change = 96 - 100 = -4, which is a 4% decrease."
+    },
+    "ml": {
+      "question": "ഒരു സാധനത്തിന്റെ വില ആദ്യം 20% കൂട്ടുകയും പിന്നീട് 20% കുറയ്ക്കുകയും ചെയ്തു. എങ്കിൽ വിലയിലുണ്ടായ ആകെ മാറ്റം എത്ര ശതമാനമാണ്?",
+      "options": ["മാറ്റമില്ല (0%)", "4% കുറവ്", "4% വർദ്ധനവ്", "2% കുറവ്"],
+      "hint": "ആദ്യ വില 100 രൂപയായി സങ്കൽപ്പിച്ച് കണക്കുകൂട്ടി നോക്കൂ.",
+      "explanation": "ഘട്ടം 1: ആദ്യ വില = 100.\nഘട്ടം 2: 20% കൂട്ടുമ്പോൾ = 120.\nഘട്ടം 3: 120-ന്റെ 20% = 24. കുറയ്ക്കുമ്പോൾ = 120 - 24 = 96.\nഘട്ടം 4: ആകെ മാറ്റം = 100 - 96 = 4% കുറവ്."
+    }
+  },
+  {
+    "id": "PSC-MATH-0008",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "maths-mental",
+    "topic": { "en": "Time and Work", "ml": "സമയവും ജോലിയും" },
+    "difficulty": "medium",
+    "answer": "A",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "A can complete a piece of work in 12 days and B can complete the same work in 24 days. In how many days can they complete it working together?",
+      "options": ["8 days", "9 days", "10 days", "6 days"],
+      "hint": "Use the formula (A × B) / (A + B).",
+      "explanation": "Step 1: A's 1 day work = 1/12; B's 1 day work = 1/24.\nStep 2: Together in 1 day = 1/12 + 1/24 = 3/24 = 1/8.\nStep 3: Total days together = 8 days."
+    },
+    "ml": {
+      "question": "A-യ്ക്ക് ഒരു ജോലി 12 ദിവസം കൊണ്ടും B-യ്ക്ക് അതേ ജോലി 24 ദിവസം കൊണ്ടും പൂർത്തിയാക്കാം. ഇരുവരും ഒരുമിച്ച് ചെയ്താൽ എത്ര ദിവസം കൊണ്ട് ജോലി തീരും?",
+      "options": ["8 ദിവസം", "9 ദിവസം", "10 ദിവസം", "6 ദിവസം"],
+      "hint": "(A × B) / (A + B) എന്ന സൂത്രവാക്യം ഉപയോഗിക്കാം.",
+      "explanation": "ഘട്ടം 1: ഒരുമിച്ച് ചെയ്യുമ്പോൾ വേണ്ട സമയം = (12 × 24) / (12 + 24).\nഘട്ടം 2: 288 / 36 = 8 ദിവസം."
+    }
+  },
+  {
+    "id": "PSC-IH-0009",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "indian-history",
+    "topic": { "en": "Indian National Movement", "ml": "ഇന്ത്യൻ സ്വാതന്ത്ര്യ സമരം" },
+    "difficulty": "medium",
+    "answer": "C",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "Which session of the Indian National Congress passed the 'Purna Swaraj' (Complete Independence) resolution in December 1929?",
+      "options": ["Calcutta Session", "Karachi Session", "Lahore Session", "Lucknow Session"],
+      "hint": "It was presided over by Jawaharlal Nehru on the banks of the River Ravi.",
+      "explanation": "The Lahore Session of the Indian National Congress in December 1929, presided over by Jawaharlal Nehru, adopted the Purna Swaraj resolution and declared 26 January 1930 as Independence Day."
+    },
+    "ml": {
+      "question": "1929 ഡിസംബറിൽ 'പൂർണ്ണ സ്വരാജ്' പ്രമേയം പാസാക്കിയ ഇന്ത്യൻ നാഷണൽ കോൺഗ്രസ് സമ്മേളനം നടന്നത് എവിടെയാണ്?",
+      "options": ["കൽക്കട്ട സമ്മേളനം", "കറാച്ചി സമ്മേളനം", "ലാഹോർ സമ്മേളനം", "ലഖ്‌നൗ സമ്മേളനം"],
+      "hint": "രവി നദിയുടെ തീരത്ത് ജവഹർലാൽ നെഹ്‌റുവിന്റെ അധ്യക്ഷതയിലാണ് ഈ സമ്മേളനം നടന്നത്.",
+      "explanation": "1929 ഡിസംബറിൽ ജവഹർലാൽ നെഹ്‌റുവിന്റെ അധ്യക്ഷതയിൽ നടന്ന ലാഹോർ സമ്മേളനത്തിലാണ് പൂർണ്ണ സ്വരാജ് പ്രമേയം പാസാക്കിയത്."
+    }
+  },
+  {
+    "id": "PSC-GK-0010",
+    "exams": ["kerala-psc"],
+    "papers": ["general-100", "general-90min"],
+    "subject": "gk",
+    "topic": { "en": "Statement Based GK", "ml": "പ്രസ്താവന അടിസ്ഥാന ചോദ്യങ്ങൾ" },
+    "difficulty": "hard",
+    "questionType": "statement",
+    "noShuffle": true,
+    "answer": "C",
+    "permittedLanguages": ["en", "ml"],
+    "isPYQ": false,
+    "verified": true,
+    "source": "Lakshyam Syllabus-Based Model Questions (Kerala PSC)",
+    "en": {
+      "question": "Consider the following statements about the Vaikom Satyagraha (1924–1925):\nStatement I: It was organised to demand the right of marginalised communities to use the public roads around the Vaikom Mahadeva Temple.\nStatement II: T. K. Madhavan, K. Kelappan, and Mannathu Padmanabhan were prominent leaders associated with the movement.\nWhich of the statements given above is/are correct?",
+      "options": ["Only Statement I is correct", "Only Statement II is correct", "Both Statement I and Statement II are correct", "Neither Statement I nor Statement II is correct"],
+      "hint": "Think about both the core objective of Vaikom Satyagraha and the leaders who led the Savarna Jatha and agitation.",
+      "explanation": "Both statements are correct. The Vaikom Satyagraha (1924–25) fought for freedom of movement on public approach roads around the Vaikom Temple, with leaders including T. K. Madhavan, K. Kelappan, K. P. Kesava Menon, and Mannathu Padmanabhan (who led the Savarna Jatha)."
+    },
+    "ml": {
+      "question": "വൈക്കം സത്യാഗ്രഹത്തെ (1924–1925) സംബന്ധിച്ച താഴെ പറയുന്ന പ്രസ്താവനകൾ പരിശോധിക്കുക:\nപ്രസ്താവന I: വൈക്കം മഹാദേവ ക്ഷേത്രത്തിന് ചുറ്റുമുള്ള പൊതുവഴികളിലൂടെ എല്ലാവർക്കും സഞ്ചാരസ്വാതന്ത്ര്യം ആവശ്യപ്പെട്ടാണ് ഇത് സംഘടിപ്പിച്ചത്.\nപ്രസ്താവന II: ടി. കെ. മാധവൻ, കെ. കേളപ്പൻ, മന്നത്ത് പത്മനാഭൻ എന്നിവർ ഈ പ്രസ്ഥാനവുമായി ബന്ധപ്പെട്ട പ്രമുഖ നേതാക്കളായിരുന്നു.\nമുകളിൽ നൽകിയ പ്രസ്താവനകളിൽ ഏതാണ് ശരി?",
+      "options": ["പ്രസ്താവന I മാത്രം ശരി", "പ്രസ്താവന II മാത്രം ശരി", "പ്രസ്താവന I ഉം II ഉം ശരിയാണ്", "രണ്ട് പ്രസ്താവനകളും തെറ്റാണ്"],
+      "hint": "വൈക്കം സത്യാഗ്രഹത്തിന്റെ പ്രധാന ലക്ഷ്യവും അതിൽ പങ്കെടുത്ത നേതാക്കളെയും ഓർക്കുക.",
+      "explanation": "രണ്ട് പ്രസ്താവനകളും ശരിയാണ്. സഞ്ചാരസ്വാതന്ത്ര്യത്തിനായുള്ള വൈക്കം സത്യാഗ്രഹത്തിൽ ടി. കെ. മാധവൻ, കെ. കേളപ്പൻ, കെ. പി. കേശവമേനോൻ, സവർണ്ണ ജാഥ നയിച്ച മന്നത്ത് പത്മനാഭൻ എന്നിവർ പ്രധാന പങ്കുവഹിച്ചു."
+    }
+  }
+]

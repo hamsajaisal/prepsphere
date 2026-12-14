@@ -1,0 +1,226 @@
+{
+  "version": "1.0.0",
+  "exams": [
+    {
+      "id": "kerala-psc",
+      "name": { "en": "Kerala PSC", "ml": "കേരള PSC" },
+      "fullName": {
+        "en": "Kerala Public Service Commission",
+        "ml": "കേരള പബ്ലിക് സർവീസ് കമ്മീഷൻ"
+      },
+      "authority": {
+        "name": "Kerala Public Service Commission",
+        "url": "https://www.keralapsc.gov.in"
+      },
+      "description": {
+        "en": "General objective examinations (LDC, LGS, Degree Level, KAS Prelims) with +1 mark and -1/3 negative marking.",
+        "ml": "പൊതുവായ ഒബ്ജക്ടീവ് പരീക്ഷകൾ (LDC, LGS, ഡിഗ്രി ലെവൽ, KAS പ്രിലിംസ്) — +1 മാർക്ക്, -1/3 നെഗറ്റീവ് മാർക്ക്."
+      },
+      "permittedLanguages": ["en", "ml"],
+      "papers": [
+        {
+          "id": "general-100",
+          "name": { "en": "General Objective Paper (LDC / Degree Level)", "ml": "പൊതു ഒബ്ജക്ടീവ് പേപ്പർ (LDC / ഡിഗ്രി ലെവൽ)" },
+          "totalQuestions": 100,
+          "durationMinutes": 75,
+          "maxMarks": 100,
+          "marksCorrect": 1,
+          "negativeMark": 0.3333333333,
+          "negativeMarkLabel": { "en": "-1/3 (0.33) per wrong answer", "ml": "ഓരോ തെറ്റിനും -1/3 (0.33) മാർക്ക്" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        },
+        {
+          "id": "general-90min",
+          "name": { "en": "90-Minute Objective Paper (e.g. KAS Prelims)", "ml": "90 മിനിറ്റ് ഒബ്ജക്ടീവ് പേപ്പർ (ഉദാ: KAS പ്രിലിംസ്)" },
+          "totalQuestions": 100,
+          "durationMinutes": 90,
+          "maxMarks": 100,
+          "marksCorrect": 1,
+          "negativeMark": 0.3333333333,
+          "negativeMarkLabel": { "en": "-1/3 (0.33) per wrong answer", "ml": "ഓരോ തെറ്റിനും -1/3 (0.33) മാർക്ക്" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        }
+      ],
+      "subjects": [
+        { "id": "gk", "name": { "en": "General Knowledge", "ml": "പൊതുവിജ്ഞാനം" } },
+        { "id": "current-affairs", "name": { "en": "Current Affairs", "ml": "ആനുകാലിക സംഭവങ്ങൾ" } },
+        { "id": "kerala-history", "name": { "en": "Kerala History & Renaissance", "ml": "കേരള ചരിത്രവും നവോത്ഥാനവും" } },
+        { "id": "indian-history", "name": { "en": "Indian History", "ml": "ഇന്ത്യൻ ചരിത്രം" } },
+        { "id": "constitution", "name": { "en": "Indian Constitution & Civics", "ml": "ഇന്ത്യൻ ഭരണഘടനയും പൗരബോധവും" } },
+        { "id": "geography", "name": { "en": "Geography", "ml": "ഭൂമിശാസ്ത്രം" } },
+        { "id": "science", "name": { "en": "General Science", "ml": "പൊതുശാസ്ത്രം" } },
+        { "id": "maths-mental", "name": { "en": "Mathematics & Mental Ability", "ml": "ഗണിതവും മാനസിക ശേഷിയും" } },
+        { "id": "english", "name": { "en": "General English", "ml": "ജനറൽ ഇംഗ്ലീഷ്" }, "permittedLanguages": ["en"] },
+        { "id": "malayalam", "name": { "en": "Malayalam Language", "ml": "മലയാളം" }, "permittedLanguages": ["ml"] }
+      ]
+    },
+    {
+      "id": "ktet",
+      "name": { "en": "KTET", "ml": "KTET" },
+      "fullName": {
+        "en": "Kerala Teacher Eligibility Test (Categories I–IV)",
+        "ml": "കേരള ടീച്ചർ എലിജിബിലിറ്റി ടെസ്റ്റ് (വിഭാഗം I–IV)"
+      },
+      "authority": {
+        "name": "Kerala Pareeksha Bhavan",
+        "url": "https://ktet.kerala.gov.in"
+      },
+      "description": {
+        "en": "Categories I, II, III & IV (150 MCQs, 150 minutes, no negative marking). Focuses initially on common pedagogy & psychology portions.",
+        "ml": "വിഭാഗം I, II, III, IV (150 ചോദ്യങ്ങൾ, 150 മിനിറ്റ്, നെഗറ്റീവ് മാർക്ക് ഇല്ല). പൊതുവിഭാഗങ്ങളായ ശിശുവികസനം, മനഃശാസ്ത്രം, ബോധനശാസ്ത്രം എന്നിവയിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്നു."
+      },
+      "permittedLanguages": ["en", "ml"],
+      "papers": [
+        {
+          "id": "cat-1",
+          "name": { "en": "Category I (Lower Primary, Classes I–V)", "ml": "വിഭാഗം I (ലോവർ പ്രൈമറി, ക്ലാസ് 1–5)" },
+          "totalQuestions": 150,
+          "durationMinutes": 150,
+          "maxMarks": 150,
+          "marksCorrect": 1,
+          "negativeMark": 0,
+          "negativeMarkLabel": { "en": "No negative marking", "ml": "നെഗറ്റീവ് മാർക്ക് ഇല്ല" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        },
+        {
+          "id": "cat-2",
+          "name": { "en": "Category II (Upper Primary, Classes VI–VIII)", "ml": "വിഭാഗം II (അപ്പർ പ്രൈമറി, ക്ലാസ് 6–8)" },
+          "totalQuestions": 150,
+          "durationMinutes": 150,
+          "maxMarks": 150,
+          "marksCorrect": 1,
+          "negativeMark": 0,
+          "negativeMarkLabel": { "en": "No negative marking", "ml": "നെഗറ്റീവ് മാർക്ക് ഇല്ല" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        },
+        {
+          "id": "cat-3",
+          "name": { "en": "Category III (High School, Classes IX–X)", "ml": "വിഭാഗം III (ഹൈസ്കൂൾ, ക്ലാസ് 9–10)" },
+          "totalQuestions": 150,
+          "durationMinutes": 150,
+          "maxMarks": 150,
+          "marksCorrect": 1,
+          "negativeMark": 0,
+          "negativeMarkLabel": { "en": "No negative marking", "ml": "നെഗറ്റീവ് മാർക്ക് ഇല്ല" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        },
+        {
+          "id": "cat-4",
+          "name": { "en": "Category IV (Language & Specialist Teachers)", "ml": "വിഭാഗം IV (ഭാഷാ / സ്പെഷ്യലിസ്റ്റ് അധ്യാപകർ)" },
+          "totalQuestions": 150,
+          "durationMinutes": 150,
+          "maxMarks": 150,
+          "marksCorrect": 1,
+          "negativeMark": 0,
+          "negativeMarkLabel": { "en": "No negative marking", "ml": "നെഗറ്റീവ് മാർക്ക് ഇല്ല" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        }
+      ],
+      "subjects": [
+        { "id": "cdp", "name": { "en": "Child Development & Pedagogy", "ml": "ശിശുവികസനവും ബോധനശാസ്ത്രവും" } },
+        { "id": "ed-psychology", "name": { "en": "Educational & Adolescent Psychology", "ml": "വിദ്യാഭ്യാസ-കൗമാര മനഃശാസ്ത്രം" } },
+        { "id": "teaching-methodology", "name": { "en": "Pedagogy & Teaching Methodology", "ml": "ബോധനരീതികളും അധ്യാപന അഭിരുചിയും" } },
+        { "id": "inclusive-education", "name": { "en": "Inclusive Education & Curriculum", "ml": "ഉൾച്ചേർക്കൽ വിദ്യാഭ്യാസവും പാഠ്യപദ്ധതിയും" } },
+        { "id": "maths-science", "name": { "en": "Mathematics & Science", "ml": "ഗണിതവും ശാസ്ത്രവും" } },
+        { "id": "social-science", "name": { "en": "Social Science", "ml": "സാമൂഹ്യശാസ്ത്രം" } },
+        { "id": "english", "name": { "en": "English Language & Pedagogy", "ml": "ഇംഗ്ലീഷ് ഭാഷയും ബോധനശാസ്ത്രവും" }, "permittedLanguages": ["en"] },
+        { "id": "malayalam", "name": { "en": "Malayalam Language & Pedagogy", "ml": "മലയാളം ഭാഷയും ബോധനശാസ്ത്രവും" }, "permittedLanguages": ["ml"] }
+      ]
+    },
+    {
+      "id": "kerala-set",
+      "name": { "en": "Kerala SET", "ml": "കേരള SET" },
+      "fullName": {
+        "en": "Kerala State Eligibility Test (Paper I)",
+        "ml": "കേരള സ്റ്റേറ്റ് എലിജിബിലിറ്റി ടെസ്റ്റ് (പേപ്പർ I)"
+      },
+      "authority": {
+        "name": "LBS Centre for Science and Technology",
+        "url": "https://lbsedp.lbscentre.in"
+      },
+      "description": {
+        "en": "Paper I: General Knowledge (60 Qs) & Aptitude in Teaching (60 Qs). 120 marks, 2 hours, no negative marking.",
+        "ml": "പേപ്പർ I: പൊതുവിജ്ഞാനം (60 ചോദ്യങ്ങൾ), അധ്യാപന അഭിരുചി (60 ചോദ്യങ്ങൾ). 120 മാർക്ക്, 2 മണിക്കൂർ, നെഗറ്റീവ് മാർക്ക് ഇല്ല."
+      },
+      "permittedLanguages": ["en", "ml"],
+      "papers": [
+        {
+          "id": "paper-1",
+          "name": { "en": "Paper I (General Knowledge & Teaching Aptitude)", "ml": "പേപ്പർ I (പൊതുവിജ്ഞാനവും അധ്യാപന അഭിരുചിയും)" },
+          "totalQuestions": 120,
+          "durationMinutes": 120,
+          "maxMarks": 120,
+          "marksCorrect": 1,
+          "negativeMark": 0,
+          "negativeMarkLabel": { "en": "No negative marking", "ml": "നെഗറ്റീവ് മാർക്ക് ഇല്ല" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        }
+      ],
+      "subjects": [
+        { "id": "set-gk", "name": { "en": "Part A: General Knowledge", "ml": "ഭാഗം A: പൊതുവിജ്ഞാനം" } },
+        { "id": "set-teaching", "name": { "en": "Part B: Aptitude in Teaching", "ml": "ഭാഗം B: അധ്യാപന അഭിരുചി" } }
+      ]
+    },
+    {
+      "id": "ugc-net",
+      "name": { "en": "UGC NET", "ml": "UGC NET" },
+      "fullName": {
+        "en": "UGC National Eligibility Test (Paper I)",
+        "ml": "UGC നാഷണൽ എലിജിബിലിറ്റി ടെസ്റ്റ് (പേപ്പർ I)"
+      },
+      "authority": {
+        "name": "National Testing Agency (NTA)",
+        "url": "https://ugcnet.nta.ac.in"
+      },
+      "description": {
+        "en": "Paper I: 50 MCQs (10 units × 5 Qs), 100 marks (+2 each), no negative marking. Official question medium: English (no Malayalam translation).",
+        "ml": "പേപ്പർ I: 50 ചോദ്യങ്ങൾ (10 യൂണിറ്റുകൾ), 100 മാർക്ക് (+2 വീതം), നെഗറ്റീവ് മാർക്ക് ഇല്ല. ഔദ്യോഗിക ചോദ്യഭാഷ: ഇംഗ്ലീഷ്."
+      },
+      "permittedLanguages": ["en"],
+      "papers": [
+        {
+          "id": "paper-1",
+          "name": { "en": "Paper I (Teaching & Research Aptitude)", "ml": "പേപ്പർ I (Teaching & Research Aptitude)" },
+          "totalQuestions": 50,
+          "durationMinutes": 60,
+          "maxMarks": 100,
+          "marksCorrect": 2,
+          "negativeMark": 0,
+          "negativeMarkLabel": { "en": "No negative marking", "ml": "നെഗറ്റീവ് മാർക്ക് ഇല്ല" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en"],
+          "extendedTimePerHourMinutes": 20,
+          "officialDurationNote": {
+            "en": "In the actual NTA CBT exam, Paper I (50 Qs) and Paper II (100 Qs) share a combined 3-hour (180 min) session without a break. Standalone Paper I mock uses 60 minutes.",
+            "ml": "യഥാർത്ഥ NTA പരീക്ഷയിൽ പേപ്പർ I-നും പേപ്പർ II-നും കൂടി ആകെ 3 മണിക്കൂർ (180 മിനിറ്റ്) സമയമാണുള്ളത്. പേപ്പർ I മാത്രം മോക്ക് ചെയ്യുമ്പോൾ 60 മിനിറ്റ് നൽകുന്നു."
+          }
+        }
+      ],
+      "subjects": [
+        { "id": "net-teaching", "name": { "en": "Unit I: Teaching Aptitude", "ml": "യൂണിറ്റ് I: Teaching Aptitude" } },
+        { "id": "net-research", "name": { "en": "Unit II: Research Aptitude", "ml": "യൂണിറ്റ് II: Research Aptitude" } },
+        { "id": "net-comprehension", "name": { "en": "Unit III: Comprehension", "ml": "യൂണിറ്റ് III: Comprehension" } },
+        { "id": "net-communication", "name": { "en": "Unit IV: Communication", "ml": "യൂണിറ്റ് IV: Communication" } },
+        { "id": "net-reasoning", "name": { "en": "Units V–VI: Mathematical & Logical Reasoning", "ml": "യൂണിറ്റ് V–VI: Mathematical & Logical Reasoning" } },
+        { "id": "net-di", "name": { "en": "Unit VII: Data Interpretation", "ml": "യൂണിറ്റ് VII: Data Interpretation" } },
+        { "id": "net-ict", "name": { "en": "Unit VIII: Information & Communication Technology (ICT)", "ml": "യൂണിറ്റ് VIII: ICT" } },
+        { "id": "net-environment", "name": { "en": "Unit IX: People, Development & Environment", "ml": "യൂണിറ്റ് IX: People, Development & Environment" } },
+        { "id": "net-higher-ed", "name": { "en": "Unit X: Higher Education System", "ml": "യൂണിറ്റ് X: Higher Education System" } }
+      ]
+    }
+  ]
+}

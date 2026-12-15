@@ -1,10 +1,114 @@
 // PREPSPHERE Smart Revision, Offline Spaced Repetition, Adaptive Recommendations & Bookmarks
 
 import { t, pick } from '../core/i18n.js';
-import { questionBank, buildQuizItem } from '../core/questions.js';
+import { questionBank, buildQuizItem, LETTERS } from '../core/questions.js';
 import { getState, toggleBookmark } from '../core/storage.js';
 import { announce, escapeHTML } from '../core/a11y.js';
 import { startQuizSession } from './quiz-engine.js';
+
+function renderBookmarkCardsHTML(bookmarkedList, qLang) {
+  return bookmarkedList
+    .map((q) => {
+      const langObj = q[qLang]?.question ? q[qLang] : (q.en?.question ? q.en : q.ml);
+      const qText = langObj?.question || '';
+      const ansIdx = LETTERS.indexOf(String(q.answer || '').toUpperCase());
+      const ansText = ansIdx >= 0 && Array.isArray(langObj?.options) ? langObj.options[ansIdx] : '';
+      const explanation = langObj?.explanation || '';
+      const typeBadge = q.isPYQ
+        ? `<span class="badge badge-primary">${t('quiz.pyqBadge')}${q.year ? ` (${q.year})` : ''}</span>`
+        : `<span class="badge">${t('quiz.modelBadge')}</span>`;
+
+      return `
+        <article class="review-item">
+          <div class="row-between" style="margin-bottom: 8px;">
+            <div class="row">
+              ${typeBadge}
+              <span class="badge">${escapeHTML(pick(q.topic) || q.subject)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" data-remove-bm="${q.id}">${t('bookmarks.removeBtn')}</button>
+          </div>
+          <p style="color: var(--text-primary); font-weight: 600; white-space: pre-line; margin-bottom: 6px;">${escapeHTML(qText)}</p>
+          <details class="bookmark-answer-details">
+            <summary>${t('bookmarks.showAnswer')}</summary>
+            <div style="margin-top: 8px;">
+              <p style="margin-bottom: 6px;"><strong>${t('result.correctAnswer')}:</strong> ${escapeHTML(q.answer)}${ansText ? `. ${escapeHTML(ansText)}` : ''}</p>
+              ${explanation ? `<p class="field-hint" style="white-space: pre-line; margin-bottom: 4px;"><strong>${t('quiz.explanationHeading')}:</strong> ${escapeHTML(explanation)}</p>` : ''}
+              ${q.source ? `<p class="field-hint" style="margin-bottom: 0;"><strong>${t('quiz.sourceLabel')}:</strong> ${escapeHTML(q.source)}</p>` : ''}
+            </div>
+          </details>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+export function renderBookmarksView(container, { navigate }) {
+  const state = getState();
+  const qById = new Map(questionBank.all.map((q) => [q.id, q]));
+  const bookmarkedList = state.bookmarks.map((id) => qById.get(id)).filter(Boolean);
+  const qLang = state.settings.preferredQuestionLang || 'en';
+
+  const startBookmarkedQuiz = () => {
+    const items = bookmarkedList.map((q) => buildQuizItem(q, qLang));
+    startQuizSession(container, {
+      mode: 'revision',
+      title: t('tiles.bookmarksTitle'),
+      items,
+      questionLang: qLang,
+      onExit: () => navigate('bookmarks'),
+    });
+  };
+
+  container.innerHTML = `
+    <section class="stack" aria-labelledby="bm-heading">
+      <div class="card">
+        <h1 id="bm-heading" tabindex="-1">★ ${t('tiles.bookmarksTitle')} (${bookmarkedList.length})</h1>
+        <p>${t('tiles.bookmarksDesc')}</p>
+        <div class="alert alert-info" role="note" style="margin-top: 10px;">
+          ${escapeHTML(t('bookmarks.noteVsReview'))}
+        </div>
+        <div class="row" style="margin-top: 14px;">
+          <button type="button" class="btn btn-primary" id="bm-practise-btn" ${bookmarkedList.length === 0 ? 'disabled' : ''}>
+            ${t('bookmarks.practiseBtn')} (${bookmarkedList.length})
+          </button>
+          <button type="button" class="btn" id="bm-revision-btn">${t('nav.revision')}</button>
+          <button type="button" class="btn" id="bm-home-btn">${t('result.backHome')}</button>
+        </div>
+      </div>
+
+      ${bookmarkedList.length ? `
+        <div class="card">
+          <h2>${t('tiles.bookmarksTitle')} (${bookmarkedList.length})</h2>
+          <div class="stack">
+            ${renderBookmarkCardsHTML(bookmarkedList, qLang)}
+          </div>
+        </div>
+      ` : `
+        <div class="card stack">
+          <p style="margin-bottom: 0;">${escapeHTML(t('bookmarks.emptyHint'))}</p>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="bm-start-practice-btn">${t('tiles.practiceTitle')}</button>
+            <button type="button" class="btn" id="bm-start-mock-btn">${t('tiles.mockTitle')}</button>
+          </div>
+        </div>
+      `}
+    </section>
+  `;
+
+  container.querySelector('#bm-practise-btn')?.addEventListener('click', startBookmarkedQuiz);
+  container.querySelector('#bm-revision-btn')?.addEventListener('click', () => navigate('revision'));
+  container.querySelector('#bm-home-btn')?.addEventListener('click', () => navigate('home'));
+  container.querySelector('#bm-start-practice-btn')?.addEventListener('click', () => navigate('practice'));
+  container.querySelector('#bm-start-mock-btn')?.addEventListener('click', () => navigate('mock'));
+
+  container.querySelectorAll('[data-remove-bm]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      toggleBookmark(btn.dataset.removeBm);
+      announce('Bookmark removed.');
+      renderBookmarksView(container, { navigate });
+    });
+  });
+}
 
 export function renderRevisionView(container, { navigate }) {
   const state = getState();
@@ -113,17 +217,7 @@ export function renderRevisionView(container, { navigate }) {
         <div class="card">
           <h2>Saved Bookmarks (${bookmarkedList.length})</h2>
           <div class="stack">
-            ${bookmarkedList
-              .map((q) => {
-                const text = (q[qLang]?.question || q.en?.question || q.ml?.question || '').slice(0, 160);
-                return `
-                  <div class="row-between" style="padding: 10px 0; border-bottom: 1px solid var(--border-subtle);">
-                    <span><strong>${escapeHTML(pick(q.topic))}:</strong> ${escapeHTML(text)}</span>
-                    <button type="button" class="btn btn-sm" data-remove-bm="${q.id}">Remove</button>
-                  </div>
-                `;
-              })
-              .join('')}
+            ${renderBookmarkCardsHTML(bookmarkedList, qLang)}
           </div>
         </div>
       ` : ''}

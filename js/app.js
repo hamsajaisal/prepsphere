@@ -11,7 +11,7 @@ import { renderHomeView } from './features/home.js';
 import { renderPracticeView } from './features/practice.js';
 import { renderMockExamView } from './features/mock-exam.js';
 import { renderPyqView } from './features/pyq.js';
-import { renderRevisionView } from './features/revision.js';
+import { renderRevisionView, renderBookmarksView } from './features/revision.js';
 import { renderDashboardView } from './features/dashboard.js';
 import { renderPlannerView } from './features/planner.js';
 import { renderStudyView } from './features/study.js';
@@ -29,6 +29,7 @@ const NAV_ITEMS = [
   { id: 'mock', key: 'nav.mock' },
   { id: 'pyq', key: 'nav.pyq' },
   { id: 'revision', key: 'nav.revision' },
+  { id: 'bookmarks', key: 'nav.bookmarks' },
   { id: 'dashboard', key: 'nav.dashboard' },
   { id: 'study', key: 'nav.study' },
   { id: 'fun', key: 'nav.fun' },
@@ -173,6 +174,9 @@ async function navigate(route, { moveFocusToHeading = true } = {}) {
       case 'revision':
         renderRevisionView(main, { navigate });
         break;
+      case 'bookmarks':
+        renderBookmarksView(main, { navigate });
+        break;
       case 'downloads':
         await renderDownloadsView(main, { navigate });
         break;
@@ -217,7 +221,7 @@ async function navigate(route, { moveFocusToHeading = true } = {}) {
 
   if (moveFocusToHeading) {
     const heading = main.querySelector('h1');
-    moveFocus(heading || main);
+    moveFocus(heading || main, { scrollTop: true });
   }
 }
 
@@ -255,6 +259,10 @@ async function bootstrap() {
 
   initOfflineAndUpdates({ onStatusBanner: showStatusBanner });
   window.addEventListener('prepsphere:update-ready', () => showStatusBanner('update'));
+  window.addEventListener('prepsphere:navigate', (e) => {
+    const targetRoute = e.detail?.route;
+    if (targetRoute) navigate(targetRoute);
+  });
 
   updateShellText();
   navigate('home', { moveFocusToHeading: false });

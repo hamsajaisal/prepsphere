@@ -43,18 +43,44 @@ export function announce(message, priority = 'polite') {
 }
 
 /**
- * Programmatically move keyboard & screen reader focus to an element cleanly.
+ * Scroll the viewport immediately to the top of the page.
+ * Reliable across iOS Safari (iPhone), Android Chrome, and desktop browsers.
  */
-export function moveFocus(el, { scroll = true } = {}) {
+export function scrollToTop() {
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  } catch {
+    window.scrollTo(0, 0);
+  }
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+/**
+ * Programmatically move keyboard & screen reader focus to an element cleanly.
+ * Pass { scrollTop: true } on new questions, route changes, and result screens
+ * so iPhone/mobile users always land cleanly at the top while screen readers
+ * still receive immediate focus on the heading/question.
+ */
+export function moveFocus(el, { scroll = true, scrollTop = false } = {}) {
   if (!el) return;
   if (!el.hasAttribute('tabindex') && !isNativelyFocusable(el)) {
     el.setAttribute('tabindex', '-1');
   }
+  if (scrollTop) {
+    scrollToTop();
+  }
   requestAnimationFrame(() => {
+    if (scrollTop) {
+      scrollToTop();
+    }
     try {
-      el.focus({ preventScroll: !scroll });
+      el.focus({ preventScroll: scrollTop || !scroll });
     } catch {
       el.focus();
+    }
+    if (scrollTop) {
+      scrollToTop();
     }
   });
 }

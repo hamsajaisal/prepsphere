@@ -17,6 +17,7 @@
     "mock": "Mock Exams",
     "pyq": "Previous Papers",
     "revision": "Smart Revision",
+    "bookmarks": "Bookmarks",
     "dashboard": "Performance",
     "study": "Study Tools",
     "fun": "Fun Zone",
@@ -159,6 +160,8 @@
     "switchQMedium": "Question Language",
     "bookmark": "Bookmark",
     "bookmarked": "Bookmarked",
+    "bookmarkSavedHint": "Saved to Bookmarks — revisit anytime from the Bookmarks tab or Home.",
+    "bookmarkRemovedHint": "Removed from Bookmarks.",
     "markReview": "Mark for Review",
     "markedReview": "Marked for Review",
     "roughWork": "Rough Work",
@@ -213,11 +216,21 @@
     "filterAll": "All Questions",
     "filterWrong": "Incorrect Only",
     "filterMarked": "Marked for Review",
+    "filterBookmarked": "Bookmarked",
+    "viewBookmarks": "View Bookmarks ({n})",
     "yourAnswer": "Your Answer",
     "correctAnswer": "Correct Answer",
     "notAnswered": "Not answered",
     "practiceAgain": "Practise Again",
     "backHome": "Back to Home"
+  },
+
+  "bookmarks": {
+    "emptyHint": "No bookmarked questions yet. Tap ☆ Bookmark on any question during Practice, Mock Exam, or PYQ to save it here for later revision.",
+    "showAnswer": "Show Answer & Explanation",
+    "practiseBtn": "Practise Bookmarked Questions",
+    "removeBtn": "Remove",
+    "noteVsReview": "Bookmarked questions stay saved permanently on this device so you can revisit or practise them anytime. (Unlike 'Mark for Review', which is only for the current session.)"
   },
 
   "settings": {

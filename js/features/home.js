@@ -87,10 +87,10 @@ export function renderHomeView(container, { navigate, resumeSession }) {
           <span class="hero-stat-label">${t('home.statStreak')}</span>
           <span class="hero-stat-value">${state.stats.streakDays} ${t('home.days')}</span>
         </div>
-        <div class="hero-stat">
-          <span class="hero-stat-label">${t('home.statBookmarks')}</span>
+        <button type="button" class="hero-stat hero-stat-btn" data-nav="bookmarks" aria-label="${escapeHTML(t('home.statBookmarks'))}: ${state.bookmarks.length}. ${escapeHTML(t('tiles.bookmarksDesc'))}">
+          <span class="hero-stat-label">${t('home.statBookmarks')} ↗</span>
           <span class="hero-stat-value">${state.bookmarks.length}</span>
-        </div>
+        </button>
       </div>
     </section>
 
@@ -131,6 +131,10 @@ export function renderHomeView(container, { navigate, resumeSession }) {
         <button type="button" class="feature-tile" data-nav="revision">
           <span class="feature-tile-title">${t('tiles.revisionTitle')}</span>
           <span class="feature-tile-desc">${t('tiles.revisionDesc')}</span>
+        </button>
+        <button type="button" class="feature-tile" data-nav="bookmarks">
+          <span class="feature-tile-title">★ ${t('tiles.bookmarksTitle')}${state.bookmarks.length ? ` (${state.bookmarks.length})` : ''}</span>
+          <span class="feature-tile-desc">${t('tiles.bookmarksDesc')}</span>
         </button>
         <button type="button" class="feature-tile" data-nav="dashboard">
           <span class="feature-tile-title">${t('tiles.dashboardTitle')}</span>

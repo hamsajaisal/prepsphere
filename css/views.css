@@ -41,6 +41,38 @@
   padding: 12px 14px;
 }
 
+.hero-stat-btn {
+  text-align: left;
+  color: #ffffff;
+  width: 100%;
+  transition: background var(--dur-fast), transform var(--dur-fast), border-color var(--dur-fast);
+}
+
+.hero-stat-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.bookmark-answer-details {
+  margin-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+.bookmark-answer-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--brand-primary);
+  padding: 4px 0;
+}
+
+.bookmark-feedback-note {
+  margin-top: 10px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
 [data-theme="high-contrast"] .hero-stat {
   background: #141414;
   border-color: #ffffff;

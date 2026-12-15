@@ -370,6 +370,7 @@ export function startQuizSession(container, config) {
               </button>
             </div>
           </div>
+          <div id="bookmark-feedback-note" class="bookmark-feedback-note hidden" role="status"></div>
         </div>
 
         ${paletteHTML}
@@ -422,7 +423,12 @@ export function startQuizSession(container, config) {
       const bBtn = container.querySelector('#bookmark-btn');
       bBtn.setAttribute('aria-pressed', String(now));
       bBtn.textContent = now ? `★ ${t('quiz.bookmarked')}` : `☆ ${t('quiz.bookmark')}`;
-      announce(now ? 'Question bookmarked.' : 'Bookmark removed.');
+      const noteEl = container.querySelector('#bookmark-feedback-note');
+      if (noteEl) {
+        noteEl.textContent = now ? `★ ${t('quiz.bookmarkSavedHint')}` : t('quiz.bookmarkRemovedHint');
+        noteEl.classList.remove('hidden');
+      }
+      announce(now ? `Question bookmarked. ${t('quiz.bookmarkSavedHint')}` : t('quiz.bookmarkRemovedHint'));
     });
 
     // Mark for review
@@ -582,7 +588,7 @@ export function startQuizSession(container, config) {
 
     if (focusQuestion) {
       session.questionStartedAt = Date.now();
-      moveFocus(container.querySelector('#quiz-question-text'));
+      moveFocus(container.querySelector('#quiz-question-text'), { scrollTop: true });
     }
   }
 
@@ -803,8 +809,10 @@ export function startQuizSession(container, config) {
       const filteredIndices = summary.evaluatedIndices.filter((i) => {
         if (reviewFilter === 'wrong') return session.answers[i].selectedDisplayIdx !== null && !session.answers[i].finalCorrect;
         if (reviewFilter === 'marked') return session.marked[i];
+        if (reviewFilter === 'bookmarked') return isBookmarked(items[i].id);
         return true;
       });
+      const totalBookmarksCount = getState().bookmarks.length;
 
       const scoreDisplay = summary.officialScore
         ? `${summary.officialScore.totalMarks} / ${summary.officialScore.maxMarks}`
@@ -841,6 +849,7 @@ export function startQuizSession(container, config) {
 
             <div class="row" style="justify-content: center; margin-top: 18px;">
               ${onRetry ? `<button type="button" class="btn btn-primary" id="result-retry-btn">${t('result.practiceAgain')}</button>` : ''}
+              ${totalBookmarksCount > 0 ? `<button type="button" class="btn btn-secondary" id="result-bookmarks-btn">★ ${escapeHTML(t('result.viewBookmarks', { n: totalBookmarksCount }))}</button>` : ''}
               <button type="button" class="btn" id="result-home-btn">${t('result.backHome')}</button>
             </div>
           </div>
@@ -884,6 +893,7 @@ export function startQuizSession(container, config) {
                 <button type="button" class="btn btn-sm ${reviewFilter === 'all' ? 'btn-primary' : ''}" data-rf="all">${t('result.filterAll')}</button>
                 <button type="button" class="btn btn-sm ${reviewFilter === 'wrong' ? 'btn-primary' : ''}" data-rf="wrong">${t('result.filterWrong')}</button>
                 <button type="button" class="btn btn-sm ${reviewFilter === 'marked' ? 'btn-primary' : ''}" data-rf="marked">${t('result.filterMarked')}</button>
+                <button type="button" class="btn btn-sm ${reviewFilter === 'bookmarked' ? 'btn-primary' : ''}" data-rf="bookmarked">★ ${t('result.filterBookmarked')}</button>
               </div>
             </div>
 
@@ -899,11 +909,17 @@ export function startQuizSession(container, config) {
                     : a.finalCorrect
                       ? `<span class="badge badge-success">${t('result.correct')}</span>`
                       : `<span class="badge badge-error">${t('result.incorrect')}</span>`;
+                  const bmNow = isBookmarked(it.id);
                   return `
                     <article class="review-item">
                       <div class="row-between" style="margin-bottom: 6px;">
                         <strong>Q${i + 1}. ${escapeHTML(pick(it.topic))}</strong>
-                        ${statusBadge}
+                        <div class="row">
+                          <button type="button" class="btn btn-sm" data-toggle-bm="${it.id}" aria-pressed="${bmNow}">
+                            ${bmNow ? `★ ${t('quiz.bookmarked')}` : `☆ ${t('quiz.bookmark')}`}
+                          </button>
+                          ${statusBadge}
+                        </div>
                       </div>
                       <p style="color: var(--text-primary); font-weight: 600; white-space: pre-line;">${escapeHTML(it.question)}</p>
                       <p style="margin-bottom: 4px;"><strong>${t('result.yourAnswer')}:</strong> ${chosenOpt ? `${chosenOpt.letter}. ${escapeHTML(chosenOpt.text)}` : t('result.notAnswered')}</p>
@@ -926,13 +942,27 @@ export function startQuizSession(container, config) {
         });
       });
 
+      container.querySelectorAll('[data-toggle-bm]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const now = toggleBookmark(btn.dataset.toggleBm);
+          announce(now ? `Question bookmarked. ${t('quiz.bookmarkSavedHint')}` : t('quiz.bookmarkRemovedHint'));
+          renderView();
+        });
+      });
+
       const retryBtn = container.querySelector('#result-retry-btn');
       if (retryBtn && onRetry) retryBtn.addEventListener('click', () => onRetry());
+      const bmBtn = container.querySelector('#result-bookmarks-btn');
+      if (bmBtn) {
+        bmBtn.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('prepsphere:navigate', { detail: { route: 'bookmarks' } }));
+        });
+      }
       container.querySelector('#result-home-btn').addEventListener('click', () => onExit());
     };
 
     renderView();
-    moveFocus(container.querySelector('#result-heading'));
+    moveFocus(container.querySelector('#result-heading'), { scrollTop: true });
     announce(`Session finished. Score: ${summary.officialScore ? `${summary.officialScore.totalMarks} out of ${summary.officialScore.maxMarks}` : `${summary.correctCount} out of ${summary.evalCount}`}.`);
   }
 

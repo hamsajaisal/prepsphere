@@ -8,7 +8,7 @@ import {
   importBackupJSON,
   resetAllProgress,
 } from '../core/storage.js';
-import { announce, openModal } from '../core/a11y.js';
+import { announce, openModal, restoreFocus } from '../core/a11y.js';
 
 export function renderSettingsView(container, { navigate, refreshShell }) {
   const s = getState().settings;
@@ -102,6 +102,7 @@ export function renderSettingsView(container, { navigate, refreshShell }) {
     setLang(e.target.value);
     refreshShell();
     renderSettingsView(container, { navigate, refreshShell });
+    restoreFocus(container, '#st-lang');
     announce(e.target.value === 'ml' ? 'ഇന്റർഫേസ് ഭാഷ മലയാളമാക്കി മാറ്റി.' : 'Interface language changed to English.');
   });
 

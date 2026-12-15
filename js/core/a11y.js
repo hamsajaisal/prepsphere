@@ -85,6 +85,35 @@ export function moveFocus(el, { scroll = true, scrollTop = false } = {}) {
   });
 }
 
+/**
+ * Restore keyboard & screen reader focus to a recreated control after an in-view re-render,
+ * preventing TalkBack / VoiceOver / NVDA / JAWS from jumping back to the top of the page.
+ */
+export function restoreFocus(container, selectorOrId) {
+  if (!container || !selectorOrId) return;
+  const find = () =>
+    selectorOrId.startsWith('#') || selectorOrId.startsWith('[') || selectorOrId.startsWith('.')
+      ? container.querySelector(selectorOrId)
+      : container.querySelector(`#${CSS.escape(selectorOrId)}`);
+
+  const applyFocus = () => {
+    const el = find();
+    if (!el || el.disabled) return;
+    try {
+      el.focus({ preventScroll: true });
+    } catch {
+      el.focus();
+    }
+  };
+
+  applyFocus();
+  requestAnimationFrame(() => {
+    if (!document.activeElement || document.activeElement === document.body) {
+      applyFocus();
+    }
+  });
+}
+
 function isNativelyFocusable(el) {
   return /^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !el.disabled;
 }

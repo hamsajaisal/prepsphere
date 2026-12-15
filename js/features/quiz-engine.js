@@ -9,7 +9,7 @@
 // - Accessible Question Palette and non-spamming Timer in Mock Exam Mode.
 
 import { t, pick } from '../core/i18n.js';
-import { announce, moveFocus, openModal, escapeHTML } from '../core/a11y.js';
+import { announce, moveFocus, openModal, escapeHTML, restoreFocus } from '../core/a11y.js';
 import { buildQuizItem, LETTERS } from '../core/questions.js';
 import { calculateOfficialScore } from '../core/exams.js';
 import {
@@ -436,6 +436,7 @@ export function startQuizSession(container, config) {
       session.marked[idx] = !session.marked[idx];
       persistProgress();
       renderQuestion({ focusQuestion: false });
+      restoreFocus(container, '#mark-review-btn');
       announce(session.marked[idx] ? 'Question marked for review.' : 'Review mark removed.');
     });
 
@@ -609,6 +610,7 @@ export function startQuizSession(container, config) {
       playTone('click');
       persistProgress();
       renderQuestion({ focusQuestion: false });
+      restoreFocus(container, `[data-opt-idx="${optIdx}"]`);
       announce(`Selected option ${opt.letter}.`);
       return;
     }
@@ -939,14 +941,17 @@ export function startQuizSession(container, config) {
         btn.addEventListener('click', () => {
           reviewFilter = btn.dataset.rf;
           renderView();
+          restoreFocus(container, `[data-rf="${reviewFilter}"]`);
         });
       });
 
       container.querySelectorAll('[data-toggle-bm]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const now = toggleBookmark(btn.dataset.toggleBm);
+          const qId = btn.dataset.toggleBm;
+          const now = toggleBookmark(qId);
           announce(now ? `Question bookmarked. ${t('quiz.bookmarkSavedHint')}` : t('quiz.bookmarkRemovedHint'));
           renderView();
+          restoreFocus(container, `[data-toggle-bm="${qId}"]`);
         });
       });
 

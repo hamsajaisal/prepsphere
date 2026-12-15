@@ -5,7 +5,7 @@
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById } from '../core/exams.js';
 import { getState, persistState } from '../core/storage.js';
-import { announce, escapeHTML } from '../core/a11y.js';
+import { announce, escapeHTML, restoreFocus } from '../core/a11y.js';
 
 function generateOfflinePlan({ examId, examDate, dailyMinutes, subjectIds, preferredSlot }) {
   const exam = getExamById(examId);
@@ -156,6 +156,7 @@ export function renderPlannerView(container, { navigate }) {
       container.querySelector('#pl-exam').addEventListener('change', (e) => {
         state.studyPlan = { ...(plan || {}), examId: e.target.value, subjectIds: [] };
         render();
+        restoreFocus(container, '#pl-exam');
       });
 
       container.querySelector('#pl-generate-btn').addEventListener('click', () => {

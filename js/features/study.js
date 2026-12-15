@@ -3,7 +3,7 @@
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById } from '../core/exams.js';
 import { getState, persistState } from '../core/storage.js';
-import { announce, escapeHTML, moveFocus } from '../core/a11y.js';
+import { announce, escapeHTML, moveFocus, restoreFocus } from '../core/a11y.js';
 
 let cachedFlashcards = null;
 let cachedNotes = null;
@@ -142,13 +142,14 @@ export async function renderStudyView(container, { navigate }) {
       </section>
     `;
 
-    container.querySelector('#tab-fc').addEventListener('click', () => { activeTab = 'flashcards'; render(); });
-    container.querySelector('#tab-notes').addEventListener('click', () => { activeTab = 'notes'; render(); });
+    container.querySelector('#tab-fc').addEventListener('click', () => { activeTab = 'flashcards'; render(); restoreFocus(container, '#tab-fc'); });
+    container.querySelector('#tab-notes').addEventListener('click', () => { activeTab = 'notes'; render(); restoreFocus(container, '#tab-notes'); });
     container.querySelector('#st-exam-filter').addEventListener('change', (e) => {
       examFilter = e.target.value;
       cardIdx = 0;
       flipped = false;
       render();
+      restoreFocus(container, '#st-exam-filter');
     });
 
     const searchInput = container.querySelector('#st-search');

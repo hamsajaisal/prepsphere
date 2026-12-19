@@ -133,8 +133,8 @@
         "ml": "കേരള SET പേപ്പർ II — സുവോളജി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
       },
       "description": {
-        "en": "Complete 840 authentic Kerala SET Paper II Zoology PYQs across 7 sessions (Jan 2023 – Jan 2026; 839 active + 1 officially deleted) covering Physiology, Biochemistry, Genetics, Cell & Molecular Biology, Ecology, Evolution, Non-Chordata, Chordata & Biotechnology with LBS official final answer keys and explanations.",
-        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II സുവോളജി മുൻവർഷ ചോദ്യങ്ങളും LBS ഔദ്യോഗിക ഉത്തരസൂചികയും വിശദീകരണങ്ങളും (839 സജീവ ചോദ്യങ്ങൾ + 1 ഔദ്യോഗികമായി ഒഴിവാക്കിയത്)."
+        "en": "Complete 840 authentic Kerala SET Paper II Zoology PYQs across 7 sessions (Jan 2023 – Jan 2026; 834 active + 6 left out) covering Physiology, Biochemistry, Genetics, Cell & Molecular Biology, Ecology, Evolution, Non-Chordata, Chordata & Biotechnology with verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II സുവോളജി മുൻവർഷ ചോദ്യങ്ങളും LBS ഔദ്യോഗിക ഉത്തരസൂചികയും വിശദീകരണങ്ങളും (834 സജീവ ചോദ്യങ്ങൾ + 6 ഒഴിവാക്കിയവ)."
       }
     },
     {
@@ -148,8 +148,38 @@
         "ml": "കേരള SET പേപ്പർ II — ഹിസ്റ്ററി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
       },
       "description": {
-        "en": "Complete 840 authentic Kerala SET Paper II History PYQs across 7 sessions (Jan 2023 – Jan 2026; 836 active + 4 officially deleted) covering Historiography, Ancient, Medieval & Modern India, National Movement, Kerala History and World History with LBS official final answer keys and explanations.",
-        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ഹിസ്റ്ററി മുൻവർഷ ചോദ്യങ്ങളും LBS ഔദ്യോഗിക ഉത്തരസൂചികയും വിശദീകരണങ്ങളും (836 സജീവ ചോദ്യങ്ങൾ + 4 ഔദ്യോഗികമായി ഒഴിവാക്കിയത്)."
+        "en": "Complete 840 authentic Kerala SET Paper II History PYQs across 7 sessions (Jan 2023 – Jan 2026; 831 active + 9 left out) covering Historiography, Ancient, Medieval & Modern India, National Movement, Kerala History and World History with verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ഹിസ്റ്ററി മുൻവർഷ ചോദ്യങ്ങളും LBS ഔദ്യോഗിക ഉത്തരസൂചികയും വിശദീകരണങ്ങളും (831 സജീവ ചോദ്യങ്ങൾ + 9 ഒഴിവാക്കിയവ)."
+      }
+    },
+    {
+      "id": "set-p2-sociology-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-sociology-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 962,
+      "title": {
+        "en": "Kerala SET Paper II — Sociology (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — സോഷ്യോളജി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II Sociology PYQs across 7 sessions (Jan 2023 – Jan 2026; 837 active + 3 left out) covering Sociological Theory, Basic Concepts, Research Methods & Statistics, Indian Society, Development, Globalization & Media, Environment and Kerala Society with verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II സോഷ്യോളജി മുൻവർഷ ചോദ്യങ്ങളും പരിശോധിച്ച ഉത്തരങ്ങളും വിശദീകരണങ്ങളും (837 സജീവ ചോദ്യങ്ങൾ + 3 ഒഴിവാക്കിയവ)."
+      }
+    },
+    {
+      "id": "set-p2-botany-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-botany-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 1046,
+      "title": {
+        "en": "Kerala SET Paper II — Botany (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ബോട്ടണി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II Botany PYQs across 7 sessions (Jan 2023 – Jan 2026; 829 active + 11 left out) covering Microbiology & Plant Pathology, Cryptogams & Gymnosperms, Taxonomy, Anatomy & Embryology, Cell & Molecular Biology, Genetics & Evolution, Plant Physiology, Biochemistry, Biotechnology and Ecology with verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ബോട്ടണി മുൻവർഷ ചോദ്യങ്ങളും പരിശോധിച്ച ഉത്തരങ്ങളും വിശദീകരണങ്ങളും (829 സജീവ ചോദ്യങ്ങൾ + 11 ഒഴിവാക്കിയവ)."
       }
     },
     {

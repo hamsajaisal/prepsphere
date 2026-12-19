@@ -3528,7 +3528,7 @@
       "ml": "സാമൂഹിക-മത പരിഷ്കരണ പ്രസ്ഥാനങ്ങൾ"
     },
     "difficulty": "medium",
-    "answer": "D",
+    "answer": "B",
     "permittedLanguages": [
       "en"
     ],
@@ -3537,7 +3537,7 @@
     "session": "History — January 2026",
     "originalNumber": 96,
     "verified": true,
-    "source": "Kerala SET Paper II (History) — January 2026 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (History) — January 2026 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "The Tamil Newspaper started by E.V. Ramaswami Naicker:",
@@ -3548,7 +3548,7 @@
         "Viduthalai"
       ],
       "hint": "",
-      "explanation": "E. V. Ramaswami Naicker (Periyar) started Viduthalai, the paper given in the LBS key. (Note: Kudiyarasu, begun in 1925, was also founded by him.)"
+      "explanation": "E. V. Ramaswami Naicker (Periyar) started the Tamil weekly Kudiyarasu in 1925. Viduthalai was begun in 1935 by the Justice Party and came under him later. (Note: the LBS key gives Viduthalai.)"
     }
   },
   {
@@ -12067,8 +12067,11 @@
         "4, 1, 3, 2"
       ],
       "hint": "",
-      "explanation": "The LBS key begins with Bengal British India Society (1843) and East India Association (1866). (Note: by date, India League, 1875, should come before Madras Mahajana Sabha, 1884.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. The right order is Bengal British India Society (1843), East India Association (1866), India League (1875) and Madras Mahajana Sabha (1884)."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-HIS-2025-JAN-Q087",
@@ -12215,8 +12218,11 @@
         "Achutha Devaraya"
       ],
       "hint": "",
-      "explanation": "The LBS key gives Harihara II. (Note: Abdur Razzak came to Vijayanagara in 1443, when Deva Raya II was the ruler; his name is not among the options.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. Abdur Razzak came to Vijayanagara in 1443, when Deva Raya II was the ruler."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-HIS-2025-JAN-Q091",
@@ -19746,7 +19752,7 @@
       "ml": "സ്വതന്ത്ര ഇന്ത്യ"
     },
     "difficulty": "hard",
-    "answer": "B",
+    "answer": "A",
     "permittedLanguages": [
       "en"
     ],
@@ -19755,7 +19761,7 @@
     "session": "History — January 2024",
     "originalNumber": 54,
     "verified": true,
-    "source": "Kerala SET Paper II (History) — January 2024 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (History) — January 2024 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Which among the following is incorrect regarding the economic reforms of Indira Gandhi?",
@@ -19766,7 +19772,7 @@
         "Green Revolution"
       ],
       "hint": "",
-      "explanation": "The LBS key takes \"High tax upon rich people\" as the incorrect one. Bank nationalisation (1969) and the Green Revolution are linked with Indira Gandhi."
+      "explanation": "Indira Gandhi raised income tax on the rich very sharply, to above 97% at the top in the early 1970s. So \"moderate\" tax increases is the incorrect statement. (Note: the LBS key marks the high tax option.)"
     }
   },
   {
@@ -22060,8 +22066,11 @@
         "a-1, b-2, c-4, d-3"
       ],
       "hint": "",
-      "explanation": "Bhagat Jawahar Mal - Kuka Movement; Vilayat Ali - Wahabi Movement. (Note: Sayyid Fadl belongs to the Mopla Revolt and Khoodi Mollah to the Pabna Riots, but every option gives these two wrongly.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. The right match is Bhagat Jawahar Mal - Kuka Movement; Vilayat Ali - Wahabi Movement; Sayyid Fadl - Mopla Revolt; Khoodi Mollah - Pabna Riots."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-HIS-2024-JAN-Q117",
@@ -22373,7 +22382,7 @@
       "ml": "ചരിത്രരചനാശാസ്ത്രവും ഗവേഷണരീതിയും"
     },
     "difficulty": "hard",
-    "answer": "D",
+    "answer": "C",
     "permittedLanguages": [
       "en"
     ],
@@ -22382,7 +22391,7 @@
     "session": "History — July 2023",
     "originalNumber": 5,
     "verified": true,
-    "source": "Kerala SET Paper II (History) — July 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (History) — July 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "The concept of ‘Theodicy’ is related with:",
@@ -22393,7 +22402,7 @@
         "Arnold Toynbee"
       ],
       "hint": "",
-      "explanation": "The LBS key gives Arnold Toynbee, who saw a divine purpose in history. (Note: Hegel also called his philosophy of history a theodicy.)"
+      "explanation": "Hegel called his philosophy of history a theodicy, that is, a justification of the ways of God in history. (Note: the LBS key gives Arnold Toynbee.)"
     }
   },
   {
@@ -27425,8 +27434,11 @@
         "Brahmanas"
       ],
       "hint": "",
-      "explanation": "The LBS key gives Satapatha Brahmana. (Note: danastutis, verses praising gifts by kings, are mainly found in the Rigveda, which is not in the options.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. Danastutis, verses praising the gifts of kings, are mainly found in the Rigveda."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-HIS-2023-JAN-Q022",
@@ -30237,8 +30249,11 @@
         "Bidar"
       ],
       "hint": "",
-      "explanation": "The LBS key gives Bidar. (Note: most books say that it was Berar that kept away, and that Bidar joined the alliance in 1565.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. It was Berar that kept away from the alliance in 1565. Bijapur, Golconda, Ahmadnagar and Bidar joined it."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-HIS-2023-JAN-Q098",
@@ -30291,7 +30306,7 @@
       "ml": "കൊളോണിയൽ ഇന്ത്യ"
     },
     "difficulty": "hard",
-    "answer": "D",
+    "answer": "A",
     "permittedLanguages": [
       "en"
     ],
@@ -30300,7 +30315,7 @@
     "session": "History — January 2023",
     "originalNumber": 99,
     "verified": true,
-    "source": "Kerala SET Paper II (History) — January 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (History) — January 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "The principle of the Constitutional Autocracy was introduced by:",
@@ -30311,7 +30326,7 @@
         "The Act of 1935"
       ],
       "hint": "",
-      "explanation": "The LBS key gives the Act of 1935. It gave autonomy to provinces but kept wide special powers for the Governors and the Governor-General."
+      "explanation": "The Morley-Minto Reforms of 1909 tried to join autocratic rule with some constitutional features. This is described as constitutional autocracy. (Note: the LBS key gives the Act of 1935.)"
     }
   },
   {
@@ -30920,7 +30935,7 @@
       "ml": "ആധുനിക കേരളം"
     },
     "difficulty": "hard",
-    "answer": "A",
+    "answer": "D",
     "permittedLanguages": [
       "en"
     ],
@@ -30929,7 +30944,7 @@
     "session": "History — January 2023",
     "originalNumber": 116,
     "verified": true,
-    "source": "Kerala SET Paper II (History) — January 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (History) — January 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "The first woman KPCC President:",
@@ -30940,7 +30955,7 @@
         "Chunangat Kunjikavamma"
       ],
       "hint": "",
-      "explanation": "The LBS key gives A. V. Kuttimalu Amma, a leading freedom fighter from Malabar."
+      "explanation": "Chunangat Kunjikavamma of Ottappalam led the KPCC in 1938 and was the first woman to do so. (Note: the LBS key gives A. V. Kuttimalu Amma.)"
     }
   },
   {

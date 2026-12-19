@@ -10040,7 +10040,7 @@
       "ml": "ജനിതകശാസ്ത്രം"
     },
     "difficulty": "medium",
-    "answer": "D",
+    "answer": "C",
     "permittedLanguages": [
       "en"
     ],
@@ -10049,7 +10049,7 @@
     "session": "Zoology — January 2025",
     "originalNumber": 32,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — January 2025 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — January 2025 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Chromosomal anomalies can result in which of the following conditions?",
@@ -10060,7 +10060,7 @@
         "All of the above"
       ],
       "hint": "",
-      "explanation": "As per the official key, all of these can result. Down syndrome (trisomy 21) is the standard example of a chromosomal anomaly; inborn errors of metabolism are usually single-gene defects."
+      "explanation": "Down syndrome (trisomy 21) is caused by an extra chromosome. Inborn errors of metabolism come from single-gene defects, not from chromosomal anomalies. (Note: the LBS key gives \"All of the above\".)"
     }
   },
   {
@@ -13185,7 +13185,7 @@
       "ml": "തന്മാത്രാ ജീവശാസ്ത്രം"
     },
     "difficulty": "medium",
-    "answer": "C",
+    "answer": "D",
     "permittedLanguages": [
       "en"
     ],
@@ -13194,7 +13194,7 @@
     "session": "Zoology — January 2025",
     "originalNumber": 117,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — January 2025 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — January 2025 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Major portions of junk DNA consists of:",
@@ -13205,7 +13205,7 @@
         "Transposons"
       ],
       "hint": "",
-      "explanation": "As per the official key, highly repetitive DNA, which does not code for proteins, forms the major portion of 'junk DNA'."
+      "explanation": "Transposons and their remains make up about 45% of the human genome, the largest share of the so-called junk DNA. Highly repetitive DNA is a much smaller part. (Note: the LBS key gives highly repetitive DNA.)"
     }
   },
   {
@@ -13444,7 +13444,7 @@
       "ml": "ജൈവ രസതന്ത്രം"
     },
     "difficulty": "hard",
-    "answer": "A",
+    "answer": "D",
     "permittedLanguages": [
       "en"
     ],
@@ -13453,7 +13453,7 @@
     "session": "Zoology — July 2024",
     "originalNumber": 4,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — July 2024 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — July 2024 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Assertion (A): Fatty acids with an odd number of carbon atoms can be fully oxidized through beta-oxidation.\nReason (R): The final product of beta-oxidation acetyl- CoA, can be incorporated into the citric acid cycle regardless of the carbon atom number.",
@@ -13464,7 +13464,7 @@
         "R is true, but A is false"
       ],
       "hint": "",
-      "explanation": "As per the official key, both statements are true and R explains A, since the acetyl-CoA formed enters the citric acid cycle. (Note: the last three carbons of an odd-chain fatty acid yield propionyl-CoA, which enters as succinyl-CoA.)"
+      "explanation": "A is false: in odd-chain fatty acids, beta-oxidation stops at the three-carbon propionyl-CoA, which must be changed to succinyl-CoA by other enzymes. R is true, as acetyl-CoA always enters the citric acid cycle. (Note: the LBS key takes both as true.)"
     }
   },
   {
@@ -17867,8 +17867,11 @@
         "ATP"
       ],
       "hint": "",
-      "explanation": "As per the official key, the answer is pyridine nucleotide. (Note: mature erythrocytes keep glycolysis, the HMP shunt and ATP, and also contain NAD⁺ and NADP⁺; what they truly lack are a nucleus and mitochondria.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. Mature red blood cells have glycolytic and HMP shunt enzymes, pyridine nucleotides and ATP. What they lack are a nucleus and mitochondria."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-ZOO-2024-JAN-Q004",
@@ -18069,7 +18072,7 @@
       "ml": "ജനിതകശാസ്ത്രം"
     },
     "difficulty": "hard",
-    "answer": "A",
+    "answer": "D",
     "permittedLanguages": [
       "en"
     ],
@@ -18078,7 +18081,7 @@
     "session": "Zoology — January 2024",
     "originalNumber": 9,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — January 2024 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — January 2024 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "The independent assortment which Mendel has proposed is actually:",
@@ -18089,7 +18092,7 @@
         "Law of inheritance"
       ],
       "hint": "",
-      "explanation": "As per the official key, the answer is the law of segregation. (Note: in standard texts, segregation and independent assortment are two separate Mendelian laws.)"
+      "explanation": "Independent assortment is one of Mendel's laws of inheritance. Segregation is a separate law. (Note: the LBS key gives Law of Segregation.)"
     }
   },
   {
@@ -24678,8 +24681,11 @@
         "50 dB"
       ],
       "hint": "",
-      "explanation": "As per the official key, 75 dB. (Note: under the Noise Pollution Rules, 2000, the daytime limit is 75 dB for industrial and 65 dB for commercial areas, so the listed options do not include the commercial value.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. Under the Noise Pollution Rules, 2000, the daytime limit for commercial areas is 65 dB. 75 dB is for industrial areas."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-ZOO-2023-JUL-Q068",
@@ -25028,7 +25034,7 @@
       "ml": "കോർഡേറ്റ"
     },
     "difficulty": "easy",
-    "answer": "D",
+    "answer": "B",
     "permittedLanguages": [
       "en"
     ],
@@ -25037,7 +25043,7 @@
     "session": "Zoology — July 2023",
     "originalNumber": 77,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — July 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — July 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Which of the following statements is/are not true about Sphenodon?\n1. It is the only living member of the order Rhynchocephalia\n2. It has a parietal eye\n3. It is only found in New Zealand\n4. It shows cosmopolitan distribution",
@@ -25048,7 +25054,7 @@
         "1, 2 and 3 only"
       ],
       "hint": "",
-      "explanation": "As per the official key. (Note: statements 1, 2 and 3 are the true ones. Sphenodon lives only in New Zealand, so for the question as printed, only statement 4 is 'not true'.)"
+      "explanation": "Sphenodon (tuatara) lives only in New Zealand, so \"cosmopolitan distribution\" is not true. Statements 1, 2 and 3 are true. (Note: the LBS key marks the true statements instead.)"
     }
   },
   {
@@ -25344,8 +25350,11 @@
         "Both A and B"
       ],
       "hint": "",
-      "explanation": "Peptidyl transferase activity is shown by 23S rRNA in prokaryotes and 28S rRNA in eukaryotes. (Note: the official key is 'Both A and B', which appears to be a misprint for 'Both A and C'.)"
-    }
+      "explanation": "Left out of practice because two of the given options are correct. Peptidyl transferase activity is shown by 23S rRNA in prokaryotes and by 28S rRNA in eukaryotes."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-ZOO-2023-JUL-Q086",
@@ -25455,8 +25464,11 @@
         "Myasthenia gravis"
       ],
       "hint": "",
-      "explanation": "As per the official key; the first three disorders printed are autosomal recessive. (Note: myasthenia gravis is mainly an autoimmune disease. Myotonic dystrophy may have been intended.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. Cystic fibrosis, phenylketonuria and sickle cell anaemia are autosomal recessive, and myasthenia gravis is an autoimmune disease. Huntington disease is an example of an autosomal dominant disorder."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-ZOO-2023-JUL-Q089",
@@ -25472,7 +25484,7 @@
       "ml": "പരിസ്ഥിതി ശാസ്ത്രം"
     },
     "difficulty": "medium",
-    "answer": "C",
+    "answer": "B",
     "permittedLanguages": [
       "en"
     ],
@@ -25481,7 +25493,7 @@
     "session": "Zoology — July 2023",
     "originalNumber": 89,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — July 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — July 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Which of the following acts as the best indicator of pollution in streams?",
@@ -25492,7 +25504,7 @@
         "Submerged plants"
       ],
       "hint": "",
-      "explanation": "As per the official key, plankton are the best indicators, as they respond quickly to changes in water quality."
+      "explanation": "Benthos, the animals living at the bottom, such as insect larvae and worms, stay in one place and show the effect of pollution over time. Plankton drift away with the current in streams. (Note: the LBS key gives plankton.)"
     }
   },
   {
@@ -25768,7 +25780,7 @@
       "ml": "ഭ്രൂണ വികാസ ജീവശാസ്ത്രം"
     },
     "difficulty": "medium",
-    "answer": "C",
+    "answer": "B",
     "permittedLanguages": [
       "en"
     ],
@@ -25777,7 +25789,7 @@
     "session": "Zoology — July 2023",
     "originalNumber": 97,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — July 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — July 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Human placenta belongs to:\n1. Epitheliochorial\n2. Haemochorial\n3. Metadiscoidal\n4. Syndesmochorial",
@@ -25788,7 +25800,7 @@
         "4 only"
       ],
       "hint": "",
-      "explanation": "As per the official key. (Note: in standard texts the human placenta is haemochorial and metadiscoidal, i.e., 2 and 3 only; epitheliochorial placenta is found in pigs and horses.)"
+      "explanation": "The human placenta is haemochorial, as the villi are bathed in the mother's blood, and metadiscoidal in shape. Epitheliochorial placenta is found in pigs and horses. (Note: the LBS key also includes epitheliochorial.)"
     }
   },
   {
@@ -26639,8 +26651,11 @@
         "TBLASTX"
       ],
       "hint": "",
-      "explanation": "The official key is TBLASTN. (Note: a nucleotide query is compared with a protein database by BLASTX, which is not among the options; TBLASTN compares a protein query with a translated nucleotide database.)"
-    }
+      "explanation": "Left out of practice because none of the given options is correct. A nucleotide query is compared with a protein database by BLASTX."
+    },
+    "noShuffle": true,
+    "dropped": true,
+    "needsReview": true
   },
   {
     "id": "SET-ZOO-2023-JAN-Q001",
@@ -26804,7 +26819,7 @@
       "ml": "നോൺ-കോർഡേറ്റ"
     },
     "difficulty": "hard",
-    "answer": "A",
+    "answer": "D",
     "permittedLanguages": [
       "en"
     ],
@@ -26813,7 +26828,7 @@
     "session": "Zoology — January 2023",
     "originalNumber": 5,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — January 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — January 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Assertion (A): Sycon develops several internal buds known as gemmules.\nReason (R): Gemmules are highly resistant to unfavourable conditions and help to carry the species through seasons of extreme drought or cold.",
@@ -26824,7 +26839,7 @@
         "A is false but R is true"
       ],
       "hint": "",
-      "explanation": "As per the official key, both are true and R explains A. (Note: gemmules are typical of freshwater sponges such as Spongilla; Sycon is a marine sponge that mainly forms external buds.)"
+      "explanation": "A is false: Sycon is a marine sponge and does not form gemmules. They are typical of freshwater sponges such as Spongilla. R is true. (Note: the LBS key takes A as true.)"
     }
   },
   {
@@ -27618,7 +27633,7 @@
       "ml": "ബയോഫിസിക്സും ഉപകരണങ്ങളും"
     },
     "difficulty": "medium",
-    "answer": "D",
+    "answer": "C",
     "permittedLanguages": [
       "en"
     ],
@@ -27627,7 +27642,7 @@
     "session": "Zoology — January 2023",
     "originalNumber": 27,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — January 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — January 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "Which of the following is true about Transmission electron microscope?",
@@ -27638,7 +27653,7 @@
         "Sample processing involves critical point drying and heavy metal coating; no sectioning"
       ],
       "hint": "",
-      "explanation": "As per the official key. (Note: in standard texts, critical point drying without sectioning belongs to SEM. TEM needs ultrathin sections, and its magnification depends on the objective lens.)"
+      "explanation": "In a TEM, the beam passes through a very thin section and the magnification depends on the power of the objective lens. The other statements describe the scanning electron microscope. (Note: the LBS key gives the critical point drying option.)"
     }
   },
   {
@@ -28358,7 +28373,7 @@
       "ml": "ബയോഫിസിക്സും ഉപകരണങ്ങളും"
     },
     "difficulty": "easy",
-    "answer": "C",
+    "answer": "B",
     "permittedLanguages": [
       "en"
     ],
@@ -28367,7 +28382,7 @@
     "session": "Zoology — January 2023",
     "originalNumber": 47,
     "verified": true,
-    "source": "Kerala SET Paper II (Zoology) — January 2023 (LBS Official Answer Key)",
+    "source": "Kerala SET Paper II (Zoology) — January 2023 (Verified Answer)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "SDS PAGE is used to separate protein based on:",
@@ -28378,7 +28393,7 @@
         "None of the above"
       ],
       "hint": "",
-      "explanation": "The official key is 'the combined charge and molecular weight'. (Note: in standard texts, SDS gives all proteins a uniform negative charge, so they separate by molecular weight alone.)"
+      "explanation": "SDS gives all proteins a uniform negative charge, so they separate only by molecular weight. (Note: the LBS key gives combined charge and molecular weight.)"
     }
   },
   {

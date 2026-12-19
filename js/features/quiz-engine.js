@@ -11,7 +11,7 @@
 import { t, pick } from '../core/i18n.js';
 import { announce, moveFocus, openModal, escapeHTML, restoreFocus } from '../core/a11y.js';
 import { buildQuizItem, LETTERS } from '../core/questions.js';
-import { calculateOfficialScore } from '../core/exams.js';
+import { calculateOfficialScore, getExamById } from '../core/exams.js';
 import {
   getState,
   recordAnswerOutcome,
@@ -816,9 +816,19 @@ export function startQuizSession(container, config) {
       });
       const totalBookmarksCount = getState().bookmarks.length;
 
+      const scorePctRaw = summary.officialScore && summary.officialScore.maxMarks > 0
+        ? (summary.officialScore.totalMarks / summary.officialScore.maxMarks) * 100
+        : (summary.evalCount > 0 ? (summary.correctCount / summary.evalCount) * 100 : 0);
+      // LBS rule: do not round up individual paper percentages (truncate to 2 decimals)
+      const scorePct = Math.floor(scorePctRaw * 100) / 100;
       const scoreDisplay = summary.officialScore
         ? `${summary.officialScore.totalMarks} / ${summary.officialScore.maxMarks}`
         : `${summary.correctCount} / ${summary.evalCount}`;
+
+      const examObj = examId ? getExamById(examId) : null;
+      const benchmarks = summary.officialScore && examObj?.qualifyingBenchmarks?.categories?.length
+        ? examObj.qualifyingBenchmarks
+        : null;
 
       container.innerHTML = `
         <section class="stack" aria-labelledby="result-heading">
@@ -826,7 +836,7 @@ export function startQuizSession(container, config) {
             <h1 id="result-heading" tabindex="-1">${isMock ? t('result.mockTitle') : t('result.title')}</h1>
             <p>${escapeHTML(title)}${summary.timedOut ? ` — ${t('mock.timeUpTitle')}` : ''}</p>
             ${extendedTimeApplied ? `<p class="badge badge-info">Completed with Accessibility Extended Time (+20 min/hour)</p>` : ''}
-            <div class="result-score-big" style="margin: 10px 0;">${scoreDisplay}</div>
+            <div class="result-score-big" style="margin: 10px 0;">${scoreDisplay}${summary.officialScore ? ` <span style="font-size: var(--text-lg); font-weight: 600;">(${scorePct.toFixed(2)}%)</span>` : ''}</div>
 
             <div class="form-grid" style="margin-top: 16px; text-align: left;">
               <div class="card">
@@ -855,6 +865,46 @@ export function startQuizSession(container, config) {
               <button type="button" class="btn" id="result-home-btn">${t('result.backHome')}</button>
             </div>
           </div>
+
+          ${benchmarks ? `
+            <div class="card" aria-labelledby="benchmark-heading">
+              <h2 id="benchmark-heading">${escapeHTML(pick(benchmarks.title))}</h2>
+              <p class="field-hint">${escapeHTML(pick(benchmarks.note))}</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption>${escapeHTML(pick(benchmarks.title))}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Category</th>
+                      <th scope="col">Paper Minimum</th>
+                      <th scope="col">Combined Aggregate</th>
+                      <th scope="col">Your Paper Score (${scorePct.toFixed(2)}%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${benchmarks.categories
+                      .map((c) => {
+                        const meetsPaper = scorePct >= c.paperMinPct;
+                        const gap = (c.paperMinPct - scorePct).toFixed(2);
+                        return `
+                          <tr>
+                            <th scope="row">${escapeHTML(pick(c.name))}</th>
+                            <td>${c.paperMinPct}%</td>
+                            <td>${c.aggregateMinPct}%</td>
+                            <td>
+                              <span class="badge ${meetsPaper ? 'badge-info' : ''}">
+                                ${meetsPaper ? 'At / above paper minimum' : `${gap}% below paper minimum`}
+                              </span>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
 
           ${summary.topicRows.length > 1 ? `
             <div class="card">

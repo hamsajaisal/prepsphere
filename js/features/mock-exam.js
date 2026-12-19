@@ -14,6 +14,7 @@ export function renderMockExamView(container, { navigate }) {
 
   let selectedExamId = state.settings.preferredExam || exams[0]?.id;
   let selectedPaperId = getExamById(selectedExamId)?.papers[0]?.id;
+  let selectedSubjectId = '';
   let selectedQLang = state.settings.preferredQuestionLang || 'en';
   let extendedTime = false;
   let untimedCustom = false;
@@ -38,6 +39,12 @@ export function renderMockExamView(container, { navigate }) {
         <div class="field">
           <label for="mk-paper">${t('mock.selectPaper')}</label>
           <select id="mk-paper" class="select"></select>
+        </div>
+
+        <div class="field hidden" id="mk-subject-field">
+          <label for="mk-subject">${t('mock.selectSubject')}</label>
+          <select id="mk-subject" class="select" aria-describedby="mk-subject-hint"></select>
+          <span class="field-hint" id="mk-subject-hint">${t('mock.subjectHint')}</span>
         </div>
 
         <div class="field">
@@ -74,6 +81,8 @@ export function renderMockExamView(container, { navigate }) {
 
   const examSel = container.querySelector('#mk-exam');
   const paperSel = container.querySelector('#mk-paper');
+  const subjectField = container.querySelector('#mk-subject-field');
+  const subjectSel = container.querySelector('#mk-subject');
   const langSel = container.querySelector('#mk-lang');
   const extSel = container.querySelector('#mk-ext');
   const untimedCb = container.querySelector('#mk-untimed');
@@ -82,10 +91,30 @@ export function renderMockExamView(container, { navigate }) {
 
   let currentContext = null;
 
+  // Papers marked "subjectWise" (e.g. Kerala SET Paper II) are taken in one subject only,
+  // so the candidate must pick a subject and questions are never mixed across subjects.
+  function getPaperSubjects(exam, paper) {
+    if (!paper?.subjectWise) return [];
+    const available = new Set(filterQuestions({ examId: exam.id, paperId: paper.id }).map((q) => q.subject));
+    return (exam.subjects || []).filter((s) => available.has(s.id));
+  }
+
+  function restoreSubject() {
+    const exam = getExamById(selectedExamId);
+    const paper = getPaperById(selectedExamId, selectedPaperId);
+    const subjects = getPaperSubjects(exam, paper);
+    const saved = getState().settings.mockSubjects?.[`${selectedExamId}:${selectedPaperId}`];
+    if (subjects.some((s) => s.id === saved)) selectedSubjectId = saved;
+    else selectedSubjectId = subjects.length === 1 ? subjects[0].id : '';
+  }
+
   function syncSetup({ updatePapers = true, updateLangs = true } = {}) {
     const exam = getExamById(selectedExamId);
     const paper = getPaperById(selectedExamId, selectedPaperId);
-    const permittedLangs = paper?.permittedLanguages || exam?.permittedLanguages || ['en'];
+    const subjects = getPaperSubjects(exam, paper);
+    const subject = subjects.find((s) => s.id === selectedSubjectId) || null;
+    const needsSubject = Boolean(paper?.subjectWise) && !subject;
+    const permittedLangs = subject?.permittedLanguages || paper?.permittedLanguages || exam?.permittedLanguages || ['en'];
     if (!permittedLangs.includes(selectedQLang)) selectedQLang = permittedLangs[0];
 
     if (updatePapers) {
@@ -94,6 +123,13 @@ export function renderMockExamView(container, { navigate }) {
         .join('');
       paperSel.value = paper.id;
     }
+
+    subjectField.classList.toggle('hidden', !paper?.subjectWise);
+    subjectSel.innerHTML = [
+      `<option value="">${escapeHTML(t('mock.subjectPlaceholder'))}</option>`,
+      ...subjects.map((s) => `<option value="${s.id}">${escapeHTML(pick(s.name))}</option>`),
+    ].join('');
+    subjectSel.value = subject?.id || '';
 
     if (updateLangs) {
       langSel.disabled = permittedLangs.length === 1;
@@ -106,7 +142,13 @@ export function renderMockExamView(container, { navigate }) {
 
     extSel.disabled = untimedCustom;
 
-    const pool = filterQuestions({ examId: selectedExamId, lang: selectedQLang });
+    let pool = [];
+    if (paper.subjectWise) {
+      if (subject) pool = filterQuestions({ examId: selectedExamId, paperId: paper.id, subjectId: subject.id, lang: selectedQLang });
+    } else {
+      const paperPool = filterQuestions({ examId: selectedExamId, paperId: paper.id, lang: selectedQLang });
+      pool = paperPool.length > 0 ? paperPool : filterQuestions({ examId: selectedExamId, lang: selectedQLang });
+    }
     const actualCount = Math.min(pool.length, paper.totalQuestions);
     const isScaled = pool.length > 0 && pool.length < paper.totalQuestions;
 
@@ -119,12 +161,12 @@ export function renderMockExamView(container, { navigate }) {
       : 0;
     const totalMinutes = baseMinutes + extraMinutes;
 
-    currentContext = { exam, paper, pool, actualCount, isScaled, totalMinutes };
+    currentContext = { exam, paper, subject, pool, actualCount, isScaled, totalMinutes };
 
     rulesHost.innerHTML = `
       <div class="table-wrap">
         <table class="data-table">
-          <caption>${t('mock.rulesHeading')} — ${escapeHTML(pick(exam.name))} (${escapeHTML(pick(paper.name))})</caption>
+          <caption>${t('mock.rulesHeading')} — ${escapeHTML(pick(exam.name))} (${escapeHTML(pick((subject || paper).name))})</caption>
           <tbody>
             <tr><th scope="row">${t('mock.questions')}</th><td>${paper.totalQuestions} MCQs</td></tr>
             <tr><th scope="row">${t('mock.duration')}</th><td>${paper.durationMinutes} minutes${extendedTime ? ` (+${extraMinutes} min extended = ${totalMinutes} min for this attempt)` : ''}</td></tr>
@@ -148,18 +190,30 @@ export function renderMockExamView(container, { navigate }) {
     `;
 
     startBtn.disabled = actualCount === 0;
-    startBtn.textContent = `${t('mock.startMockBtn')} (${actualCount} Qs · ${totalMinutes} min)`;
+    startBtn.textContent = needsSubject
+      ? t('mock.subjectRequired')
+      : `${t('mock.startMockBtn')} (${actualCount} Qs · ${totalMinutes} min)`;
   }
 
   examSel.addEventListener('change', (e) => {
     selectedExamId = e.target.value;
     selectedPaperId = getExamById(selectedExamId)?.papers[0]?.id;
     updateSettings({ preferredExam: selectedExamId });
+    restoreSubject();
     syncSetup({ updatePapers: true, updateLangs: true });
   });
 
   paperSel.addEventListener('change', (e) => {
     selectedPaperId = e.target.value;
+    restoreSubject();
+    syncSetup({ updatePapers: false, updateLangs: true });
+  });
+
+  subjectSel.addEventListener('change', (e) => {
+    selectedSubjectId = e.target.value;
+    updateSettings({
+      mockSubjects: { ...getState().settings.mockSubjects, [`${selectedExamId}:${selectedPaperId}`]: selectedSubjectId },
+    });
     syncSetup({ updatePapers: false, updateLangs: true });
   });
 
@@ -181,13 +235,13 @@ export function renderMockExamView(container, { navigate }) {
   container.querySelector('#mk-back-btn').addEventListener('click', () => navigate('home'));
 
   startBtn.addEventListener('click', () => {
-    const { exam, paper, pool, actualCount, isScaled, totalMinutes } = currentContext;
+    const { exam, paper, subject, pool, actualCount, isScaled, totalMinutes } = currentContext;
     const picked = selectQuestions(pool, actualCount, getState().seen, { progressive: false });
     const items = picked.map((q) => buildQuizItem(q, selectedQLang));
 
     startQuizSession(container, {
       mode: 'mock',
-      title: `${pick(exam.name)} — ${pick(paper.name)}${untimedCustom ? ' (Custom Untimed Practice Test)' : isScaled ? ' (Scaled Mock)' : ''}`,
+      title: `${pick(exam.name)} — ${pick((subject || paper).name)}${untimedCustom ? ' (Custom Untimed Practice Test)' : isScaled ? ' (Scaled Mock)' : ''}`,
       examId: selectedExamId,
       paper,
       items,
@@ -199,5 +253,6 @@ export function renderMockExamView(container, { navigate }) {
     });
   });
 
+  restoreSubject();
   syncSetup({ updatePapers: true, updateLangs: true });
 }

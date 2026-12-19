@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-19",
   "packs": [
     {
       "id": "psc-general",
@@ -75,6 +75,81 @@
       "description": {
         "en": "Bilingual Paper I practice questions covering General Knowledge and Aptitude in Teaching, including statement and assertion-reason patterns.",
         "ml": "പൊതുവിജ്ഞാനം, അധ്യാപന അഭിരുചി എന്നിവയിലെ പേപ്പർ I ചോദ്യങ്ങൾ."
+      }
+    },
+    {
+      "id": "set-paper1-pyq-collection",
+      "examId": "kerala-set",
+      "file": "set-paper1-pyq-collection.json",
+      "version": "1.0.0",
+      "sizeKB": 970,
+      "title": {
+        "en": "Kerala SET Paper I — 7 Sessions Official PYQ Collection (2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ I — 7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം (2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper I (General Knowledge & Teaching Aptitude) PYQs across 7 sessions (Jan 2023, Jul 2023, Jan 2024, Jul 2024, Jan 2025, Jul 2025 & Jan 2026) with expert-verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ I (പൊതുവിജ്ഞാനവും അധ്യാപന അഭിരുചിയും) മുൻവർഷ ചോദ്യങ്ങളും ഉത്തരങ്ങളും വിശദീകരണങ്ങളും."
+      }
+    },
+    {
+      "id": "set-p2-english-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-english-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 957,
+      "title": {
+        "en": "Kerala SET Paper II — English (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ഇംഗ്ലീഷ് (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II English PYQs across 7 sessions (Jan 2023 – Jan 2026) covering British, American, Indian & World Literature, Literary Theory, Linguistics & ELT with expert-verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ഇംഗ്ലീഷ് മുൻവർഷ ചോദ്യങ്ങളും ഉത്തരങ്ങളും വിശദീകരണങ്ങളും."
+      }
+    },
+    {
+      "id": "set-p2-mathematics-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-mathematics-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 635,
+      "title": {
+        "en": "Kerala SET Paper II — Mathematics (7 Sessions PYQ Collection, 2023–2026, 560 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ഗണിതം (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 560 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 560 authentic Kerala SET Paper II Mathematics PYQs across 7 sessions (80 Qs × 1.5 marks each; Jan 2023 – Jan 2026) covering Real & Complex Analysis, Linear & Abstract Algebra, Topology, ODE/PDE, Number Theory & Functional Analysis with expert-verified solutions.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 560 കേരള SET പേപ്പർ II ഗണിതം (80 ചോദ്യങ്ങൾ × 1.5 മാർക്ക് വീതം) മുൻവർഷ ചോദ്യങ്ങളും ഉത്തരങ്ങളും വിശദീകരണങ്ങളും."
+      }
+    },
+    {
+      "id": "set-p2-zoology-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-zoology-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 868,
+      "title": {
+        "en": "Kerala SET Paper II — Zoology (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — സുവോളജി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II Zoology PYQs across 7 sessions (Jan 2023 – Jan 2026; 839 active + 1 officially deleted) covering Physiology, Biochemistry, Genetics, Cell & Molecular Biology, Ecology, Evolution, Non-Chordata, Chordata & Biotechnology with LBS official final answer keys and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II സുവോളജി മുൻവർഷ ചോദ്യങ്ങളും LBS ഔദ്യോഗിക ഉത്തരസൂചികയും വിശദീകരണങ്ങളും (839 സജീവ ചോദ്യങ്ങൾ + 1 ഔദ്യോഗികമായി ഒഴിവാക്കിയത്)."
+      }
+    },
+    {
+      "id": "set-p2-history-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-history-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 871,
+      "title": {
+        "en": "Kerala SET Paper II — History (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ഹിസ്റ്ററി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II History PYQs across 7 sessions (Jan 2023 – Jan 2026; 836 active + 4 officially deleted) covering Historiography, Ancient, Medieval & Modern India, National Movement, Kerala History and World History with LBS official final answer keys and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ഹിസ്റ്ററി മുൻവർഷ ചോദ്യങ്ങളും LBS ഔദ്യോഗിക ഉത്തരസൂചികയും വിശദീകരണങ്ങളും (836 സജീവ ചോദ്യങ്ങൾ + 4 ഔദ്യോഗികമായി ഒഴിവാക്കിയത്)."
       }
     },
     {

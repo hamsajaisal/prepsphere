@@ -143,18 +143,48 @@
       "id": "kerala-set",
       "name": { "en": "Kerala SET", "ml": "കേരള SET" },
       "fullName": {
-        "en": "Kerala State Eligibility Test (Paper I)",
-        "ml": "കേരള സ്റ്റേറ്റ് എലിജിബിലിറ്റി ടെസ്റ്റ് (പേപ്പർ I)"
+        "en": "Kerala State Eligibility Test (Paper I & Paper II)",
+        "ml": "കേരള സ്റ്റേറ്റ് എലിജിബിലിറ്റി ടെസ്റ്റ് (പേപ്പർ I & പേപ്പർ II)"
       },
       "authority": {
         "name": "LBS Centre for Science and Technology",
         "url": "https://lbsedp.lbscentre.in"
       },
       "description": {
-        "en": "Paper I: General Knowledge (60 Qs) & Aptitude in Teaching (60 Qs). 120 marks, 2 hours, no negative marking.",
-        "ml": "പേപ്പർ I: പൊതുവിജ്ഞാനം (60 ചോദ്യങ്ങൾ), അധ്യാപന അഭിരുചി (60 ചോദ്യങ്ങൾ). 120 മാർക്ക്, 2 മണിക്കൂർ, നെഗറ്റീവ് മാർക്ക് ഇല്ല."
+        "en": "Paper I (120 Qs, 120 marks) & Paper II Subject Papers (120 Qs × 1 mark; Mathematics & Statistics: 80 Qs × 1.5 marks). 2 hours each. Negative marking from Jan 2027: -0.25 per wrong answer (-0.375 for Maths/Stats).",
+        "ml": "പേപ്പർ I (120 ചോദ്യങ്ങൾ, 120 മാർക്ക്), പേപ്പർ II സബ്ജക്ട് പേപ്പറുകൾ (120 ചോദ്യങ്ങൾ × 1 മാർക്ക്; ഗണിതം/സ്റ്റാറ്റിസ്റ്റിക്സ്: 80 ചോദ്യങ്ങൾ × 1.5 മാർക്ക്). ജനുവരി 2027 മുതൽ നെഗറ്റീവ് മാർക്ക്: -0.25 (ഗണിതം/സ്റ്റാറ്റിസ്റ്റിക്സ്: -0.375)."
       },
       "permittedLanguages": ["en", "ml"],
+      "qualifyingBenchmarks": {
+        "title": {
+          "en": "Official Minimum Qualifying Benchmark (Reference Only)",
+          "ml": "ഔദ്യോഗിക മിനിമം യോഗ്യതാ ബെഞ്ച്മാർക്ക് (സൂചനയ്ക്കായി മാത്രം)"
+        },
+        "note": {
+          "en": "Reference only based on LBS Prospectus minimum percentages — this is not an official pass/qualification result. Individual paper percentages are not rounded off; final Kerala SET qualification requires meeting both Paper I & Paper II minimums as well as the combined aggregate percentage.",
+          "ml": "LBS പ്രോസ്പെക്ടസ് പ്രകാരമുള്ള മിനിമം ശതമാനത്തിന്റെ സൂചന മാത്രമാണിത് — ഔദ്യോഗിക പാസ്/യോഗ്യതാ ഫലമല്ല. ഓരോ പേപ്പറിന്റെയും ശതമാനം റൗണ്ട് ചെയ്യില്ല; അന്തിമ യോഗ്യതയ്ക്ക് Paper I, Paper II എന്നിവയുടെ മിനിമവും ആകെ (Aggregate) ശതമാനവും ഒരുമിച്ച് നേടേണ്ടതുണ്ട്."
+        },
+        "categories": [
+          {
+            "id": "general",
+            "name": { "en": "General", "ml": "ജനറൽ (General)" },
+            "paperMinPct": 40,
+            "aggregateMinPct": 48
+          },
+          {
+            "id": "obc-ncl",
+            "name": { "en": "OBC (Non-Creamy Layer)", "ml": "OBC (നോൺ-ക്രീമി ലെയർ)" },
+            "paperMinPct": 35,
+            "aggregateMinPct": 45
+          },
+          {
+            "id": "sc-st-pwd",
+            "name": { "en": "SC / ST / PwD (Differently Abled)", "ml": "SC / ST / PwD (ഭിന്നശേഷി വിഭാഗം)" },
+            "paperMinPct": 35,
+            "aggregateMinPct": 40
+          }
+        ]
+      },
       "papers": [
         {
           "id": "paper-1",
@@ -163,16 +193,52 @@
           "durationMinutes": 120,
           "maxMarks": 120,
           "marksCorrect": 1,
-          "negativeMark": 0,
-          "negativeMarkLabel": { "en": "No negative marking", "ml": "നെഗറ്റീവ് മാർക്ക് ഇല്ല" },
+          "negativeMark": 0.25,
+          "negativeMarkLabel": { "en": "-1/4 (0.25) per wrong answer (from Jan 2027)", "ml": "ഓരോ തെറ്റിനും -1/4 (0.25) മാർക്ക് (ജനുവരി 2027 മുതൽ)" },
           "unansweredMark": 0,
           "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        },
+        {
+          "id": "paper-2-general",
+          "subjectWise": true,
+          "name": { "en": "Paper II — Subject Paper (120 Qs)", "ml": "പേപ്പർ II — സബ്ജക്ട് പേപ്പർ (120 ചോദ്യങ്ങൾ)" },
+          "totalQuestions": 120,
+          "durationMinutes": 120,
+          "maxMarks": 120,
+          "marksCorrect": 1,
+          "negativeMark": 0.25,
+          "negativeMarkLabel": { "en": "-1/4 (0.25) per wrong answer (from Jan 2027)", "ml": "ഓരോ തെറ്റിനും -1/4 (0.25) മാർക്ക് (ജനുവരി 2027 മുതൽ)" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en", "ml"],
+          "extendedTimePerHourMinutes": 20
+        },
+        {
+          "id": "paper-2-maths-stats",
+          "subjectWise": true,
+          "name": { "en": "Paper II — Mathematics / Statistics (80 Qs)", "ml": "പേപ്പർ II — ഗണിതം / സ്റ്റാറ്റിസ്റ്റിക്സ് (80 ചോദ്യങ്ങൾ)" },
+          "totalQuestions": 80,
+          "durationMinutes": 120,
+          "maxMarks": 120,
+          "marksCorrect": 1.5,
+          "negativeMark": 0.375,
+          "negativeMarkLabel": { "en": "-0.375 (1/4 of 1.5) per wrong answer (from Jan 2027)", "ml": "ഓരോ തെറ്റിനും -0.375 (1.5-ന്റെ 1/4) മാർക്ക് (ജനുവരി 2027 മുതൽ)" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["en"],
           "extendedTimePerHourMinutes": 20
         }
       ],
       "subjects": [
-        { "id": "set-gk", "name": { "en": "Part A: General Knowledge", "ml": "ഭാഗം A: പൊതുവിജ്ഞാനം" } },
-        { "id": "set-teaching", "name": { "en": "Part B: Aptitude in Teaching", "ml": "ഭാഗം B: അധ്യാപന അഭിരുചി" } }
+        { "id": "set-gk", "name": { "en": "Paper I — Part A: General Knowledge", "ml": "പേപ്പർ I — ഭാഗം A: പൊതുവിജ്ഞാനം" } },
+        { "id": "set-teaching", "name": { "en": "Paper I — Part B: Aptitude in Teaching", "ml": "പേപ്പർ I — ഭാഗം B: അധ്യാപന അഭിരുചി" } },
+        { "id": "set-p2-english", "name": { "en": "Paper II — English", "ml": "പേപ്പർ II — ഇംഗ്ലീഷ് (English)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-hindi", "name": { "en": "Paper II — Hindi", "ml": "പേപ്പർ II — ഹിന്ദി (Hindi)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-malayalam", "name": { "en": "Paper II — Malayalam", "ml": "പേപ്പർ II — മലയാളം (Malayalam)" }, "permittedLanguages": ["ml"] },
+        { "id": "set-p2-sociology", "name": { "en": "Paper II — Sociology", "ml": "പേപ്പർ II — സോഷ്യോളജി (Sociology)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-history", "name": { "en": "Paper II — History", "ml": "പേപ്പർ II — ഹിസ്റ്ററി (History)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-mathematics", "name": { "en": "Paper II — Mathematics", "ml": "പേപ്പർ II — ഗണിതം (Mathematics)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-zoology", "name": { "en": "Paper II — Zoology", "ml": "പേപ്പർ II — സുവോളജി (Zoology)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-botany", "name": { "en": "Paper II — Botany", "ml": "പേപ്പർ II — ബോട്ടണി (Botany)" }, "permittedLanguages": ["en"] }
       ]
     },
     {

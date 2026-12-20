@@ -1,7 +1,7 @@
 // PREPSPHERE Smart Revision, Offline Spaced Repetition, Adaptive Recommendations & Bookmarks
 
 import { t, pick } from '../core/i18n.js';
-import { questionBank, buildQuizItem, LETTERS } from '../core/questions.js';
+import { questionBank, buildQuizItem, LETTERS, ensureStudiedPacksLoaded } from '../core/questions.js';
 import { getState, toggleBookmark } from '../core/storage.js';
 import { announce, escapeHTML } from '../core/a11y.js';
 import {
@@ -54,8 +54,9 @@ function renderBookmarkCardsHTML(bookmarkedList, qLang) {
     .join('');
 }
 
-export function renderBookmarksView(container, { navigate }) {
+export async function renderBookmarksView(container, { navigate }) {
   const state = getState();
+  await ensureStudiedPacksLoaded(state);
   const qById = new Map(questionBank.all.map((q) => [q.id, q]));
   const bookmarkedList = state.bookmarks.map((id) => qById.get(id)).filter(Boolean);
   const qLang = state.settings.preferredQuestionLang || 'en';
@@ -122,8 +123,9 @@ export function renderBookmarksView(container, { navigate }) {
   });
 }
 
-export function renderRevisionView(container, { navigate }) {
+export async function renderRevisionView(container, { navigate }) {
   const state = getState();
+  await ensureStudiedPacksLoaded(state);
   const qById = new Map(questionBank.all.map((q) => [q.id, q]));
 
   // 1. Wrong answers sorted by repeat mistake count (highest first)

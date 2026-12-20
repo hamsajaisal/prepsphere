@@ -2,16 +2,24 @@
 
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById, getPermittedLanguages } from '../core/exams.js';
-import { filterQuestions, getTopicsFor, selectQuestions, buildQuizItem } from '../core/questions.js';
+import {
+  filterQuestions,
+  getTopicsFor,
+  selectQuestions,
+  buildQuizItem,
+  ensureExamPacksLoaded,
+  hasOfflineMissingForExam,
+} from '../core/questions.js';
 import { getState, updateSettings } from '../core/storage.js';
 import { announce, escapeHTML } from '../core/a11y.js';
 import { startQuizSession } from './quiz-engine.js';
 
-export function renderPracticeView(container, { navigate }) {
+export async function renderPracticeView(container, { navigate }) {
   const state = getState();
   const exams = getExams();
 
   let selectedExamId = state.settings.preferredExam || exams[0]?.id;
+  await ensureExamPacksLoaded(selectedExamId);
   let selectedPaperId = 'all';
   let selectedSubjectId = 'all';
   let selectedTopic = 'all';
@@ -34,10 +42,7 @@ export function renderPracticeView(container, { navigate }) {
           <label for="pr-exam">${t('practice.exam')}</label>
           <select id="pr-exam" class="select">
             ${exams
-              .map((ex) => {
-                const n = filterQuestions({ examId: ex.id }).length;
-                return `<option value="${ex.id}" ${ex.id === selectedExamId ? 'selected' : ''}>${escapeHTML(pick(ex.name))} (${n})</option>`;
-              })
+              .map((ex) => `<option value="${ex.id}" ${ex.id === selectedExamId ? 'selected' : ''}>${escapeHTML(pick(ex.name))}</option>`)
               .join('')}
           </select>
         </div>
@@ -149,7 +154,7 @@ export function renderPracticeView(container, { navigate }) {
         `<option value="all">${t('practice.allSubjects')} (${filterQuestions({ examId: selectedExamId, lang: selectedQLang }).length})</option>`,
         ...(exam?.subjects || []).map((s) => {
           const n = filterQuestions({ examId: selectedExamId, subjectId: s.id, lang: selectedQLang }).length;
-          return `<option value="${s.id}">${escapeHTML(pick(s.name))} (${n})</option>`;
+          return `<option value="${s.id}">${escapeHTML(pick(s.name))}${n > 0 ? ` (${n})` : ''}</option>`;
         }),
       ].join('');
       subjectSel.value = selectedSubjectId;
@@ -189,22 +194,29 @@ export function renderPracticeView(container, { navigate }) {
     const requestedCount = selectedCount === 'custom' ? Number(customCount) : Number(selectedCount);
     const showFewerNotice = requestedCount > 0 && matchingPool.length > 0 && matchingPool.length < requestedCount;
 
+    const offlineMissing = matchingPool.length === 0 && hasOfflineMissingForExam(selectedExamId, { subjectId: selectedSubjectId });
     statusAlert.className = `alert ${matchingPool.length ? 'alert-info' : 'alert-warning'}`;
-    statusAlert.textContent = matchingPool.length === 0
-      ? t('practice.noQuestions')
-      : showFewerNotice
-        ? t('practice.fewerNotice', { available: matchingPool.length, requested: requestedCount })
-        : t('practice.availableInfo', { n: matchingPool.length });
+    statusAlert.textContent = offlineMissing
+      ? t('offlinePackNotDownloaded')
+      : matchingPool.length === 0
+        ? t('practice.noQuestions')
+        : showFewerNotice
+          ? t('practice.fewerNotice', { available: matchingPool.length, requested: requestedCount })
+          : t('practice.availableInfo', { n: matchingPool.length });
 
     startBtn.disabled = matchingPool.length === 0;
   }
 
-  examSel.addEventListener('change', (e) => {
+  examSel.addEventListener('change', async (e) => {
     selectedExamId = e.target.value;
     selectedPaperId = 'all';
     selectedSubjectId = 'all';
     selectedTopic = 'all';
     updateSettings({ preferredExam: selectedExamId });
+    statusAlert.className = 'alert alert-info';
+    statusAlert.textContent = t('loadingQuestions');
+    startBtn.disabled = true;
+    await ensureExamPacksLoaded(selectedExamId);
     syncSetup({ updatePapers: true, updateSubjects: true, updateTopics: true, updateLangs: true });
   });
 
@@ -213,10 +225,18 @@ export function renderPracticeView(container, { navigate }) {
     syncSetup({ updatePapers: false, updateSubjects: false, updateTopics: false, updateLangs: false });
   });
 
-  subjectSel.addEventListener('change', (e) => {
+  subjectSel.addEventListener('change', async (e) => {
     selectedSubjectId = e.target.value;
     selectedTopic = 'all';
-    syncSetup({ updatePapers: false, updateSubjects: false, updateTopics: true, updateLangs: true });
+    let loadedNewPack = false;
+    if (selectedExamId === 'kerala-set' && selectedSubjectId.startsWith('set-p2-')) {
+      statusAlert.className = 'alert alert-info';
+      statusAlert.textContent = t('loadingQuestions');
+      startBtn.disabled = true;
+      await ensureExamPacksLoaded(selectedExamId, { subjectId: selectedSubjectId });
+      loadedNewPack = true;
+    }
+    syncSetup({ updatePapers: false, updateSubjects: loadedNewPack, updateTopics: true, updateLangs: true });
   });
 
   topicSel.addEventListener('change', (e) => {

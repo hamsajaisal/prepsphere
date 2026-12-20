@@ -11,7 +11,10 @@ export const questionBank = {
   all: [],
   problems: [],
   loadedPackIds: new Set(),
+  offlineMissingPacks: new Set(),
 };
+
+const inFlightPackLoads = new Map();
 
 export function validateQuestion(q) {
   const errors = [];
@@ -37,25 +40,28 @@ export function validateQuestion(q) {
 }
 
 export async function loadManifest() {
+  if (questionBank.manifest) return questionBank.manifest;
   const res = await fetch('data/questions/manifest.json');
   questionBank.manifest = await res.json();
   return questionBank.manifest;
 }
 
-export async function loadQuestionPacks(packIds = null) {
-  if (!questionBank.manifest) await loadManifest();
-  const packs = questionBank.manifest.packs || [];
-  const targetPacks = packIds ? packs.filter((p) => packIds.includes(p.id)) : packs;
+async function loadSinglePack(pack) {
+  if (questionBank.loadedPackIds.has(pack.id)) return true;
+  if (inFlightPackLoads.has(pack.id)) return inFlightPackLoads.get(pack.id);
 
-  const seenIds = new Set(questionBank.all.map((q) => q.id));
-
-  for (const pack of targetPacks) {
-    if (questionBank.loadedPackIds.has(pack.id)) continue;
+  const promise = (async () => {
     try {
       const res = await fetch(`data/questions/${pack.file}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        if (res.status === 503 || !navigator.onLine) {
+          questionBank.offlineMissingPacks.add(pack.id);
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
       const data = await res.json();
       const list = Array.isArray(data) ? data : (data.questions || []);
+      const seenIds = new Set(questionBank.all.map((q) => q.id));
 
       list.forEach((raw, idx) => {
         const errs = validateQuestion(raw);
@@ -81,12 +87,118 @@ export async function loadQuestionPacks(packIds = null) {
         questionBank.all.push(q);
       });
       questionBank.loadedPackIds.add(pack.id);
+      questionBank.offlineMissingPacks.delete(pack.id);
+      return true;
     } catch (err) {
+      if (!navigator.onLine) questionBank.offlineMissingPacks.add(pack.id);
       questionBank.problems.push(`${pack.file}: could not be loaded (${err.message})`);
+      return false;
+    } finally {
+      inFlightPackLoads.delete(pack.id);
+    }
+  })();
+
+  inFlightPackLoads.set(pack.id, promise);
+  return promise;
+}
+
+export async function loadQuestionPacks(packIds = null) {
+  if (!questionBank.manifest) await loadManifest();
+  const packs = questionBank.manifest.packs || [];
+  const targetPacks = packIds ? packs.filter((p) => packIds.includes(p.id)) : packs;
+
+  await Promise.all(targetPacks.map((pack) => loadSinglePack(pack)));
+  return questionBank;
+}
+
+/**
+ * Determine which pack IDs are needed for a given exam (+ optional subject).
+ * Keeps initial load tiny by loading only Paper I for Kerala SET until a Paper II subject is selected.
+ */
+export function getPackIdsForExam(examId, { subjectId = null, includeAllPaper2 = false } = {}) {
+  const packs = questionBank.manifest?.packs || [];
+  const examPacks = packs.filter((p) => p.examId === examId);
+
+  if (examId === 'kerala-set') {
+    if (includeAllPaper2) return examPacks.map((p) => p.id);
+    const paper1 = examPacks.filter((p) => !p.id.startsWith('set-p2-')).map((p) => p.id);
+    if (subjectId && subjectId.startsWith('set-p2-')) {
+      const matchP2 = examPacks.filter((p) => p.id.startsWith(subjectId)).map((p) => p.id);
+      return [...new Set([...paper1, ...matchP2])];
+    }
+    return paper1;
+  }
+
+  return examPacks.map((p) => p.id);
+}
+
+/**
+ * Load only the packs required for the given exam (and optional Paper II subject).
+ */
+export async function ensureExamPacksLoaded(examId, options = {}) {
+  if (!questionBank.manifest) await loadManifest();
+  if (!examId) return questionBank;
+  const packIds = getPackIdsForExam(examId, options);
+  if (packIds.length) {
+    await loadQuestionPacks(packIds);
+  }
+  return questionBank;
+}
+
+/**
+ * Inspect user's saved progress (seen, wrong, srs, bookmarks, activeSession) and load
+ * ONLY the packs that contain questions the user has actually studied.
+ */
+export async function ensureStudiedPacksLoaded(state) {
+  if (!questionBank.manifest) await loadManifest();
+  if (!state) return questionBank;
+
+  const ids = new Set([
+    ...Object.keys(state.seen || {}),
+    ...Object.keys(state.wrong || {}),
+    ...Object.keys(state.srs || {}),
+    ...(state.bookmarks || []),
+    ...(state.activeSession?.itemIds || []),
+  ]);
+
+  const neededPackIds = new Set();
+  const packs = questionBank.manifest?.packs || [];
+  const addByExam = (exId) => packs.filter((p) => p.examId === exId).forEach((p) => neededPackIds.add(p.id));
+
+  for (const id of ids) {
+    const up = String(id).toUpperCase();
+    if (up.startsWith('SET-BOT')) neededPackIds.add('set-p2-botany-pyq');
+    else if (up.startsWith('SET-ENG')) neededPackIds.add('set-p2-english-pyq');
+    else if (up.startsWith('SET-HIS')) neededPackIds.add('set-p2-history-pyq');
+    else if (up.startsWith('SET-MATH')) neededPackIds.add('set-p2-mathematics-pyq');
+    else if (up.startsWith('SET-POL')) neededPackIds.add('set-p2-political-science-pyq');
+    else if (up.startsWith('SET-SOC')) neededPackIds.add('set-p2-sociology-pyq');
+    else if (up.startsWith('SET-ZOO')) neededPackIds.add('set-p2-zoology-pyq');
+    else if (up.startsWith('SET-')) {
+      neededPackIds.add('set-paper1');
+      neededPackIds.add('set-paper1-pyq-collection');
+    } else if (up.startsWith('UGC-') || up.startsWith('NET-')) {
+      addByExam('ugc-net');
+    } else if (up.startsWith('KTET-')) {
+      addByExam('ktet');
+    } else if (up.startsWith('PSC-')) {
+      addByExam('kerala-psc');
     }
   }
 
+  // Always ensure preferred exam's base pack is available too
+  const pref = state.settings?.preferredExam || 'kerala-set';
+  getPackIdsForExam(pref).forEach((pid) => neededPackIds.add(pid));
+
+  if (neededPackIds.size) {
+    await loadQuestionPacks([...neededPackIds]);
+  }
   return questionBank;
+}
+
+export function hasOfflineMissingForExam(examId, options = {}) {
+  const packIds = getPackIdsForExam(examId, options);
+  return packIds.some((id) => questionBank.offlineMissingPacks.has(id));
 }
 
 export function getAvailableLanguages(q) {

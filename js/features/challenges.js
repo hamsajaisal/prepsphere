@@ -2,7 +2,7 @@
 // Encourages consistent personal improvement without childish visuals or guilt when missing a day.
 
 import { t } from '../core/i18n.js';
-import { questionBank, buildQuizItem } from '../core/questions.js';
+import { questionBank, buildQuizItem, ensureExamPacksLoaded } from '../core/questions.js';
 import { getState } from '../core/storage.js';
 import { escapeHTML } from '../core/a11y.js';
 import { startQuizSession } from './quiz-engine.js';
@@ -54,8 +54,9 @@ function getAchievements(state) {
   ];
 }
 
-export function renderChallengesView(container, { navigate }) {
+export async function renderChallengesView(container, { navigate }) {
   const state = getState();
+  await ensureExamPacksLoaded(state.settings.preferredExam || 'kerala-set');
   const qLang = state.settings.preferredQuestionLang || 'en';
   const today = new Date().toISOString().slice(0, 10);
   const weekNum = Math.ceil(new Date().getDate() / 7);

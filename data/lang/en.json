@@ -10,6 +10,8 @@
   "updateAvailable": "A new version of PREPSPHERE is ready. You can apply it now without losing your progress.",
   "applyUpdate": "Update Now",
   "later": "Later",
+  "loadingQuestions": "Loading questions for this exam...",
+  "offlinePackNotDownloaded": "You are offline and this question pack has not been downloaded yet. Connect to the internet and save it in Offline Packs to use it offline.",
 
   "nav": {
     "home": "Home",

@@ -3,16 +3,25 @@
 
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById } from '../core/exams.js';
-import { filterQuestions, selectQuestions, buildQuizItem } from '../core/questions.js';
+import {
+  filterQuestions,
+  selectQuestions,
+  buildQuizItem,
+  ensureExamPacksLoaded,
+  hasOfflineMissingForExam,
+} from '../core/questions.js';
 import { getState } from '../core/storage.js';
 import { escapeHTML } from '../core/a11y.js';
 import { startQuizSession } from './quiz-engine.js';
 
-export function renderPyqView(container, { navigate }) {
+export async function renderPyqView(container, { navigate }) {
   const exams = getExams();
   let selectedExamId = getState().settings.preferredExam || exams[0]?.id;
   let selectedYear = 'all';
   let selectedSession = 'all';
+
+  container.innerHTML = `<section class="card"><p>${escapeHTML(t('loadingQuestions'))}</p></section>`;
+  await ensureExamPacksLoaded(selectedExamId, { includeAllPaper2: selectedExamId === 'kerala-set' });
 
   container.innerHTML = `
     <section class="card stack" aria-labelledby="pyq-heading">
@@ -26,10 +35,7 @@ export function renderPyqView(container, { navigate }) {
           <label for="pyq-exam">${t('pyq.filterExam')}</label>
           <select id="pyq-exam" class="select">
             ${exams
-              .map((ex) => {
-                const n = filterQuestions({ examId: ex.id, pyqOnly: true }).length;
-                return `<option value="${ex.id}" ${ex.id === selectedExamId ? 'selected' : ''}>${escapeHTML(pick(ex.name))} (${n} PYQs)</option>`;
-              })
+              .map((ex) => `<option value="${ex.id}" ${ex.id === selectedExamId ? 'selected' : ''}>${escapeHTML(pick(ex.name))}</option>`)
               .join('')}
           </select>
         </div>
@@ -102,10 +108,11 @@ export function renderPyqView(container, { navigate }) {
       : yearFiltered.filter((q) => q.session === selectedSession);
     currentFiltered = filtered;
 
+    const offlineMissing = filtered.length === 0 && hasOfflineMissingForExam(selectedExamId, { includeAllPaper2: selectedExamId === 'kerala-set' });
     resultsEl.innerHTML = filtered.length === 0
       ? `
-        <div class="alert alert-info">
-          <p style="margin-bottom: 10px;">${t('pyq.noPyq')}</p>
+        <div class="alert ${offlineMissing ? 'alert-warning' : 'alert-info'}">
+          <p style="margin-bottom: 10px;">${offlineMissing ? escapeHTML(t('offlinePackNotDownloaded')) : t('pyq.noPyq')}</p>
           <a href="tools/manager.html" class="btn btn-sm btn-primary">${t('tiles.managerTitle')}</a>
         </div>
       `
@@ -158,10 +165,12 @@ export function renderPyqView(container, { navigate }) {
     }
   }
 
-  examSel.addEventListener('change', (e) => {
+  examSel.addEventListener('change', async (e) => {
     selectedExamId = e.target.value;
     selectedYear = 'all';
     selectedSession = 'all';
+    resultsEl.innerHTML = `<div class="alert alert-info">${escapeHTML(t('loadingQuestions'))}</div>`;
+    await ensureExamPacksLoaded(selectedExamId, { includeAllPaper2: selectedExamId === 'kerala-set' });
     syncDependentControls({ updateYears: true, updateSessions: true });
   });
 

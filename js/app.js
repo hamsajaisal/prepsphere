@@ -4,7 +4,7 @@ import { initA11y, moveFocus, announce, escapeHTML } from './core/a11y.js';
 import { initI18n, t, setLang, getLang } from './core/i18n.js';
 import { loadState, getState, updateSettings, applyVisualSettings, clearActiveSession } from './core/storage.js';
 import { loadExams } from './core/exams.js';
-import { loadQuestionPacks, questionBank, buildQuizItem } from './core/questions.js';
+import { loadManifest, ensureExamPacksLoaded, ensureStudiedPacksLoaded, questionBank, buildQuizItem } from './core/questions.js';
 import { loadTips } from './core/tips.js';
 import { initOfflineAndUpdates, applyPendingUpdate } from './core/offline.js';
 
@@ -114,13 +114,14 @@ function renderUpcomingPlaceholder(container, titleKey, descKey) {
   container.querySelector('#ph-home-btn').addEventListener('click', () => navigate('home'));
 }
 
-function resumeSavedSession() {
+async function resumeSavedSession() {
   const saved = getState().activeSession;
   if (!saved || !Array.isArray(saved.itemIds)) {
     clearActiveSession();
     navigate('home');
     return;
   }
+  await ensureStudiedPacksLoaded(getState());
   const byId = new Map(questionBank.all.map((q) => [q.id, q]));
   const items = saved.itemIds
     .map((id, i) => {
@@ -164,19 +165,19 @@ async function navigate(route, { moveFocusToHeading = true, tab = null } = {}) {
         renderHomeView(main, { navigate, resumeSession: resumeSavedSession });
         break;
       case 'practice':
-        renderPracticeView(main, { navigate });
+        await renderPracticeView(main, { navigate });
         break;
       case 'mock':
-        renderMockExamView(main, { navigate });
+        await renderMockExamView(main, { navigate });
         break;
       case 'pyq':
-        renderPyqView(main, { navigate });
+        await renderPyqView(main, { navigate });
         break;
       case 'revision':
-        renderRevisionView(main, { navigate });
+        await renderRevisionView(main, { navigate });
         break;
       case 'bookmarks':
-        renderBookmarksView(main, { navigate });
+        await renderBookmarksView(main, { navigate });
         break;
       case 'downloads':
         await renderDownloadsView(main, { navigate });
@@ -188,7 +189,7 @@ async function navigate(route, { moveFocusToHeading = true, tab = null } = {}) {
         renderCreditsView(main, { navigate });
         break;
       case 'dashboard':
-        renderDashboardView(main, { navigate });
+        await renderDashboardView(main, { navigate });
         break;
       case 'planner':
         renderPlannerView(main, { navigate });
@@ -200,7 +201,7 @@ async function navigate(route, { moveFocusToHeading = true, tab = null } = {}) {
         renderFocusView(main, { navigate });
         break;
       case 'challenges':
-        renderChallengesView(main, { navigate });
+        await renderChallengesView(main, { navigate });
         break;
       case 'fun':
         renderFunZoneView(main, { navigate });
@@ -231,7 +232,9 @@ async function bootstrap() {
   const state = loadState();
   applyVisualSettings();
   await initI18n(state.settings.uiLang || 'en');
-  await Promise.all([loadExams(), loadQuestionPacks(), loadTips()]);
+  await Promise.all([loadExams(), loadManifest(), loadTips()]);
+  // Fast startup: load ONLY the user's preferred exam base pack(s) (~0.7–1 MB instead of all 9.2 MB!)
+  await ensureExamPacksLoaded(state.settings.preferredExam || 'kerala-set');
 
   // Wire header controls
   document.getElementById('brand-home-btn').addEventListener('click', () => navigate('home'));

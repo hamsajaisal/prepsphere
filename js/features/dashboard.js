@@ -3,7 +3,7 @@
 
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById } from '../core/exams.js';
-import { questionBank, buildQuizItem } from '../core/questions.js';
+import { questionBank, buildQuizItem, ensureStudiedPacksLoaded } from '../core/questions.js';
 import { getState } from '../core/storage.js';
 import { escapeHTML } from '../core/a11y.js';
 import {
@@ -30,8 +30,9 @@ function formatDuration(ms) {
   return `${secs}s`;
 }
 
-export function renderDashboardView(container, { navigate }) {
+export async function renderDashboardView(container, { navigate }) {
   const state = getState();
+  await ensureStudiedPacksLoaded(state);
   const stats = state.stats;
   const history = state.history || [];
 

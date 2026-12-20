@@ -3,18 +3,26 @@
 
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById, getPaperById } from '../core/exams.js';
-import { filterQuestions, selectQuestions, buildQuizItem } from '../core/questions.js';
+import {
+  questionBank,
+  filterQuestions,
+  selectQuestions,
+  buildQuizItem,
+  ensureExamPacksLoaded,
+  hasOfflineMissingForExam,
+} from '../core/questions.js';
 import { getState, updateSettings } from '../core/storage.js';
 import { escapeHTML } from '../core/a11y.js';
 import { startQuizSession } from './quiz-engine.js';
 
-export function renderMockExamView(container, { navigate }) {
+export async function renderMockExamView(container, { navigate }) {
   const state = getState();
   const exams = getExams();
 
   let selectedExamId = state.settings.preferredExam || exams[0]?.id;
   let selectedPaperId = getExamById(selectedExamId)?.papers[0]?.id;
-  let selectedSubjectId = '';
+  let selectedSubjectId = state.settings.mockSubjects?.[`${selectedExamId}:${selectedPaperId}`] || '';
+  await ensureExamPacksLoaded(selectedExamId, { subjectId: selectedSubjectId });
   let selectedQLang = state.settings.preferredQuestionLang || 'en';
   let extendedTime = false;
   let untimedCustom = false;
@@ -96,7 +104,10 @@ export function renderMockExamView(container, { navigate }) {
   function getPaperSubjects(exam, paper) {
     if (!paper?.subjectWise) return [];
     const available = new Set(filterQuestions({ examId: exam.id, paperId: paper.id }).map((q) => q.subject));
-    return (exam.subjects || []).filter((s) => available.has(s.id));
+    const manifestPacks = (questionBank.manifest?.packs || []).filter((p) => p.examId === exam.id);
+    return (exam.subjects || []).filter(
+      (s) => available.has(s.id) || manifestPacks.some((p) => p.id.startsWith(s.id))
+    );
   }
 
   function restoreSubject() {
@@ -187,6 +198,10 @@ export function renderMockExamView(container, { navigate }) {
           (Scaled mock timer: ${totalMinutes} minutes)
         </div>
       ` : ''}
+
+      ${actualCount === 0 && !needsSubject && hasOfflineMissingForExam(selectedExamId, { subjectId: selectedSubjectId }) ? `
+        <div class="alert alert-warning" role="note">${escapeHTML(t('offlinePackNotDownloaded'))}</div>
+      ` : ''}
     `;
 
     startBtn.disabled = actualCount === 0;
@@ -195,25 +210,38 @@ export function renderMockExamView(container, { navigate }) {
       : `${t('mock.startMockBtn')} (${actualCount} Qs · ${totalMinutes} min)`;
   }
 
-  examSel.addEventListener('change', (e) => {
+  examSel.addEventListener('change', async (e) => {
     selectedExamId = e.target.value;
     selectedPaperId = getExamById(selectedExamId)?.papers[0]?.id;
     updateSettings({ preferredExam: selectedExamId });
     restoreSubject();
+    startBtn.disabled = true;
+    startBtn.textContent = t('loadingQuestions');
+    await ensureExamPacksLoaded(selectedExamId, { subjectId: selectedSubjectId });
     syncSetup({ updatePapers: true, updateLangs: true });
   });
 
-  paperSel.addEventListener('change', (e) => {
+  paperSel.addEventListener('change', async (e) => {
     selectedPaperId = e.target.value;
     restoreSubject();
+    if (selectedSubjectId) {
+      startBtn.disabled = true;
+      startBtn.textContent = t('loadingQuestions');
+      await ensureExamPacksLoaded(selectedExamId, { subjectId: selectedSubjectId });
+    }
     syncSetup({ updatePapers: false, updateLangs: true });
   });
 
-  subjectSel.addEventListener('change', (e) => {
+  subjectSel.addEventListener('change', async (e) => {
     selectedSubjectId = e.target.value;
     updateSettings({
       mockSubjects: { ...getState().settings.mockSubjects, [`${selectedExamId}:${selectedPaperId}`]: selectedSubjectId },
     });
+    if (selectedSubjectId) {
+      startBtn.disabled = true;
+      startBtn.textContent = t('loadingQuestions');
+      await ensureExamPacksLoaded(selectedExamId, { subjectId: selectedSubjectId });
+    }
     syncSetup({ updatePapers: false, updateLangs: true });
   });
 

@@ -197,8 +197,8 @@
       "en": "Money, Banking & Finance",
       "ml": "പണവും ബാങ്കിങ്ങും (Money, Banking & Finance)"
     },
-    "difficulty": "medium",
-    "answer": "B",
+    "difficulty": "hard",
+    "answer": "A",
     "permittedLanguages": [
       "en"
     ],
@@ -218,7 +218,7 @@
         "A is false, but R is true"
       ],
       "hint": "",
-      "explanation": "Both statements are true. But R is about the liquidity trap. It does not explain why bond prices and interest rates move in opposite directions."
+      "explanation": "When the interest rate rises, old bonds with lower interest lose value. So bond prices and interest rates move in opposite directions. In a liquidity trap people expect rates to rise and bond prices to fall, so they hold money. (Note: the LBS key was later corrected to this answer.)"
     }
   },
   {
@@ -346,7 +346,7 @@
       "ml": "സ്റ്റാറ്റിസ്റ്റിക്സ്, മാത്തമാറ്റിക്സ്, ഇക്കണോമെട്രിക്സ് (Statistics, Mathematics & Econometrics)"
     },
     "difficulty": "hard",
-    "answer": "B",
+    "answer": "C",
     "permittedLanguages": [
       "en"
     ],
@@ -366,7 +366,7 @@
         "Small negative values"
       ],
       "hint": "",
-      "explanation": "With perfect multicollinearity the standard errors become infinitely large. The coefficients themselves cannot be determined."
+      "explanation": "With perfect multicollinearity the coefficients cannot be found and the standard errors cannot be determined. With high but not perfect multicollinearity they are only very large. (Note: the LBS key was later corrected to this answer.)"
     }
   },
   {
@@ -1687,7 +1687,7 @@
     "session": "Economics — January 2026",
     "originalNumber": 46,
     "verified": true,
-    "source": "Kerala SET Paper II (Economics) — January 2026 (Verified Answer)",
+    "source": "Kerala SET Paper II (Economics) — January 2026 (LBS Official Answer Key)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "The macroeconomic model which explicitly uses ‘search friction’:",
@@ -1698,7 +1698,7 @@
         "IS-LM Model"
       ],
       "hint": "",
-      "explanation": "The Mortensen-Pissarides model shows that workers and employers need time to find each other. This is search friction. (Note: the LBS key gives the Solow model.)"
+      "explanation": "The Mortensen-Pissarides model shows that workers and employers need time to find each other. This is search friction. (Note: the LBS key was later corrected to this answer.)"
     }
   },
   {
@@ -1798,7 +1798,7 @@
     "session": "Economics — January 2026",
     "originalNumber": 49,
     "verified": true,
-    "source": "Kerala SET Paper II (Economics) — January 2026 (Verified Answer)",
+    "source": "Kerala SET Paper II (Economics) — January 2026 (LBS Official Answer Key)",
     "sourceUrl": "https://lbsedp.lbscentre.in",
     "en": {
       "question": "In the Samuelson Multiplier-Accelerator model of the trade cycle, which combination of the Marginal Propensity to Consume (c) and the Accelerator Coefficient (v) leads to explosive growth?",
@@ -1809,7 +1809,7 @@
         "High (c) and a high (v)"
       ],
       "hint": "",
-      "explanation": "The cycle becomes explosive when c × v is more than one. A high MPC together with a high accelerator gives this result. (Note: the LBS key gives low c and very high v.)"
+      "explanation": "The cycle becomes explosive when c × v is more than one. A high MPC together with a high accelerator gives this result. (Note: the LBS key was later corrected to this answer.)"
     }
   },
   {
@@ -1974,7 +1974,7 @@
       "ml": "മൈക്രോ ഇക്കണോമിക്സ് (Microeconomics)"
     },
     "difficulty": "hard",
-    "answer": "B",
+    "answer": "A",
     "permittedLanguages": [
       "en"
     ],
@@ -1994,7 +1994,7 @@
         "A is false, but R is true."
       ],
       "hint": "",
-      "explanation": "For a normal good both the substitution effect and the income effect raise demand. R gives only the income effect, so it is not the full explanation of A. (Note: this follows the LBS key.)"
+      "explanation": "For a normal good, a price fall raises real income and people buy more. This income effect works in the same direction as the substitution effect. So demand surely rises. (Note: the LBS key was later corrected to this answer.)"
     }
   },
   {

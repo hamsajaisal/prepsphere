@@ -240,7 +240,8 @@
         { "id": "set-p2-zoology", "name": { "en": "Paper II — Zoology", "ml": "പേപ്പർ II — സുവോളജി (Zoology)" }, "permittedLanguages": ["en"] },
         { "id": "set-p2-botany", "name": { "en": "Paper II — Botany", "ml": "പേപ്പർ II — ബോട്ടണി (Botany)" }, "permittedLanguages": ["en"] },
         { "id": "set-p2-political-science", "name": { "en": "Paper II — Political Science", "ml": "പേപ്പർ II — പൊളിറ്റിക്കൽ സയൻസ് (Political Science)" }, "permittedLanguages": ["en"] },
-        { "id": "set-p2-economics", "name": { "en": "Paper II — Economics", "ml": "പേപ്പർ II — ഇക്കണോമിക്സ് (Economics)" }, "permittedLanguages": ["en"] }
+        { "id": "set-p2-economics", "name": { "en": "Paper II — Economics", "ml": "പേപ്പർ II — ഇക്കണോമിക്സ് (Economics)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-commerce", "name": { "en": "Paper II — Commerce", "ml": "പേപ്പർ II — കൊമേഴ്സ് (Commerce)" }, "permittedLanguages": ["en"] }
       ]
     },
     {

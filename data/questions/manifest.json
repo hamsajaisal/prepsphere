@@ -213,6 +213,21 @@
       }
     },
     {
+      "id": "set-p2-commerce-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-commerce-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 963,
+      "title": {
+        "en": "Kerala SET Paper II — Commerce (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — കൊമേഴ്സ് (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II Commerce PYQs across 7 sessions (Jan 2023 – Jan 2026; 837 active + 3 left out) covering Accounting, Cost & Management Accounting, Financial Management, Management & Organisational Behaviour, Strategic Management, Marketing, Business Environment, Research Methodology & Statistics, Operations Research and MIS with verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II കൊമേഴ്സ് മുൻവർഷ ചോദ്യങ്ങളും പരിശോധിച്ച ഉത്തരങ്ങളും വിശദീകരണങ്ങളും (837 സജീവ ചോദ്യങ്ങൾ + 3 ഒഴിവാക്കിയവ)."
+      }
+    },
+    {
       "id": "ugc-net-paper1",
       "examId": "ugc-net",
       "file": "ugc-net-paper1.json",

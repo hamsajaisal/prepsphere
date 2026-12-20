@@ -183,6 +183,21 @@
       }
     },
     {
+      "id": "set-p2-political-science-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-political-science-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 948,
+      "title": {
+        "en": "Kerala SET Paper II — Political Science (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — പൊളിറ്റിക്കൽ സയൻസ് (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II Political Science PYQs across 7 sessions (Jan 2023 – Jan 2026; 831 active + 9 left out) covering Political Theory, Western & Indian Political Thought, the Indian Constitution, Indian Politics, Comparative Politics, Political Sociology, International Relations & Organisations and Public Administration with verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II പൊളിറ്റിക്കൽ സയൻസ് മുൻവർഷ ചോദ്യങ്ങളും പരിശോധിച്ച ഉത്തരങ്ങളും വിശദീകരണങ്ങളും (831 സജീവ ചോദ്യങ്ങൾ + 9 ഒഴിവാക്കിയവ)."
+      }
+    },
+    {
       "id": "ugc-net-paper1",
       "examId": "ugc-net",
       "file": "ugc-net-paper1.json",

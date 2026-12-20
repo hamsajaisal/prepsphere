@@ -168,6 +168,7 @@ export async function ensureStudiedPacksLoaded(state) {
   for (const id of ids) {
     const up = String(id).toUpperCase();
     if (up.startsWith('SET-BOT')) neededPackIds.add('set-p2-botany-pyq');
+    else if (up.startsWith('SET-ECO')) neededPackIds.add('set-p2-economics-pyq');
     else if (up.startsWith('SET-ENG')) neededPackIds.add('set-p2-english-pyq');
     else if (up.startsWith('SET-HIS')) neededPackIds.add('set-p2-history-pyq');
     else if (up.startsWith('SET-MATH')) neededPackIds.add('set-p2-mathematics-pyq');

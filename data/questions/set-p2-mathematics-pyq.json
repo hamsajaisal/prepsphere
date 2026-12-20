@@ -4063,7 +4063,7 @@
         "d²y/dx² - 2(dy/dx) + y = 0",
         "d²y/dx² - 2(dy/dx) + 2y = 0",
         "d²y/dx² - 2(dy/dx) + y = eˣ",
-        "d²y/dx² - 2(dy/dx) + y = 0"
+        "d²y/dx² + 2(dy/dx) + y = 0"
       ],
       "hint": "",
       "explanation": "Since y = (a + bx)eˣ corresponds to the repeated auxiliary root m = 1, 1, the ODE is (D - 1)²y = 0, i.e., d²y/dx² - 2(dy/dx) + y = 0. (Note: options A and D are printed identically in the original paper.)"
@@ -10093,7 +10093,7 @@
       "options": [
         "(x cos 5x)/10",
         "(-x sin 5x)/10",
-        "(x cos 5x)/10",
+        "(-x cos 5x)/10",
         "(cos 5x + sin 5x)/10"
       ],
       "hint": "",

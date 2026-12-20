@@ -3,9 +3,22 @@
 
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById } from '../core/exams.js';
-import { questionBank } from '../core/questions.js';
+import { questionBank, buildQuizItem } from '../core/questions.js';
 import { getState } from '../core/storage.js';
 import { escapeHTML } from '../core/a11y.js';
+import {
+  areSmartTipsEnabled,
+  recordTipShownOnce,
+  renderTipsCheckinHTML,
+  renderTipsTurnedOffNoticeHTML,
+  analyzeWeakAreas,
+  getTipsForContext,
+  getReasonAdvice,
+  getWeakTopicPracticeQuestions,
+  renderTipCardHTML,
+  wireTipCardActions,
+} from '../core/tips.js';
+import { startQuizSession } from './quiz-engine.js';
 
 function formatDuration(ms) {
   const totalSec = Math.max(0, Math.round((ms || 0) / 1000));
@@ -60,6 +73,32 @@ export function renderDashboardView(container, { navigate }) {
   // Mock exam stats & personal best
   const mockHistory = history.filter((h) => h.mode === 'mock');
   const bestMock = mockHistory.slice().sort((a, b) => (b.accuracyPct || 0) - (a.accuracyPct || 0))[0];
+
+  // Smart Tips snapshot for Dashboard (top weak area + up to 2 tips)
+  const tipsOn = areSmartTipsEnabled();
+  const dashWeakAreas = analyzeWeakAreas({ maxAreas: 2 });
+  const dashTopWeak = dashWeakAreas[0] || null;
+  const dashTips = [];
+  const dashTipIds = [];
+  if (tipsOn) {
+    for (const w of dashWeakAreas) {
+      if (dashTips.length >= 2) break;
+      const found = getTipsForContext({
+        examId: w.examId,
+        subject: w.subject,
+        topicText: w.topicEn,
+        reason: w.primaryReason,
+        limit: 1,
+        excludeIds: dashTipIds,
+      });
+      for (const tp of found) {
+        dashTips.push({ tip: tp, reason: w.primaryReason, area: w });
+        dashTipIds.push(tp.id);
+        recordTipShownOnce(tp.id);
+      }
+    }
+  }
+  const dashReasonInfo = dashTopWeak ? getReasonAdvice(dashTopWeak.primaryReason) : null;
 
   // Build accessible SVG bar chart for recent 10 sessions
   const recentSessions = history.slice(0, 10).reverse();
@@ -122,6 +161,32 @@ export function renderDashboardView(container, { navigate }) {
               ${bestMock ? `<li><strong>Personal Best Mock Exam:</strong> ${escapeHTML(bestMock.title)} — ${bestMock.marks} / ${bestMock.maxMarks} (${bestMock.accuracyPct}%)</li>` : ''}
             </ul>
           </div>
+        ` : ''}
+      </div>
+
+      <div class="card stack" aria-labelledby="dash-tips-heading">
+        <div class="row-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h2 id="dash-tips-heading" style="margin-bottom: 4px;">💡 ${escapeHTML(t('tips.dashboardHeading'))}</h2>
+            <p class="field-hint" style="margin-bottom: 0;">${
+              dashTopWeak
+                ? escapeHTML(t('tips.dashboardWeakSub', { topic: dashTopWeak.topicLabel }))
+                : escapeHTML(t('tips.noWeakYetHint'))
+            }</p>
+          </div>
+          <div class="row" style="gap: 8px; flex-wrap: wrap;">
+            ${dashTopWeak ? `<button type="button" class="btn btn-sm btn-primary" id="dash-practice-weak-btn">${escapeHTML(t('tips.practiceWeakBtn'))}</button>` : ''}
+            <button type="button" class="btn btn-sm" id="dash-tips-book-btn">💡 ${escapeHTML(t('tips.openTipsBook'))}</button>
+          </div>
+        </div>
+        ${dashReasonInfo ? `<p class="field-hint" style="margin: 0;"><span class="badge ${dashReasonInfo.badgeClass}">${escapeHTML(dashReasonInfo.badge)}</span> ${escapeHTML(dashReasonInfo.advice)}</p>` : ''}
+        ${tipsOn && dashTips.length ? `
+          <div class="stack">
+            ${dashTips.map((item) => renderTipCardHTML(item.tip, { compact: true })).join('')}
+          </div>
+          ${renderTipsCheckinHTML()}
+        ` : !tipsOn ? `
+          ${renderTipsTurnedOffNoticeHTML() || `<p class="field-hint" style="margin: 0;">${escapeHTML(t('tips.currentlyOffHint'))}</p>`}
         ` : ''}
       </div>
 
@@ -212,4 +277,28 @@ export function renderDashboardView(container, { navigate }) {
 
   container.querySelector('#dash-rev-btn').addEventListener('click', () => navigate('revision'));
   container.querySelector('#dash-home-btn').addEventListener('click', () => navigate('home'));
+  container.querySelector('#dash-tips-book-btn')?.addEventListener('click', () => navigate('study', { tab: 'tips' }));
+  container.querySelector('#dash-practice-weak-btn')?.addEventListener('click', () => {
+    if (!dashTopWeak) return;
+    const qLang = state.settings.preferredQuestionLang || 'en';
+    const list = getWeakTopicPracticeQuestions({
+      examId: dashTopWeak.examId,
+      subject: dashTopWeak.subject,
+      topicEn: dashTopWeak.topicEn,
+      count: 10,
+    });
+    if (list.length) {
+      startQuizSession(container, {
+        mode: 'revision',
+        title: `${t('tips.weakPracticePrefix')}: ${dashTopWeak.topicLabel}`,
+        examId: dashTopWeak.examId,
+        items: list.map((q) => buildQuizItem(q, qLang)),
+        questionLang: qLang,
+        onExit: () => renderDashboardView(container, { navigate }),
+      });
+    }
+  });
+  wireTipCardActions(container, {
+    onUpdate: () => renderDashboardView(container, { navigate }),
+  });
 }

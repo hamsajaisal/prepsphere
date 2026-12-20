@@ -4,6 +4,18 @@ import { t, pick } from '../core/i18n.js';
 import { questionBank, buildQuizItem, LETTERS } from '../core/questions.js';
 import { getState, toggleBookmark } from '../core/storage.js';
 import { announce, escapeHTML } from '../core/a11y.js';
+import {
+  areSmartTipsEnabled,
+  recordTipShownOnce,
+  renderTipsCheckinHTML,
+  renderTipsTurnedOffNoticeHTML,
+  analyzeWeakAreas,
+  getTipsForContext,
+  getReasonAdvice,
+  getWeakTopicPracticeQuestions,
+  renderTipCardHTML,
+  wireTipCardActions,
+} from '../core/tips.js';
 import { startQuizSession } from './quiz-engine.js';
 
 function renderBookmarkCardsHTML(bookmarkedList, qLang) {
@@ -132,21 +144,28 @@ export function renderRevisionView(container, { navigate }) {
   // 3. Bookmarked questions
   const bookmarkedList = state.bookmarks.map((id) => qById.get(id)).filter(Boolean);
 
-  // 4. Adaptive weak-topic recommendation
-  const topicPerf = new Map();
-  for (const [id, srs] of Object.entries(state.srs)) {
-    const q = qById.get(id);
-    if (!q) continue;
-    const tp = pick(q.topic) || q.subject;
-    const row = topicPerf.get(tp) || { topic: tp, total: 0, struggling: 0 };
-    row.total += 1;
-    if (srs.reps === 0 || srs.guessed || state.wrong[id]) row.struggling += 1;
-    topicPerf.set(tp, row);
-  }
-  const weakAreas = [...topicPerf.values()]
-    .filter((r) => r.struggling > 0)
-    .sort((a, b) => b.struggling / b.total - a.struggling / a.total)
-    .slice(0, 3);
+  // 4. Adaptive weak-topic recommendations with Mistake Reason & Smart Tips
+  const tipsOn = areSmartTipsEnabled();
+  const weakAreas = analyzeWeakAreas({ maxAreas: 4 });
+  const shownTipIds = [];
+  const weakAreaCards = weakAreas.map((w) => {
+    const tipLimit = w.improving ? 1 : 2;
+    const tips = tipsOn
+      ? getTipsForContext({
+          examId: w.examId,
+          subject: w.subject,
+          topicText: w.topicEn,
+          reason: w.primaryReason,
+          limit: tipLimit,
+          excludeIds: shownTipIds,
+        })
+      : [];
+    tips.forEach((tp) => {
+      shownTipIds.push(tp.id);
+      recordTipShownOnce(tp.id);
+    });
+    return { area: w, tips, reasonInfo: getReasonAdvice(w.primaryReason) };
+  });
 
   const qLang = state.settings.preferredQuestionLang || 'en';
 
@@ -168,15 +187,53 @@ export function renderRevisionView(container, { navigate }) {
         <p>${t('tiles.revisionDesc')}</p>
       </div>
 
-      ${weakAreas.length ? `
-        <div class="card">
-          <h2>Adaptive Learning Recommendations</h2>
-          <p>Based on your recent mistakes and guessed answers, focusing on these topics will give the highest improvement:</p>
-          <ul>
-            ${weakAreas.map((w) => `<li><strong>${escapeHTML(w.topic)}</strong> — ${w.struggling} of ${w.total} studied questions need reinforcement</li>`).join('')}
-          </ul>
+      ${weakAreaCards.length ? `
+        <div class="card stack" aria-labelledby="rev-weak-heading">
+          <div class="row-between" style="flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h2 id="rev-weak-heading">${escapeHTML(t('tips.weakAreasHeading'))}</h2>
+              <p class="field-hint" style="margin-bottom: 0;">${escapeHTML(t('tips.weakAreasDesc'))}</p>
+            </div>
+            <button type="button" class="btn btn-sm" id="rev-tips-book-btn">💡 ${escapeHTML(t('tips.openTipsBook'))}</button>
+          </div>
+
+          <div class="stack">
+            ${weakAreaCards.map(({ area, tips, reasonInfo }, idx) => `
+              <div class="weak-topic-block">
+                <div class="row-between" style="flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                  <div>
+                    <strong>${escapeHTML(area.topicLabel)}</strong>
+                    <span class="field-hint"> — ${escapeHTML(t('tips.struggleCount', { struggling: area.struggling, total: area.total }))}${area.avgSec ? ` · ~${area.avgSec}s/Q` : ''}</span>
+                  </div>
+                  <div class="row" style="gap: 6px; flex-wrap: wrap;">
+                    <span class="badge ${reasonInfo.badgeClass}">${escapeHTML(reasonInfo.badge)}</span>
+                    ${area.improving ? `<span class="badge badge-success">${escapeHTML(t('tips.improvingBadge'))}</span>` : ''}
+                    <button type="button" class="btn btn-sm btn-primary" data-practice-weak="${idx}">
+                      ${escapeHTML(t('tips.practiceWeakBtn'))}
+                    </button>
+                  </div>
+                </div>
+                <p class="field-hint" style="margin-bottom: ${tips.length ? '10px' : '0'};">${escapeHTML(reasonInfo.advice)}</p>
+                ${tips.length ? `
+                  <div class="stack">
+                    ${tips.map((tip) => renderTipCardHTML(tip, { showSubject: false })).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+          ${tipsOn && shownTipIds.length ? renderTipsCheckinHTML() : ''}
+          ${!tipsOn ? renderTipsTurnedOffNoticeHTML() : ''}
         </div>
-      ` : ''}
+      ` : `
+        <div class="card row-between" style="flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h2 style="margin-bottom: 4px;">💡 ${escapeHTML(t('tips.tipsBookTitle'))}</h2>
+            <p class="field-hint" style="margin-bottom: 0;">${escapeHTML(t('tips.noWeakYetHint'))}</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="rev-tips-book-btn">💡 ${escapeHTML(t('tips.openTipsBook'))}</button>
+        </div>
+      `}
 
       <div class="form-grid">
         <article class="card stack">
@@ -232,6 +289,27 @@ export function renderRevisionView(container, { navigate }) {
   container.querySelector('#rev-srs-btn').addEventListener('click', () => startList(dueSrs, 'Spaced Repetition Review'));
   container.querySelector('#rev-bm-btn').addEventListener('click', () => startList(bookmarkedList, 'Bookmarked Questions'));
   container.querySelector('#rev-back-btn').addEventListener('click', () => navigate('home'));
+  container.querySelector('#rev-tips-book-btn')?.addEventListener('click', () => navigate('study', { tab: 'tips' }));
+
+  container.querySelectorAll('[data-practice-weak]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const entry = weakAreaCards[Number(btn.dataset.practiceWeak)];
+      if (!entry) return;
+      const list = getWeakTopicPracticeQuestions({
+        examId: entry.area.examId,
+        subject: entry.area.subject,
+        topicEn: entry.area.topicEn,
+        count: 10,
+      });
+      if (list.length) {
+        startList(list, `${t('tips.weakPracticePrefix')}: ${entry.area.topicLabel}`);
+      }
+    });
+  });
+
+  wireTipCardActions(container, {
+    onUpdate: () => renderRevisionView(container, { navigate }),
+  });
 
   container.querySelectorAll('[data-remove-bm]').forEach((btn) => {
     btn.addEventListener('click', () => {

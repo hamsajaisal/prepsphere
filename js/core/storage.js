@@ -20,6 +20,9 @@ function createDefaultState() {
       preferredQuestionLang: 'en',
       confidenceTracking: false,
       autoAdvance: false,
+      showSmartTips: true,
+      tipsPromptDismissed: false,
+      tipsSeenCount: 0,
     },
     stats: {
       totalAttempted: 0,
@@ -37,6 +40,8 @@ function createDefaultState() {
     history: [],               // past practice & mock sessions
     studyPlan: null,           // offline study planner data
     flashcardStatus: {},       // cardId -> 'known' | 'revise'
+    tipStatus: {},             // tipId -> { status: 'understood'|'later'|null, snoozeUntil: number|null, saved: boolean, updatedAt: number }
+    questionTime: {},          // questionId -> { avgMs, attempts }
     achievements: [],          // unlocked achievement ids
     activeSession: null,       // unfinished practice or mock session for recovery
     downloadedPacks: ['psc-general', 'ktet-general', 'set-paper1', 'ugc-net-paper1'],
@@ -119,6 +124,16 @@ export function recordAnswerOutcome({ questionId, firstAttemptCorrect, finalCorr
   if (finalCorrect) state.stats.totalCorrect += 1;
   state.stats.totalTimeMs += Math.max(0, Math.min(timeMs || 0, 600000));
 
+  // Track per-question average response time for slow-topic detection
+  const clampedMs = Math.max(0, Math.min(timeMs || 0, 600000));
+  if (clampedMs > 0) {
+    if (!state.questionTime || typeof state.questionTime !== 'object') state.questionTime = {};
+    const prevT = state.questionTime[questionId] || { avgMs: 0, attempts: 0 };
+    const nextAttempts = prevT.attempts + 1;
+    const nextAvg = Math.round(((prevT.avgMs * prevT.attempts) + clampedMs) / nextAttempts);
+    state.questionTime[questionId] = { avgMs: nextAvg, attempts: nextAttempts };
+  }
+
   if (!firstAttemptCorrect) {
     const prev = state.wrong[questionId] || { count: 0 };
     state.wrong[questionId] = { count: prev.count + 1, lastWrongAt: Date.now() };
@@ -168,6 +183,43 @@ export function toggleBookmark(questionId) {
 
 export function isBookmarked(questionId) {
   return state.bookmarks.includes(questionId);
+}
+
+export function setTipStatus(tipId, status, snoozeDays = 3) {
+  if (!state.tipStatus || typeof state.tipStatus !== 'object') state.tipStatus = {};
+  const prev = state.tipStatus[tipId] || { status: null, snoozeUntil: null, saved: false };
+  const next = {
+    ...prev,
+    status: status || null,
+    snoozeUntil: status === 'later' ? Date.now() + snoozeDays * 86400000 : null,
+    updatedAt: Date.now(),
+  };
+  state.tipStatus[tipId] = next;
+  persistState();
+  return next;
+}
+
+export function toggleSaveTip(tipId) {
+  if (!state.tipStatus || typeof state.tipStatus !== 'object') state.tipStatus = {};
+  const prev = state.tipStatus[tipId] || { status: null, snoozeUntil: null, saved: false };
+  const next = {
+    ...prev,
+    saved: !prev.saved,
+    updatedAt: Date.now(),
+  };
+  state.tipStatus[tipId] = next;
+  persistState();
+  return next.saved;
+}
+
+export function getTipRecord(tipId) {
+  return (state.tipStatus && state.tipStatus[tipId]) || { status: null, snoozeUntil: null, saved: false };
+}
+
+export function incrementTipsSeen() {
+  state.settings.tipsSeenCount = (state.settings.tipsSeenCount || 0) + 1;
+  persistState();
+  return state.settings.tipsSeenCount;
 }
 
 export function saveHistoryEntry(entry) {

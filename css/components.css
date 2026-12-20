@@ -354,3 +354,57 @@
   flex-direction: column;
   gap: 16px;
 }
+
+/* Smart Tips & Weak-Topic Coaching Cards */
+.weak-topic-block {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+}
+
+.tip-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--brand-primary);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tip-card-compact {
+  padding: 12px 14px;
+}
+
+.tip-card-title {
+  margin: 4px 0 6px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tip-card-body {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.tip-example {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface-alt);
+  border: 1px dashed var(--border-strong);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.tip-card-actions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+[data-theme="high-contrast"] .tip-card {
+  border-width: 2px;
+  border-left-width: 6px;
+}

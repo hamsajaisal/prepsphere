@@ -5,7 +5,7 @@
 // - Never interrupts an active exam/quiz: waits for client message { type: 'APPLY_UPDATE' }
 //   before activating a new version.
 
-const APP_VERSION = 'prepsphere-v1.5.0';
+const APP_VERSION = 'prepsphere-v1.7.5';
 const SHELL_CACHE = `${APP_VERSION}:shell`;
 const PACK_CACHE = 'prepsphere-packs-v1';
 
@@ -26,6 +26,7 @@ const SHELL_FILES = [
   'data/questions/manifest.json',
   'data/study/flashcards.json',
   'data/study/notes.json',
+  'data/study/tips.json',
   'js/app.js',
   'js/core/a11y.js',
   'js/core/i18n.js',
@@ -33,6 +34,7 @@ const SHELL_FILES = [
   'js/core/sound.js',
   'js/core/exams.js',
   'js/core/questions.js',
+  'js/core/tips.js',
   'js/core/offline.js',
   'js/features/home.js',
   'js/features/practice.js',

@@ -2,8 +2,9 @@
 
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById } from '../core/exams.js';
-import { getState, persistState } from '../core/storage.js';
+import { getState, persistState, getTipRecord } from '../core/storage.js';
 import { announce, escapeHTML, moveFocus, restoreFocus } from '../core/a11y.js';
+import { loadTips, getAllTips, getTipSubjectLabel, renderTipCardHTML, wireTipCardActions } from '../core/tips.js';
 
 let cachedFlashcards = null;
 let cachedNotes = null;
@@ -25,13 +26,14 @@ async function ensureStudyData() {
   }
 }
 
-export async function renderStudyView(container, { navigate }) {
-  await ensureStudyData();
+export async function renderStudyView(container, { navigate, initialTab = null }) {
+  await Promise.all([ensureStudyData(), loadTips()]);
   const state = getState();
   const exams = getExams();
 
-  let activeTab = 'flashcards'; // 'flashcards' | 'notes'
+  let activeTab = initialTab === 'tips' ? 'tips' : initialTab === 'notes' ? 'notes' : 'flashcards'; // 'flashcards' | 'notes' | 'tips'
   let examFilter = 'all';
+  let tipStatusFilter = 'all'; // 'all' | 'saved' | 'understood' | 'later'
   let searchQuery = '';
   let cardIdx = 0;
   let flipped = false;
@@ -55,17 +57,38 @@ export async function renderStudyView(container, { navigate }) {
       );
     });
 
+    const allTips = getAllTips() || [];
+    const filteredTips = allTips.filter((tp) => {
+      if (examFilter !== 'all' && tp.examId !== 'all' && tp.examId !== examFilter) return false;
+      const rec = getTipRecord(tp.id);
+      if (tipStatusFilter === 'saved' && !rec.saved) return false;
+      if (tipStatusFilter === 'understood' && rec.status !== 'understood') return false;
+      if (tipStatusFilter === 'later' && rec.status !== 'later') return false;
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        (tp.title?.en || '').toLowerCase().includes(q) ||
+        (tp.title?.ml || '').toLowerCase().includes(q) ||
+        (tp.trick?.en || '').toLowerCase().includes(q) ||
+        (tp.trick?.ml || '').toLowerCase().includes(q) ||
+        (tp.example?.en || '').toLowerCase().includes(q) ||
+        (tp.example?.ml || '').toLowerCase().includes(q) ||
+        getTipSubjectLabel(tp).toLowerCase().includes(q)
+      );
+    });
+
     container.innerHTML = `
       <section class="stack" aria-labelledby="study-heading">
         <div class="card">
-          <div class="row-between">
+          <div class="row-between" style="flex-wrap: wrap; gap: 10px;">
             <div>
               <h1 id="study-heading" tabindex="-1">${t('tiles.studyTitle')}</h1>
               <p>${t('tiles.studyDesc')}</p>
             </div>
-            <div class="row" role="tablist" aria-label="Study material type">
+            <div class="row" role="tablist" aria-label="Study material type" style="flex-wrap: wrap;">
               <button type="button" class="btn ${activeTab === 'flashcards' ? 'btn-primary' : ''}" role="tab" aria-selected="${activeTab === 'flashcards'}" id="tab-fc">Flashcards (${filteredCards.length})</button>
               <button type="button" class="btn ${activeTab === 'notes' ? 'btn-primary' : ''}" role="tab" aria-selected="${activeTab === 'notes'}" id="tab-notes">Study Notes (${filteredNotes.length})</button>
+              <button type="button" class="btn ${activeTab === 'tips' ? 'btn-primary' : ''}" role="tab" aria-selected="${activeTab === 'tips'}" id="tab-tips">💡 ${escapeHTML(t('tips.tipsBookTitle'))} (${filteredTips.length})</button>
             </div>
           </div>
 
@@ -78,10 +101,22 @@ export async function renderStudyView(container, { navigate }) {
               </select>
             </div>
 
-            ${activeTab === 'notes' ? `
+            ${activeTab === 'tips' ? `
               <div class="field">
-                <label for="st-search">Search Study Notes</label>
-                <input type="search" id="st-search" class="input" value="${escapeHTML(searchQuery)}" placeholder="Search formulas, articles, dates, theories...">
+                <label for="st-tip-status">${escapeHTML(t('tips.filterStatusLabel'))}</label>
+                <select id="st-tip-status" class="select">
+                  <option value="all" ${tipStatusFilter === 'all' ? 'selected' : ''}>${escapeHTML(t('tips.filterAll'))}</option>
+                  <option value="saved" ${tipStatusFilter === 'saved' ? 'selected' : ''}>★ ${escapeHTML(t('tips.filterSaved'))}</option>
+                  <option value="understood" ${tipStatusFilter === 'understood' ? 'selected' : ''}>✓ ${escapeHTML(t('tips.filterUnderstood'))}</option>
+                  <option value="later" ${tipStatusFilter === 'later' ? 'selected' : ''}>⏰ ${escapeHTML(t('tips.filterLater'))}</option>
+                </select>
+              </div>
+            ` : ''}
+
+            ${activeTab === 'notes' || activeTab === 'tips' ? `
+              <div class="field">
+                <label for="st-search">${activeTab === 'tips' ? escapeHTML(t('tips.searchTipsLabel')) : 'Search Study Notes'}</label>
+                <input type="search" id="st-search" class="input" value="${escapeHTML(searchQuery)}" placeholder="${activeTab === 'tips' ? escapeHTML(t('tips.searchTipsPlaceholder')) : 'Search formulas, articles, dates, theories...'}">
               </div>
             ` : ''}
           </div>
@@ -115,7 +150,7 @@ export async function renderStudyView(container, { navigate }) {
               </div>
             `}
           </div>
-        ` : `
+        ` : activeTab === 'notes' ? `
           <div class="stack">
             ${filteredNotes.length === 0 ? '<div class="card"><p>No study notes match your search.</p></div>' : filteredNotes
               .map(
@@ -131,6 +166,12 @@ export async function renderStudyView(container, { navigate }) {
               )
               .join('')}
           </div>
+        ` : `
+          <div class="stack">
+            ${filteredTips.length === 0
+              ? `<div class="card"><p style="margin-bottom: 0;">${escapeHTML(t('tips.noTipsMatch'))}</p></div>`
+              : filteredTips.map((tp) => renderTipCardHTML(tp, { showSubject: true, showStatusBadge: true })).join('')}
+          </div>
         `}
 
         <div class="row">
@@ -144,6 +185,7 @@ export async function renderStudyView(container, { navigate }) {
 
     container.querySelector('#tab-fc').addEventListener('click', () => { activeTab = 'flashcards'; render(); restoreFocus(container, '#tab-fc'); });
     container.querySelector('#tab-notes').addEventListener('click', () => { activeTab = 'notes'; render(); restoreFocus(container, '#tab-notes'); });
+    container.querySelector('#tab-tips').addEventListener('click', () => { activeTab = 'tips'; render(); restoreFocus(container, '#tab-tips'); });
     container.querySelector('#st-exam-filter').addEventListener('change', (e) => {
       examFilter = e.target.value;
       cardIdx = 0;
@@ -151,6 +193,15 @@ export async function renderStudyView(container, { navigate }) {
       render();
       restoreFocus(container, '#st-exam-filter');
     });
+    container.querySelector('#st-tip-status')?.addEventListener('change', (e) => {
+      tipStatusFilter = e.target.value;
+      render();
+      restoreFocus(container, '#st-tip-status');
+    });
+
+    if (activeTab === 'tips') {
+      wireTipCardActions(container, { onUpdate: () => render() });
+    }
 
     const searchInput = container.querySelector('#st-search');
     if (searchInput) {
@@ -165,7 +216,7 @@ export async function renderStudyView(container, { navigate }) {
       });
     }
 
-    if (currentCard) {
+    if (activeTab === 'flashcards' && currentCard) {
       container.querySelector('#fc-flip-btn').addEventListener('click', () => {
         flipped = !flipped;
         render();

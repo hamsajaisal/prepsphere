@@ -24,6 +24,19 @@ import {
 } from '../core/storage.js';
 import { playTone, speakText, stopSpeaking } from '../core/sound.js';
 import { setExamInProgress } from '../core/offline.js';
+import {
+  SLOW_QUESTION_MS,
+  areSmartTipsEnabled,
+  recordTipShownOnce,
+  renderTipsCheckinHTML,
+  renderTipsTurnedOffNoticeHTML,
+  analyzeSessionWeaknesses,
+  getTipsForContext,
+  getReasonAdvice,
+  getWeakTopicPracticeQuestions,
+  renderTipCardHTML,
+  wireTipCardActions,
+} from '../core/tips.js';
 import { createRoughWorkPanel } from './slate.js';
 
 export function startQuizSession(container, config) {
@@ -240,6 +253,34 @@ export function startQuizSession(container, config) {
         const heading = ans.finalCorrect
           ? t('quiz.correctFeedback')
           : t('quiz.incorrectFeedback', { letter: rightOpt.letter, text: rightOpt.text });
+
+        // Show a matching trick right next to the explanation if tips are enabled and user missed, guessed, or was slow
+        let inlineTipHTML = '';
+        const shouldShowTip = !ans.firstAttemptCorrect || ans.guessed || (ans.timeMs && ans.timeMs > SLOW_QUESTION_MS);
+        if (shouldShowTip && areSmartTipsEnabled()) {
+          const tipReason = !ans.firstAttemptCorrect ? 'wrong' : ans.guessed ? 'guessed' : 'slow';
+          const topicEn = (item.topic && typeof item.topic === 'object' ? item.topic.en : item.topic) || item.subject || '';
+          const matched = getTipsForContext({
+            examId: item.exams?.[0] || examId,
+            subject: item.subject,
+            topicText: topicEn,
+            reason: tipReason,
+            limit: 1,
+          });
+          if (matched.length) {
+            recordTipShownOnce(matched[0].id);
+            inlineTipHTML = `
+              <div style="margin-top: 12px;" aria-label="${escapeHTML(t('tips.inlineTrickHeading'))}">
+                <p class="field-hint" style="font-weight: 700; margin-bottom: 6px; color: var(--text-primary);">💡 ${escapeHTML(t('tips.inlineTrickHeading'))}</p>
+                ${renderTipCardHTML(matched[0], { reason: tipReason, compact: true, showSubject: false })}
+                ${renderTipsCheckinHTML()}
+              </div>
+            `;
+          }
+        } else if (shouldShowTip) {
+          inlineTipHTML = renderTipsTurnedOffNoticeHTML();
+        }
+
         feedbackHTML = `
           <div class="alert ${alertCls}" id="quiz-feedback" tabindex="-1">
             <strong>${escapeHTML(heading)}</strong>
@@ -249,6 +290,7 @@ export function startQuizSession(container, config) {
             ` : ''}
             ${item.source ? `<p class="field-hint" style="margin-bottom:0;"><strong>${t('quiz.sourceLabel')}:</strong> ${escapeHTML(item.source)}</p>` : ''}
           </div>
+          ${inlineTipHTML}
         `;
       }
     }
@@ -416,6 +458,11 @@ export function startQuizSession(container, config) {
         announce(targetLang === 'ml' ? 'Question switched to Malayalam.' : 'Question switched to English.');
       });
     }
+
+    // Wire inline tip card buttons (Understood / Show Later / Save)
+    wireTipCardActions(container, {
+      onUpdate: () => renderQuestion({ focusQuestion: false }),
+    });
 
     // Bookmark
     container.querySelector('#bookmark-btn').addEventListener('click', () => {
@@ -830,6 +877,30 @@ export function startQuizSession(container, config) {
         ? examObj.qualifyingBenchmarks
         : null;
 
+      // Session weak-area tips + mistake reason + weak-topic practice (Features #1, #3)
+      const tipsOn = areSmartTipsEnabled();
+      const sessionWeaknesses = analyzeSessionWeaknesses(items, session.answers, { maxAreas: 3 });
+      const shownResultTipIds = [];
+      const resultTipBlocks = tipsOn
+        ? sessionWeaknesses.map((w) => {
+            const matchedTips = getTipsForContext({
+              examId: w.examId || examId,
+              subject: w.subject,
+              topicText: w.topicEn,
+              reason: w.primaryReason,
+              limit: 1,
+              excludeIds: shownResultTipIds,
+            });
+            matchedTips.forEach((tp) => {
+              shownResultTipIds.push(tp.id);
+              recordTipShownOnce(tp.id);
+            });
+            return { area: w, tips: matchedTips, reasonInfo: getReasonAdvice(w.primaryReason) };
+          })
+        : [];
+      const hasAnyResultTips = resultTipBlocks.some((b) => b.tips.length > 0);
+      const resultTurnedOffHTML = !tipsOn ? renderTipsTurnedOffNoticeHTML() : '';
+
       container.innerHTML = `
         <section class="stack" aria-labelledby="result-heading">
           <div class="card result-hero">
@@ -938,6 +1009,39 @@ export function startQuizSession(container, config) {
             </div>
           ` : ''}
 
+          ${resultTipBlocks.length && hasAnyResultTips ? `
+            <div class="card stack" aria-labelledby="result-tips-heading">
+              <div class="row-between" style="flex-wrap: wrap; gap: 8px;">
+                <div>
+                  <h2 id="result-tips-heading">💡 ${escapeHTML(t('tips.resultHeading'))}</h2>
+                  <p class="field-hint" style="margin-bottom: 0;">${escapeHTML(t('tips.resultDesc'))}</p>
+                </div>
+                <button type="button" class="btn btn-sm" id="result-tips-book-btn">💡 ${escapeHTML(t('tips.openTipsBook'))}</button>
+              </div>
+              <div class="stack">
+                ${resultTipBlocks
+                  .filter((b) => b.tips.length > 0)
+                  .map((b, bIdx) => `
+                    <div class="weak-topic-block">
+                      <div class="row-between" style="flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                        <div>
+                          <strong>${escapeHTML(b.area.topicLabel)}</strong>
+                          <span class="badge ${b.reasonInfo.badgeClass}" style="margin-left: 6px;">${escapeHTML(b.reasonInfo.badge)}</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-primary" data-result-practice-weak="${bIdx}">
+                          ${escapeHTML(t('tips.practiceWeakBtn'))}
+                        </button>
+                      </div>
+                      <p class="field-hint" style="margin-bottom: 8px;">${escapeHTML(b.reasonInfo.advice)}</p>
+                      ${b.tips.map((tp) => renderTipCardHTML(tp, { compact: true, showSubject: false })).join('')}
+                    </div>
+                  `)
+                  .join('')}
+              </div>
+              ${renderTipsCheckinHTML()}
+            </div>
+          ` : resultTurnedOffHTML}
+
           <div class="card">
             <div class="row-between" style="margin-bottom: 12px;">
               <h2>${t('result.reviewHeading')} (${filteredIndices.length})</h2>
@@ -1013,6 +1117,36 @@ export function startQuizSession(container, config) {
           window.dispatchEvent(new CustomEvent('prepsphere:navigate', { detail: { route: 'bookmarks' } }));
         });
       }
+      container.querySelector('#result-tips-book-btn')?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('prepsphere:navigate', { detail: { route: 'study', tab: 'tips' } }));
+      });
+      const activeTipBlocks = resultTipBlocks.filter((b) => b.tips.length > 0);
+      container.querySelectorAll('[data-result-practice-weak]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const block = activeTipBlocks[Number(btn.dataset.resultPracticeWeak)];
+          if (!block) return;
+          const qList = getWeakTopicPracticeQuestions({
+            examId: block.area.examId || examId,
+            subject: block.area.subject,
+            topicEn: block.area.topicEn,
+            count: 10,
+          });
+          if (qList.length) {
+            const qItems = qList.map((q) => buildQuizItem(q, questionLang));
+            startQuizSession(container, {
+              mode: 'revision',
+              title: `${t('tips.weakPracticePrefix')}: ${block.area.topicLabel}`,
+              examId: block.area.examId || examId,
+              items: qItems,
+              questionLang,
+              onExit,
+            });
+          }
+        });
+      });
+      wireTipCardActions(container, {
+        onUpdate: () => renderView(),
+      });
       container.querySelector('#result-home-btn').addEventListener('click', () => onExit());
     };
 

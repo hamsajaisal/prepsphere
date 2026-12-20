@@ -5,6 +5,7 @@ import { initI18n, t, setLang, getLang } from './core/i18n.js';
 import { loadState, getState, updateSettings, applyVisualSettings, clearActiveSession } from './core/storage.js';
 import { loadExams } from './core/exams.js';
 import { loadQuestionPacks, questionBank, buildQuizItem } from './core/questions.js';
+import { loadTips } from './core/tips.js';
 import { initOfflineAndUpdates, applyPendingUpdate } from './core/offline.js';
 
 import { renderHomeView } from './features/home.js';
@@ -152,7 +153,7 @@ function resumeSavedSession() {
   });
 }
 
-async function navigate(route, { moveFocusToHeading = true } = {}) {
+async function navigate(route, { moveFocusToHeading = true, tab = null } = {}) {
   currentRoute = route;
   updateShellText();
   const main = document.getElementById('main-content');
@@ -193,7 +194,7 @@ async function navigate(route, { moveFocusToHeading = true } = {}) {
         renderPlannerView(main, { navigate });
         break;
       case 'study':
-        await renderStudyView(main, { navigate });
+        await renderStudyView(main, { navigate, initialTab: tab });
         break;
       case 'focus':
         renderFocusView(main, { navigate });
@@ -230,7 +231,7 @@ async function bootstrap() {
   const state = loadState();
   applyVisualSettings();
   await initI18n(state.settings.uiLang || 'en');
-  await Promise.all([loadExams(), loadQuestionPacks()]);
+  await Promise.all([loadExams(), loadQuestionPacks(), loadTips()]);
 
   // Wire header controls
   document.getElementById('brand-home-btn').addEventListener('click', () => navigate('home'));
@@ -261,7 +262,7 @@ async function bootstrap() {
   window.addEventListener('prepsphere:update-ready', () => showStatusBanner('update'));
   window.addEventListener('prepsphere:navigate', (e) => {
     const targetRoute = e.detail?.route;
-    if (targetRoute) navigate(targetRoute);
+    if (targetRoute) navigate(targetRoute, { tab: e.detail?.tab || null });
   });
 
   updateShellText();

@@ -72,6 +72,13 @@ export function renderSettingsView(container, { navigate, refreshShell }) {
           </label>
           <label class="toggle-row">
             <span>
+              <strong>${t('settings.smartTips')}</strong><br>
+              <span class="field-hint">${t('settings.smartTipsHint')}</span>
+            </span>
+            <input type="checkbox" id="st-smart-tips" ${s.showSmartTips !== false ? 'checked' : ''}>
+          </label>
+          <label class="toggle-row">
+            <span>
               <strong>${t('settings.readAloud')}</strong><br>
               <span class="field-hint">${t('settings.readAloudHint')}</span>
             </span>
@@ -133,6 +140,11 @@ export function renderSettingsView(container, { navigate, refreshShell }) {
 
   container.querySelector('#st-vib').addEventListener('change', (e) => {
     updateSettings({ vibration: e.target.checked });
+  });
+
+  container.querySelector('#st-smart-tips').addEventListener('change', (e) => {
+    updateSettings({ showSmartTips: e.target.checked });
+    announce(e.target.checked ? t('tips.announceTurnedOn') : t('tips.turnedOffNotice'));
   });
 
   container.querySelector('#st-readaloud').addEventListener('change', (e) => {

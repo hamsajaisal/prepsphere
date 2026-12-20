@@ -70,9 +70,16 @@ export function renderDashboardView(container, { navigate }) {
   const strongest = subjectRows.slice().sort((a, b) => b.pct - a.pct)[0];
   const weakest = subjectRows.slice().sort((a, b) => a.pct - b.pct)[0];
 
-  // Mock exam stats & personal best
-  const mockHistory = history.filter((h) => h.mode === 'mock');
-  const bestMock = mockHistory.slice().sort((a, b) => (b.accuracyPct || 0) - (a.accuracyPct || 0))[0];
+  // Mock exam stats & personal best (ranked & displayed by official marks percentage, matching Result screen)
+  const mockHistory = history
+    .filter((h) => h.mode === 'mock')
+    .map((h) => {
+      const scorePct = h.maxMarks > 0
+        ? Math.floor((Math.max(0, h.marks) / h.maxMarks) * 10000) / 100
+        : (h.accuracyPct || 0);
+      return { ...h, scorePct };
+    });
+  const bestMock = mockHistory.slice().sort((a, b) => (b.scorePct || 0) - (a.scorePct || 0))[0];
 
   // Smart Tips snapshot for Dashboard (top weak area + up to 2 tips)
   const tipsOn = areSmartTipsEnabled();
@@ -87,6 +94,8 @@ export function renderDashboardView(container, { navigate }) {
         examId: w.examId,
         subject: w.subject,
         topicText: w.topicEn,
+        questionText: w.sampleSearchText || '',
+        seed: w.key,
         reason: w.primaryReason,
         limit: 1,
         excludeIds: dashTipIds,
@@ -158,7 +167,7 @@ export function renderDashboardView(container, { navigate }) {
             <ul style="margin:0; padding-left: 18px;">
               ${strongest ? `<li><strong>Strongest Area:</strong> ${escapeHTML(strongest.subject)} (${strongest.pct}% confidence/mastery)</li>` : ''}
               ${weakest && weakest !== strongest ? `<li><strong>Area Needing Attention:</strong> ${escapeHTML(weakest.subject)} (${weakest.pct}% mastery)</li>` : ''}
-              ${bestMock ? `<li><strong>Personal Best Mock Exam:</strong> ${escapeHTML(bestMock.title)} — ${bestMock.marks} / ${bestMock.maxMarks} (${bestMock.accuracyPct}%)</li>` : ''}
+              ${bestMock ? `<li><strong>Personal Best Mock Exam:</strong> ${escapeHTML(bestMock.title)} — ${bestMock.marks} / ${bestMock.maxMarks} (${bestMock.scorePct.toFixed(2)}%)</li>` : ''}
             </ul>
           </div>
         ` : ''}

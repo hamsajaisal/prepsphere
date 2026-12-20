@@ -326,6 +326,7 @@
     "turnedOffNotice": "Smart Tips are now turned off. You can turn them back on anytime in Settings → Show Smart Tips & Tricks.",
     "currentlyOffHint": "Smart Tips are currently turned off. You can re-enable them anytime in Settings → Show Smart Tips & Tricks, or browse all tips in the Tips Book.",
     "announceContinue": "Great! Smart Tips will continue to appear when needed.",
-    "announceTurnedOn": "Smart Tips turned back on."
+    "announceTurnedOn": "Smart Tips turned back on.",
+    "announceTipAvailable": "Smart Tip available below: {title}."
   }
 }

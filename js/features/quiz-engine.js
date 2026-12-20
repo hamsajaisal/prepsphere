@@ -30,6 +30,7 @@ import {
   recordTipShownOnce,
   renderTipsCheckinHTML,
   renderTipsTurnedOffNoticeHTML,
+  buildQuestionSearchText,
   analyzeSessionWeaknesses,
   getTipsForContext,
   getReasonAdvice,
@@ -264,6 +265,8 @@ export function startQuizSession(container, config) {
             examId: item.exams?.[0] || examId,
             subject: item.subject,
             topicText: topicEn,
+            questionText: buildQuestionSearchText(item),
+            seed: item.id,
             reason: tipReason,
             limit: 1,
           });
@@ -684,7 +687,9 @@ export function startQuizSession(container, config) {
       persistProgress();
       renderQuestion({ focusQuestion: false });
       const fb = container.querySelector('#quiz-feedback');
-      announce(`${t('quiz.correctFeedback')} ${item.explanation || ''}`);
+      const tipTitleEl = container.querySelector('.tip-card .tip-card-title');
+      const tipNote = tipTitleEl ? ` ${t('tips.announceTipAvailable', { title: tipTitleEl.textContent })}` : '';
+      announce(`${t('quiz.correctFeedback')} ${item.explanation || ''}${tipNote}`);
       moveFocus(fb || container.querySelector('#next-q-btn'));
 
       if (autoAdvance && idx < items.length - 1) {
@@ -717,7 +722,9 @@ export function startQuizSession(container, config) {
         persistProgress();
         renderQuestion({ focusQuestion: false });
         const rightOpt = item.options.find((o) => o.correct);
-        announce(`${t('quiz.incorrectFeedback', { letter: rightOpt.letter, text: rightOpt.text })} ${item.explanation || ''}`);
+        const tipTitleEl = container.querySelector('.tip-card .tip-card-title');
+        const tipNote = tipTitleEl ? ` ${t('tips.announceTipAvailable', { title: tipTitleEl.textContent })}` : '';
+        announce(`${t('quiz.incorrectFeedback', { letter: rightOpt.letter, text: rightOpt.text })} ${item.explanation || ''}${tipNote}`);
         moveFocus(container.querySelector('#quiz-feedback'));
       }
     }
@@ -887,6 +894,8 @@ export function startQuizSession(container, config) {
               examId: w.examId || examId,
               subject: w.subject,
               topicText: w.topicEn,
+              questionText: w.sampleSearchText || '',
+              seed: w.key,
               reason: w.primaryReason,
               limit: 1,
               excludeIds: shownResultTipIds,

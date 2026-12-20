@@ -155,6 +155,8 @@ export function renderRevisionView(container, { navigate }) {
           examId: w.examId,
           subject: w.subject,
           topicText: w.topicEn,
+          questionText: w.sampleSearchText || '',
+          seed: w.key,
           reason: w.primaryReason,
           limit: tipLimit,
           excludeIds: shownTipIds,

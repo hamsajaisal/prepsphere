@@ -186,6 +186,29 @@ export async function renderStudyView(container, { navigate, initialTab = null }
     container.querySelector('#tab-fc').addEventListener('click', () => { activeTab = 'flashcards'; render(); restoreFocus(container, '#tab-fc'); });
     container.querySelector('#tab-notes').addEventListener('click', () => { activeTab = 'notes'; render(); restoreFocus(container, '#tab-notes'); });
     container.querySelector('#tab-tips').addEventListener('click', () => { activeTab = 'tips'; render(); restoreFocus(container, '#tab-tips'); });
+
+    // WAI-ARIA keyboard arrow navigation (ArrowLeft / ArrowRight / Home / End) for Study tabs
+    const tabList = container.querySelector('[role="tablist"]');
+    const tabOrder = [
+      { id: '#tab-fc', name: 'flashcards' },
+      { id: '#tab-notes', name: 'notes' },
+      { id: '#tab-tips', name: 'tips' },
+    ];
+    tabList?.addEventListener('keydown', (e) => {
+      const curIdx = tabOrder.findIndex((tItem) => tItem.name === activeTab);
+      if (curIdx < 0) return;
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabOrder.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabOrder.length) % tabOrder.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabOrder.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        activeTab = tabOrder[nextIdx].name;
+        render();
+        restoreFocus(container, tabOrder[nextIdx].id);
+      }
+    });
     container.querySelector('#st-exam-filter').addEventListener('change', (e) => {
       examFilter = e.target.value;
       cardIdx = 0;

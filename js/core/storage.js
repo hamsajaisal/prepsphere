@@ -16,7 +16,7 @@ function createDefaultState() {
       soundEffects: true,
       vibration: true,
       readAloud: false,        // Disabled by default per Section 18
-      preferredExam: 'kerala-psc',
+      preferredExam: 'kerala-set',
       preferredQuestionLang: 'en',
       confidenceTracking: false,
       autoAdvance: false,

@@ -127,6 +127,46 @@ export function getReasonAdvice(reason) {
 }
 
 /**
+ * Build a rich bilingual search text for a question (English + Malayalam question, options, explanation, topic)
+ * so keyword matching finds the exact concept (e.g., Vygotsky, Binary, Sandhi, LCM) regardless of display language.
+ */
+export function buildQuestionSearchText(qOrItem) {
+  if (!qOrItem) return '';
+  const full = qOrItem.en || qOrItem.ml
+    ? qOrItem
+    : questionBank.all.find((q) => q.id === qOrItem.id) || qOrItem;
+
+  const parts = [];
+  if (full.topic) {
+    if (typeof full.topic === 'object') {
+      if (full.topic.en) parts.push(full.topic.en);
+      if (full.topic.ml) parts.push(full.topic.ml);
+    } else {
+      parts.push(String(full.topic));
+    }
+  }
+  for (const lang of ['en', 'ml']) {
+    const blk = full[lang];
+    if (!blk) continue;
+    if (blk.question) parts.push(blk.question);
+    if (Array.isArray(blk.options)) parts.push(blk.options.join(' '));
+    if (blk.explanation) parts.push(blk.explanation);
+  }
+  if (qOrItem.question) parts.push(qOrItem.question);
+  if (qOrItem.explanation) parts.push(qOrItem.explanation);
+  return parts.join(' ').toLowerCase();
+}
+
+function stableHash(str) {
+  let h = 0;
+  const s = String(str || '');
+  for (let i = 0; i < s.length; i += 1) {
+    h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h);
+}
+
+/**
  * Analyze overall user progress across all studied questions to find weak topics
  * with mistake reasons (wrong / guessed / slow). Automatically reduces priority as user improves.
  */
@@ -166,6 +206,7 @@ export function analyzeWeakAreas({ maxAreas = 4, examId = null } = {}) {
       totalAvgMs: 0,
       timedCount: 0,
       questionIds: [],
+      strugglingIds: [],
     };
 
     const srs = state.srs?.[id];
@@ -181,7 +222,10 @@ export function analyzeWeakAreas({ maxAreas = 4, examId = null } = {}) {
     if (isWrong) row.wrongCount += 1;
     if (isGuessed) row.guessedCount += 1;
     if (isSlow) row.slowCount += 1;
-    if (isWrong || isGuessed || isSlow) row.struggling += 1;
+    if (isWrong || isGuessed || isSlow) {
+      row.struggling += 1;
+      row.strugglingIds.push(id);
+    }
     if (isMastered) row.masteredCount += 1;
     if (timeRec && timeRec.avgMs > 0) {
       row.totalAvgMs += timeRec.avgMs;
@@ -203,12 +247,17 @@ export function analyzeWeakAreas({ maxAreas = 4, examId = null } = {}) {
         (r.wrongCount * 1.4 + r.guessedCount * 1.0 + r.slowCount * 0.8) / Math.max(1, r.total) - masteryPenalty
       );
       const improving = r.masteredCount > 0 && r.masteredCount >= r.struggling;
+      const sampleSearchText = r.strugglingIds
+        .slice(0, 6)
+        .map((qid) => buildQuestionSearchText(qById.get(qid)))
+        .join(' ');
       return {
         ...r,
         avgSec,
         struggleRatio,
         weaknessScore,
         improving,
+        sampleSearchText,
         primaryReason: determinePrimaryReason(r),
       };
     })
@@ -248,18 +297,23 @@ export function analyzeSessionWeaknesses(items, answers, { maxAreas = 3 } = {}) 
       guessedCount: 0,
       slowCount: 0,
       struggling: 0,
+      searchChunks: [],
     };
 
     if (isWrong) row.wrongCount += 1;
     if (isGuessed) row.guessedCount += 1;
     if (isSlow) row.slowCount += 1;
     row.struggling += 1;
+    if (row.searchChunks.length < 6) {
+      row.searchChunks.push(buildQuestionSearchText(qObj || it));
+    }
     areaMap.set(key, row);
   });
 
   return [...areaMap.values()]
     .map((r) => ({
       ...r,
+      sampleSearchText: r.searchChunks.join(' '),
       primaryReason: determinePrimaryReason(r),
     }))
     .sort((a, b) => (b.wrongCount * 2 + b.guessedCount + b.slowCount) - (a.wrongCount * 2 + a.guessedCount + a.slowCount))
@@ -267,12 +321,15 @@ export function analyzeSessionWeaknesses(items, answers, { maxAreas = 3 } = {}) 
 }
 
 /**
- * Match the best 1–N tips for a given exam, subject, topic text, and mistake reason.
+ * Match the best 1–N tips for a given exam, subject, topic text, actual question text, and mistake reason.
+ * Strongly prioritizes keywords found inside the actual question/options/explanation so coaching is question-specific.
  */
 export function getTipsForContext({
   examId = null,
   subject = null,
   topicText = '',
+  questionText = '',
+  seed = '',
   reason = 'wrong',
   limit = 2,
   includeDismissed = false,
@@ -280,10 +337,22 @@ export function getTipsForContext({
 } = {}) {
   if (!cachedTips.length) return [];
   const lowerTopic = String(topicText || '').toLowerCase();
+  const lowerQ = String(questionText || '').toLowerCase();
   const excluded = new Set(excludeIds);
+  const seedNum = stableHash(seed || lowerQ.slice(0, 60) || lowerTopic);
+
+  // Generic broad keywords that appear in almost every question of a subject shouldn't outweigh specific concepts
+  const BROAD_KEYWORDS = new Set([
+    'cdp', 'child development', 'pedagogy', 'psychology', 'malayalam', 'english',
+    'language', 'grammar', 'science', 'social', 'history', 'mathematics', 'maths',
+    'reasoning', 'mathematical', 'ict', 'research', 'teaching', 'communication',
+    'environment', 'higher education', 'comprehension', 'reading', 'passage',
+    'data interpretation', 'di', 'gk', 'general', 'theory', 'literature', 'constitution',
+  ]);
 
   const scored = [];
-  for (const tip of cachedTips) {
+  for (let idx = 0; idx < cachedTips.length; idx += 1) {
+    const tip = cachedTips[idx];
     if (excluded.has(tip.id)) continue;
     if (!includeDismissed && isTipHiddenNow(tip.id)) continue;
 
@@ -292,7 +361,7 @@ export function getTipsForContext({
 
     let score = 0;
 
-    // Exact subject match gets strong boost
+    // Exact subject match gets base boost
     if (subject && tip.subject === subject) {
       score += 10;
     } else if (tip.subject === 'all') {
@@ -303,13 +372,36 @@ export function getTipsForContext({
       continue;
     }
 
-    // Topic keyword match
-    if (Array.isArray(tip.topicKeywords) && lowerTopic) {
+    // Keyword matching: specific concepts inside the actual question text get top priority!
+    let specificQuestionHits = 0;
+    if (Array.isArray(tip.topicKeywords)) {
       for (const kw of tip.topicKeywords) {
-        if (kw && lowerTopic.includes(kw.toLowerCase())) {
-          score += 6;
+        const k = String(kw || '').toLowerCase().trim();
+        if (!k) continue;
+        const isBroad = BROAD_KEYWORDS.has(k);
+        if (lowerQ && lowerQ.includes(k)) {
+          score += isBroad ? 2 : 18;
+          if (!isBroad) specificQuestionHits += 1;
+        } else if (lowerTopic && lowerTopic.includes(k)) {
+          score += isBroad ? 2 : 8;
         }
       }
+    }
+
+    // Also check if distinct Malayalam/English title words appear directly in the question text
+    if (lowerQ && specificQuestionHits === 0) {
+      const titleWords = `${tip.title?.en || ''} ${tip.title?.ml || ''}`
+        .toLowerCase()
+        .split(/[\s,.:;!?()\-–—'"]+/)
+        .filter((w) => w.length >= 5 && !BROAD_KEYWORDS.has(w));
+      let titleHits = 0;
+      for (const w of titleWords) {
+        if (lowerQ.includes(w)) {
+          titleHits += 1;
+          if (titleHits >= 2) break;
+        }
+      }
+      score += titleHits * 7;
     }
 
     // Mistake reason match (Feature #1)
@@ -318,7 +410,9 @@ export function getTipsForContext({
     }
 
     if (score > 0) {
-      scored.push({ tip, score });
+      // Deterministic tie-breaker so tied subject tips vary across different questions instead of repeating #1
+      const tieBreak = ((idx * 31 + seedNum) % 97) / 1000;
+      scored.push({ tip, score: score + tieBreak });
     }
   }
 

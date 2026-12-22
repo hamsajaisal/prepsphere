@@ -2,7 +2,7 @@
 
 import { t, pick } from '../core/i18n.js';
 import { getExams, getExamById } from '../core/exams.js';
-import { filterQuestions } from '../core/questions.js';
+import { filterQuestions, questionBank } from '../core/questions.js';
 import { getState, updateSettings, clearActiveSession } from '../core/storage.js';
 import { announce, escapeHTML } from '../core/a11y.js';
 
@@ -38,7 +38,11 @@ export function renderHomeView(container, { navigate, resumeSession }) {
 
   const examCardsHTML = exams
     .map((ex) => {
-      const count = filterQuestions({ examId: ex.id }).length;
+      // packs load only when needed, so take the total from the manifest
+      const listed = (questionBank.manifest?.packs || [])
+        .filter((p) => p.examId === ex.id)
+        .reduce((sum, p) => sum + (p.questionCount || 0), 0);
+      const count = Math.max(listed, filterQuestions({ examId: ex.id }).length);
       const isSelected = preferredExam?.id === ex.id;
       return `
         <article class="card card-interactive exam-card ${isSelected ? 'selected' : ''}">

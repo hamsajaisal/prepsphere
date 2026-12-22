@@ -1,11 +1,12 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "packs": [
     {
       "id": "psc-general",
       "examId": "kerala-psc",
       "file": "psc-general.json",
+      "questionCount": 10,
       "version": "1.0.0",
       "sizeKB": 28,
       "title": {
@@ -21,6 +22,7 @@
       "id": "ktet-general",
       "examId": "ktet",
       "file": "ktet-general.json",
+      "questionCount": 8,
       "version": "1.0.0",
       "sizeKB": 26,
       "title": {
@@ -36,6 +38,7 @@
       "id": "ktet-pyq-collection",
       "examId": "ktet",
       "file": "ktet-pyq-collection.json",
+      "questionCount": 250,
       "version": "1.0.0",
       "sizeKB": 477,
       "title": {
@@ -51,6 +54,7 @@
       "id": "ktet-2026-cat2-nov",
       "examId": "ktet",
       "file": "ktet-2026-cat2-nov.json",
+      "questionCount": 270,
       "version": "1.0.0",
       "sizeKB": 489,
       "title": {
@@ -66,6 +70,7 @@
       "id": "set-paper1",
       "examId": "kerala-set",
       "file": "set-paper1.json",
+      "questionCount": 6,
       "version": "1.0.0",
       "sizeKB": 24,
       "title": {
@@ -81,6 +86,7 @@
       "id": "set-paper1-pyq-collection",
       "examId": "kerala-set",
       "file": "set-paper1-pyq-collection.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 970,
       "title": {
@@ -96,6 +102,7 @@
       "id": "set-p2-english-pyq",
       "examId": "kerala-set",
       "file": "set-p2-english-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 957,
       "title": {
@@ -111,6 +118,7 @@
       "id": "set-p2-mathematics-pyq",
       "examId": "kerala-set",
       "file": "set-p2-mathematics-pyq.json",
+      "questionCount": 560,
       "version": "1.0.0",
       "sizeKB": 635,
       "title": {
@@ -126,6 +134,7 @@
       "id": "set-p2-zoology-pyq",
       "examId": "kerala-set",
       "file": "set-p2-zoology-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 868,
       "title": {
@@ -141,6 +150,7 @@
       "id": "set-p2-history-pyq",
       "examId": "kerala-set",
       "file": "set-p2-history-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 871,
       "title": {
@@ -156,6 +166,7 @@
       "id": "set-p2-sociology-pyq",
       "examId": "kerala-set",
       "file": "set-p2-sociology-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 962,
       "title": {
@@ -171,6 +182,7 @@
       "id": "set-p2-botany-pyq",
       "examId": "kerala-set",
       "file": "set-p2-botany-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 1046,
       "title": {
@@ -186,6 +198,7 @@
       "id": "set-p2-political-science-pyq",
       "examId": "kerala-set",
       "file": "set-p2-political-science-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 948,
       "title": {
@@ -201,6 +214,7 @@
       "id": "set-p2-economics-pyq",
       "examId": "kerala-set",
       "file": "set-p2-economics-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 977,
       "title": {
@@ -216,6 +230,7 @@
       "id": "set-p2-commerce-pyq",
       "examId": "kerala-set",
       "file": "set-p2-commerce-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
       "sizeKB": 963,
       "title": {
@@ -231,8 +246,9 @@
       "id": "set-p2-physics-pyq",
       "examId": "kerala-set",
       "file": "set-p2-physics-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
-      "sizeKB": 863,
+      "sizeKB": 933,
       "title": {
         "en": "Kerala SET Paper II — Physics (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
         "ml": "കേരള SET പേപ്പർ II — ഫിസിക്സ് (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
@@ -246,8 +262,9 @@
       "id": "set-p2-chemistry-pyq",
       "examId": "kerala-set",
       "file": "set-p2-chemistry-pyq.json",
+      "questionCount": 840,
       "version": "1.0.0",
-      "sizeKB": 2067,
+      "sizeKB": 2069,
       "title": {
         "en": "Kerala SET Paper II — Chemistry (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
         "ml": "കേരള SET പേപ്പർ II — കെമിസ്ട്രി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
@@ -258,9 +275,42 @@
       }
     },
     {
+      "id": "set-p2-geography-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-geography-pyq.json",
+      "questionCount": 840,
+      "version": "1.0.0",
+      "sizeKB": 913,
+      "title": {
+        "en": "Kerala SET Paper II — Geography (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ജ്യോഗ്രഫി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "840 Kerala SET Paper II Geography questions from 7 sessions (Jan 2023 – Jan 2026) with answers and short explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ജ്യോഗ്രഫി ചോദ്യങ്ങൾ: ഉത്തരങ്ങളും ചെറു വിശദീകരണങ്ങളും."
+      }
+    },
+    {
+      "id": "set-p2-psychology-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-psychology-pyq.json",
+      "questionCount": 840,
+      "version": "1.0.0",
+      "sizeKB": 917,
+      "title": {
+        "en": "Kerala SET Paper II — Psychology (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — സൈക്കോളജി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "840 Kerala SET Paper II Psychology questions from 7 sessions (Jan 2023 – Jan 2026) with answers and short explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II സൈക്കോളജി ചോദ്യങ്ങൾ: ഉത്തരങ്ങളും ചെറു വിശദീകരണങ്ങളും."
+      }
+    },
+    {
       "id": "ugc-net-paper1",
       "examId": "ugc-net",
       "file": "ugc-net-paper1.json",
+      "questionCount": 8,
       "version": "1.0.0",
       "sizeKB": 26,
       "title": {
@@ -276,6 +326,7 @@
       "id": "ugc-net-2025-june-22-m",
       "examId": "ugc-net",
       "file": "ugc-net-2025-june-22-m.json",
+      "questionCount": 50,
       "version": "1.0.0",
       "sizeKB": 48,
       "title": {
@@ -291,6 +342,7 @@
       "id": "ugc-net-2025-pyq-collection",
       "examId": "ugc-net",
       "file": "ugc-net-2025-pyq-collection.json",
+      "questionCount": 750,
       "version": "1.0.0",
       "sizeKB": 620,
       "title": {
@@ -300,6 +352,22 @@
       "description": {
         "en": "750 questions across 15 official shifts (June, July & Sept 2025; 744 active + 6 officially dropped), deduplicated and verified (24 June Evening marked pending official key).",
         "ml": "15 ഔദ്യോഗിക ഷിഫ്റ്റുകളിലെ 750 ചോദ്യങ്ങൾ (744 സജീവ ചോദ്യങ്ങൾ + 6 ഔദ്യോഗികമായി ഒഴിവാക്കിയവ)."
+      }
+    },
+    {
+      "id": "set-p2-malayalam-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-malayalam-pyq.json",
+      "questionCount": 840,
+      "version": "1.0.0",
+      "sizeKB": 1103,
+      "title": {
+        "en": "Kerala SET Paper II — Malayalam (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — മലയാളം (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "840 Kerala SET Paper II Malayalam questions from 7 sessions (Jan 2023 – Jan 2026) with answers from the LBS keys and short notes.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II മലയാളം ചോദ്യങ്ങൾ: LBS key പ്രകാരമുള്ള ഉത്തരങ്ങളും ചെറു കുറിപ്പുകളും."
       }
     }
   ]

@@ -255,6 +255,14 @@
   margin: 6px 0 0;
 }
 
+/* keep four figure options from becoming very tall cards on phones */
+@media (max-width: 600px) {
+  .option-body .q-figure {
+    max-height: 180px;
+    width: auto;
+  }
+}
+
 /* Answer Options */
 .options-list {
   display: flex;

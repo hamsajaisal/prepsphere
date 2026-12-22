@@ -174,6 +174,9 @@ export async function ensureStudiedPacksLoaded(state) {
     else if (up.startsWith('SET-HIS')) neededPackIds.add('set-p2-history-pyq');
     else if (up.startsWith('SET-MATH')) neededPackIds.add('set-p2-mathematics-pyq');
     else if (up.startsWith('SET-CHE')) neededPackIds.add('set-p2-chemistry-pyq');
+    else if (up.startsWith('SET-GEO')) neededPackIds.add('set-p2-geography-pyq');
+    else if (up.startsWith('SET-MAL')) neededPackIds.add('set-p2-malayalam-pyq');
+    else if (up.startsWith('SET-PSY')) neededPackIds.add('set-p2-psychology-pyq');
     else if (up.startsWith('SET-PHY')) neededPackIds.add('set-p2-physics-pyq');
     else if (up.startsWith('SET-POL')) neededPackIds.add('set-p2-political-science-pyq');
     else if (up.startsWith('SET-SOC')) neededPackIds.add('set-p2-sociology-pyq');

@@ -261,6 +261,7 @@ $('q-form').addEventListener('submit', (e) => {
 
   const editIdx = Number($('edit-index').value);
   if (editIdx >= 0 && editIdx < questions.length) {
+    if (questions[editIdx].images) q.images = questions[editIdx].images;
     questions[editIdx] = q;
     announce(`Updated question ${q.id}.`);
   } else {

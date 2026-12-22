@@ -10,7 +10,7 @@
 
 import { t, pick } from '../core/i18n.js';
 import { announce, moveFocus, openModal, escapeHTML, restoreFocus } from '../core/a11y.js';
-import { buildQuizItem, LETTERS } from '../core/questions.js';
+import { buildQuizItem, figureHTML, LETTERS } from '../core/questions.js';
 import { calculateOfficialScore, getExamById } from '../core/exams.js';
 import {
   getState,
@@ -230,7 +230,7 @@ export function startQuizSession(container, config) {
           <li>
             <button type="button" class="${cls}" data-opt-idx="${optIdx}" ${disabled ? 'disabled' : ''} ${ariaPressed}>
               <span class="option-letter" aria-hidden="true">${opt.letter}</span>
-              <span>${escapeHTML(opt.text)}</span>
+              <span class="option-body">${escapeHTML(opt.text)}${figureHTML(opt.image, `Figure for option ${opt.letter}`)}</span>
               ${stateTag}
             </button>
           </li>
@@ -381,6 +381,7 @@ export function startQuizSession(container, config) {
           </div>
 
           <h2 id="quiz-question-text" class="question-text" tabindex="-1">${escapeHTML(item.question)}</h2>
+          ${figureHTML(item.image, 'Figure for this question')}
 
           ${confidenceHTML}
 
@@ -1087,8 +1088,9 @@ export function startQuizSession(container, config) {
                         </div>
                       </div>
                       <p style="color: var(--text-primary); font-weight: 600; white-space: pre-line;">${escapeHTML(it.question)}</p>
-                      <p style="margin-bottom: 4px;"><strong>${t('result.yourAnswer')}:</strong> ${chosenOpt ? `${chosenOpt.letter}. ${escapeHTML(chosenOpt.text)}` : t('result.notAnswered')}</p>
-                      <p style="margin-bottom: 6px;"><strong>${t('result.correctAnswer')}:</strong> ${rightOpt.letter}. ${escapeHTML(rightOpt.text)}</p>
+                      ${figureHTML(it.image, 'Figure for this question')}
+                      <p style="margin-bottom: 4px;"><strong>${t('result.yourAnswer')}:</strong> ${chosenOpt ? `${chosenOpt.letter}. ${escapeHTML(chosenOpt.text)}${figureHTML(chosenOpt.image, 'Figure for your answer')}` : t('result.notAnswered')}</p>
+                      <p style="margin-bottom: 6px;"><strong>${t('result.correctAnswer')}:</strong> ${rightOpt.letter}. ${escapeHTML(rightOpt.text)}${figureHTML(rightOpt.image, 'Figure for the correct answer')}</p>
                       ${it.explanation ? `<p class="field-hint" style="white-space: pre-line; margin-bottom: 4px;"><strong>${t('quiz.explanationHeading')}:</strong> ${escapeHTML(it.explanation)}</p>` : ''}
                       ${it.source ? `<p class="field-hint" style="margin-bottom: 0;"><strong>${t('quiz.sourceLabel')}:</strong> ${escapeHTML(it.source)}</p>` : ''}
                     </article>

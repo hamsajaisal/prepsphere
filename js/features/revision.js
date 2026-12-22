@@ -1,7 +1,7 @@
 // PREPSPHERE Smart Revision, Offline Spaced Repetition, Adaptive Recommendations & Bookmarks
 
 import { t, pick } from '../core/i18n.js';
-import { questionBank, buildQuizItem, LETTERS, ensureStudiedPacksLoaded } from '../core/questions.js';
+import { questionBank, buildQuizItem, figureHTML, LETTERS, ensureStudiedPacksLoaded } from '../core/questions.js';
 import { getState, toggleBookmark } from '../core/storage.js';
 import { announce, escapeHTML } from '../core/a11y.js';
 import {
@@ -40,10 +40,11 @@ function renderBookmarkCardsHTML(bookmarkedList, qLang) {
             <button type="button" class="btn btn-sm" data-remove-bm="${q.id}">${t('bookmarks.removeBtn')}</button>
           </div>
           <p style="color: var(--text-primary); font-weight: 600; white-space: pre-line; margin-bottom: 6px;">${escapeHTML(qText)}</p>
+          ${figureHTML(q.images?.question, 'Figure for this question')}
           <details class="bookmark-answer-details">
             <summary>${t('bookmarks.showAnswer')}</summary>
             <div style="margin-top: 8px;">
-              <p style="margin-bottom: 6px;"><strong>${t('result.correctAnswer')}:</strong> ${escapeHTML(q.answer)}${ansText ? `. ${escapeHTML(ansText)}` : ''}</p>
+              <p style="margin-bottom: 6px;"><strong>${t('result.correctAnswer')}:</strong> ${escapeHTML(q.answer)}${ansText ? `. ${escapeHTML(ansText)}` : ''}${figureHTML(q.images?.options?.[ansIdx], 'Figure for the correct answer')}</p>
               ${explanation ? `<p class="field-hint" style="white-space: pre-line; margin-bottom: 4px;"><strong>${t('quiz.explanationHeading')}:</strong> ${escapeHTML(explanation)}</p>` : ''}
               ${q.source ? `<p class="field-hint" style="margin-bottom: 0;"><strong>${t('quiz.sourceLabel')}:</strong> ${escapeHTML(q.source)}</p>` : ''}
             </div>

@@ -235,6 +235,26 @@
   margin: 10px 0 18px;
 }
 
+/* Figures inside questions and options (white backing keeps line art readable in dark theme) */
+.q-figure {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 8px 0 12px;
+  padding: 8px;
+  background: #fff;
+  border-radius: var(--radius-md);
+}
+
+.option-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.option-body .q-figure {
+  margin: 6px 0 0;
+}
+
 /* Answer Options */
 .options-list {
   display: flex;

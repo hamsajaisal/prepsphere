@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-22",
   "packs": [
     {
       "id": "psc-general",
@@ -225,6 +225,36 @@
       "description": {
         "en": "Complete 840 authentic Kerala SET Paper II Commerce PYQs across 7 sessions (Jan 2023 – Jan 2026; 837 active + 3 left out) covering Accounting, Cost & Management Accounting, Financial Management, Management & Organisational Behaviour, Strategic Management, Marketing, Business Environment, Research Methodology & Statistics, Operations Research and MIS with verified answers and explanations.",
         "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II കൊമേഴ്സ് മുൻവർഷ ചോദ്യങ്ങളും പരിശോധിച്ച ഉത്തരങ്ങളും വിശദീകരണങ്ങളും (837 സജീവ ചോദ്യങ്ങൾ + 3 ഒഴിവാക്കിയവ)."
+      }
+    },
+    {
+      "id": "set-p2-physics-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-physics-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 863,
+      "title": {
+        "en": "Kerala SET Paper II — Physics (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ഫിസിക്സ് (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "Complete 840 authentic Kerala SET Paper II Physics PYQs across 7 sessions (Jan 2023 – Jan 2026; all 840 active, 35 of them with corrected wording or options) covering Mathematical Physics, Classical Mechanics, Electromagnetic Theory, Quantum Mechanics, Thermodynamics & Statistical Physics, Electronics, Solid State, Atomic & Molecular, Nuclear & Particle Physics, Optics and Experimental Methods with verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ഫിസിക്സ് മുൻവർഷ ചോദ്യങ്ങളും പരിശോധിച്ച ഉത്തരങ്ങളും വിശദീകരണങ്ങളും (840 സജീവ ചോദ്യങ്ങൾ; 35 എണ്ണത്തിൽ അച്ചടിച്ച ചോദ്യമോ option-ഓ തിരുത്തി)."
+      }
+    },
+    {
+      "id": "set-p2-chemistry-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-chemistry-pyq.json",
+      "version": "1.0.0",
+      "sizeKB": 2067,
+      "title": {
+        "en": "Kerala SET Paper II — Chemistry (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — കെമിസ്ട്രി (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "840 Kerala SET Paper II Chemistry questions from 7 sessions (Jan 2023 – Jan 2026) with structures and reaction schemes as figures, verified answers and explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II കെമിസ്ട്രി ചോദ്യങ്ങൾ: structures, reaction ചിത്രങ്ങൾ, പരിശോധിച്ച ഉത്തരങ്ങൾ, വിശദീകരണങ്ങൾ."
       }
     },
     {

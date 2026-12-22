@@ -173,6 +173,8 @@ export async function ensureStudiedPacksLoaded(state) {
     else if (up.startsWith('SET-ENG')) neededPackIds.add('set-p2-english-pyq');
     else if (up.startsWith('SET-HIS')) neededPackIds.add('set-p2-history-pyq');
     else if (up.startsWith('SET-MATH')) neededPackIds.add('set-p2-mathematics-pyq');
+    else if (up.startsWith('SET-CHE')) neededPackIds.add('set-p2-chemistry-pyq');
+    else if (up.startsWith('SET-PHY')) neededPackIds.add('set-p2-physics-pyq');
     else if (up.startsWith('SET-POL')) neededPackIds.add('set-p2-political-science-pyq');
     else if (up.startsWith('SET-SOC')) neededPackIds.add('set-p2-sociology-pyq');
     else if (up.startsWith('SET-ZOO')) neededPackIds.add('set-p2-zoology-pyq');
@@ -325,6 +327,15 @@ export function selectQuestions(pool, count, seenMap = {}, { progressive = true,
 }
 
 /**
+ * Figures (chemical structures, diagrams) are optional and embedded in the pack as
+ * data URIs, so they work offline with the pack. Anything else is ignored.
+ */
+export function figureHTML(src, alt) {
+  if (typeof src !== 'string' || !/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) return '';
+  return `<img class="q-figure" src="${src}" alt="${alt}">`;
+}
+
+/**
  * Prepare a question instance for rendering in a session, preserving option order across language switches.
  */
 export function buildQuizItem(q, lang, fixedOrder = null, allowShuffle = true) {
@@ -351,6 +362,7 @@ export function buildQuizItem(q, lang, fixedOrder = null, allowShuffle = true) {
     letter: LETTERS[displayIdx],
     origIdx,
     text: String(content.options[origIdx]),
+    image: q.images?.options?.[origIdx] || '',
     correct: origIdx === correctIdx,
   }));
 
@@ -361,6 +373,7 @@ export function buildQuizItem(q, lang, fixedOrder = null, allowShuffle = true) {
     availableLanguages: avail,
     order,
     question: content.question,
+    image: q.images?.question || '',
     options,
     hint: content.hint || '',
     explanation: content.explanation || '',

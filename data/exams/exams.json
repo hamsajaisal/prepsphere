@@ -17,10 +17,27 @@
         "ml": "പൊതുവായ ഒബ്ജക്ടീവ് പരീക്ഷകൾ (LDC, LGS, ഡിഗ്രി ലെവൽ, KAS പ്രിലിംസ്) — +1 മാർക്ക്, -1/3 നെഗറ്റീവ് മാർക്ക്."
       },
       "permittedLanguages": ["en", "ml"],
+      "levels": [
+        { "paperId": "level-10", "name": { "en": "10th Level", "ml": "10th ലെവൽ" } },
+        { "paperId": "general-100", "name": { "en": "Degree Level", "ml": "ഡിഗ്രി ലെവൽ" } }
+      ],
       "papers": [
         {
+          "id": "level-10",
+          "name": { "en": "10th Level Paper (LGS / LDC)", "ml": "10th ലെവൽ പേപ്പർ (LGS / LDC)" },
+          "totalQuestions": 100,
+          "durationMinutes": 90,
+          "maxMarks": 100,
+          "marksCorrect": 1,
+          "negativeMark": 0.3333333333,
+          "negativeMarkLabel": { "en": "-1/3 (0.33) per wrong answer", "ml": "ഓരോ തെറ്റിനും -1/3 (0.33) മാർക്ക്" },
+          "unansweredMark": 0,
+          "permittedLanguages": ["ml"],
+          "extendedTimePerHourMinutes": 20
+        },
+        {
           "id": "general-100",
-          "name": { "en": "General Objective Paper (LDC / Degree Level)", "ml": "പൊതു ഒബ്ജക്ടീവ് പേപ്പർ (LDC / ഡിഗ്രി ലെവൽ)" },
+          "name": { "en": "Degree Level — Objective Paper", "ml": "ഡിഗ്രി ലെവൽ — ഒബ്ജക്ടീവ് പേപ്പർ" },
           "totalQuestions": 100,
           "durationMinutes": 75,
           "maxMarks": 100,
@@ -33,7 +50,7 @@
         },
         {
           "id": "general-90min",
-          "name": { "en": "90-Minute Objective Paper (e.g. KAS Prelims)", "ml": "90 മിനിറ്റ് ഒബ്ജക്ടീവ് പേപ്പർ (ഉദാ: KAS പ്രിലിംസ്)" },
+          "name": { "en": "Degree Level — 90-Minute Paper (e.g. KAS Prelims)", "ml": "ഡിഗ്രി ലെവൽ — 90 മിനിറ്റ് പേപ്പർ (ഉദാ: KAS പ്രിലിംസ്)" },
           "totalQuestions": 100,
           "durationMinutes": 90,
           "maxMarks": 100,

@@ -5,7 +5,7 @@
 // - Never interrupts an active exam/quiz: waits for client message { type: 'APPLY_UPDATE' }
 //   before activating a new version.
 
-const APP_VERSION = 'prepsphere-v1.23.0';
+const APP_VERSION = 'prepsphere-v1.24.0';
 const SHELL_CACHE = `${APP_VERSION}:shell`;
 const PACK_CACHE = 'prepsphere-packs-v1';
 

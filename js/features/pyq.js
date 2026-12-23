@@ -22,6 +22,8 @@ export async function renderPyqView(container, { navigate }) {
   let selectedSession = 'all';
   // '' = Paper I. Exams with subject-wise papers (Kerala SET) load one Paper II subject at a time.
   let selectedSubjectId = '';
+  // Exams with "levels" (Kerala PSC: 10th / Degree) show one level at a time.
+  let selectedLevelId = '';
   let loadToken = 0;
 
   container.innerHTML = `<section class="card"><p>${escapeHTML(t('loadingQuestions'))}</p></section>`;
@@ -81,9 +83,23 @@ export async function renderPyqView(container, { navigate }) {
 
   const isSubjectWise = (exam) => Boolean(exam?.papers.some((p) => p.subjectWise));
 
+  const subjectLabel = subjectField.querySelector('label');
+
   function syncSubjectControl() {
     const exam = getExamById(selectedExamId);
-    subjectField.classList.toggle('hidden', !isSubjectWise(exam));
+    const levels = exam?.levels || [];
+    subjectField.classList.toggle('hidden', !isSubjectWise(exam) && !levels.length);
+    subjectLabel.textContent = levels.length
+      ? pick({ en: 'Level', ml: 'ലെവൽ' })
+      : pick({ en: 'Paper / Subject', ml: 'പേപ്പർ / വിഷയം' });
+    if (levels.length) {
+      if (!levels.some((l) => l.paperId === selectedLevelId)) selectedLevelId = levels[0].paperId;
+      subjectSel.innerHTML = levels
+        .map((l) => `<option value="${l.paperId}">${escapeHTML(pick(l.name))}</option>`)
+        .join('');
+      subjectSel.value = selectedLevelId;
+      return;
+    }
     if (!isSubjectWise(exam)) {
       subjectSel.innerHTML = '';
       return;
@@ -102,7 +118,9 @@ export async function renderPyqView(container, { navigate }) {
   // PYQs for the current exam (and, for subject-wise exams, the chosen paper/subject only).
   function getPyqs(year = null) {
     const list = filterQuestions({ examId: selectedExamId, pyqOnly: true, year });
-    if (!isSubjectWise(getExamById(selectedExamId))) return list;
+    const exam = getExamById(selectedExamId);
+    if (exam?.levels) return list.filter((q) => q.papers.includes(selectedLevelId));
+    if (!isSubjectWise(exam)) return list;
     return list.filter((q) =>
       selectedSubjectId ? q.subject === selectedSubjectId : !String(q.subject).startsWith('set-p2-'));
   }
@@ -199,7 +217,7 @@ export async function renderPyqView(container, { navigate }) {
     if (origBtn) {
       origBtn.addEventListener('click', () => {
         const qLang = getState().settings.preferredQuestionLang || 'en';
-        const paper = currentExam.papers[0];
+        const paper = currentExam.papers.find((p) => p.id === selectedLevelId) || currentExam.papers[0];
         const picked = selectQuestions(currentFiltered, currentFiltered.length, getState().seen, { originalOrder: true });
         const items = picked.map((q) => buildQuizItem(q, qLang, null, false));
         const mins = Math.max(5, Math.round((paper.durationMinutes * items.length) / paper.totalQuestions));
@@ -227,7 +245,8 @@ export async function renderPyqView(container, { navigate }) {
   });
 
   subjectSel.addEventListener('change', (e) => {
-    selectedSubjectId = e.target.value;
+    if (getExamById(selectedExamId)?.levels) selectedLevelId = e.target.value;
+    else selectedSubjectId = e.target.value;
     selectedYear = 'all';
     selectedSession = 'all';
     reload();

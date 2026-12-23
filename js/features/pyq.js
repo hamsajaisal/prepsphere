@@ -9,6 +9,7 @@ import {
   buildQuizItem,
   ensureExamPacksLoaded,
   hasOfflineMissingForExam,
+  questionBank,
 } from '../core/questions.js';
 import { getState } from '../core/storage.js';
 import { escapeHTML } from '../core/a11y.js';
@@ -19,9 +20,12 @@ export async function renderPyqView(container, { navigate }) {
   let selectedExamId = getState().settings.preferredExam || exams[0]?.id;
   let selectedYear = 'all';
   let selectedSession = 'all';
+  // '' = Paper I. Exams with subject-wise papers (Kerala SET) load one Paper II subject at a time.
+  let selectedSubjectId = '';
+  let loadToken = 0;
 
   container.innerHTML = `<section class="card"><p>${escapeHTML(t('loadingQuestions'))}</p></section>`;
-  await ensureExamPacksLoaded(selectedExamId, { includeAllPaper2: selectedExamId === 'kerala-set' });
+  await ensureExamPacksLoaded(selectedExamId, { subjectId: selectedSubjectId });
 
   container.innerHTML = `
     <section class="card stack" aria-labelledby="pyq-heading">
@@ -38,6 +42,11 @@ export async function renderPyqView(container, { navigate }) {
               .map((ex) => `<option value="${ex.id}" ${ex.id === selectedExamId ? 'selected' : ''}>${escapeHTML(pick(ex.name))}</option>`)
               .join('')}
           </select>
+        </div>
+
+        <div class="field hidden" id="pyq-subject-field">
+          <label for="pyq-subject">${escapeHTML(pick({ en: 'Paper / Subject', ml: 'പേപ്പർ / വിഷയം' }))}</label>
+          <select id="pyq-subject" class="select"></select>
         </div>
 
         <div class="field">
@@ -64,14 +73,57 @@ export async function renderPyqView(container, { navigate }) {
   const sessField = container.querySelector('#pyq-session-field');
   const sessSel = container.querySelector('#pyq-session');
   const resultsEl = container.querySelector('#pyq-results');
+  const subjectField = container.querySelector('#pyq-subject-field');
+  const subjectSel = container.querySelector('#pyq-subject');
 
   let currentExam = null;
   let currentFiltered = [];
 
+  const isSubjectWise = (exam) => Boolean(exam?.papers.some((p) => p.subjectWise));
+
+  function syncSubjectControl() {
+    const exam = getExamById(selectedExamId);
+    subjectField.classList.toggle('hidden', !isSubjectWise(exam));
+    if (!isSubjectWise(exam)) {
+      subjectSel.innerHTML = '';
+      return;
+    }
+    const packs = questionBank.manifest?.packs || [];
+    const subjects = exam.subjects.filter(
+      (s) => s.id.startsWith('set-p2-') && packs.some((p) => p.examId === exam.id && p.id.startsWith(s.id))
+    );
+    subjectSel.innerHTML = [
+      `<option value="">${escapeHTML(pick(exam.papers[0].name))}</option>`,
+      ...subjects.map((s) => `<option value="${s.id}">${escapeHTML(pick(s.name))}</option>`),
+    ].join('');
+    subjectSel.value = selectedSubjectId;
+  }
+
+  // PYQs for the current exam (and, for subject-wise exams, the chosen paper/subject only).
+  function getPyqs(year = null) {
+    const list = filterQuestions({ examId: selectedExamId, pyqOnly: true, year });
+    if (!isSubjectWise(getExamById(selectedExamId))) return list;
+    return list.filter((q) =>
+      selectedSubjectId ? q.subject === selectedSubjectId : !String(q.subject).startsWith('set-p2-'));
+  }
+
+  async function reload() {
+    const token = ++loadToken;
+    const busy = [subjectSel, yearSel, sessSel];
+    busy.forEach((el) => { el.disabled = true; });
+    currentFiltered = [];
+    resultsEl.innerHTML = `<div class="alert alert-info">${escapeHTML(t('loadingQuestions'))}</div>`;
+    await ensureExamPacksLoaded(selectedExamId, { subjectId: selectedSubjectId });
+    if (token !== loadToken) return; // a newer selection is already loading
+    busy.forEach((el) => { el.disabled = false; });
+    syncSubjectControl();
+    syncDependentControls({ updateYears: true, updateSessions: true });
+  }
+
   function syncDependentControls({ updateYears = true, updateSessions = true } = {}) {
     const exam = getExamById(selectedExamId);
     currentExam = exam;
-    const allPyqs = filterQuestions({ examId: selectedExamId, pyqOnly: true });
+    const allPyqs = getPyqs();
     const years = [...new Set(allPyqs.map((q) => q.year).filter(Boolean))].sort((a, b) => b - a);
 
     if (updateYears) {
@@ -82,7 +134,7 @@ export async function renderPyqView(container, { navigate }) {
       yearSel.value = String(selectedYear);
     }
 
-    const yearFiltered = filterQuestions({ examId: selectedExamId, pyqOnly: true, year: selectedYear });
+    const yearFiltered = getPyqs(selectedYear);
     const sessions = [...new Set(yearFiltered.map((q) => q.session).filter(Boolean))];
     if (selectedSession !== 'all' && !sessions.includes(selectedSession)) selectedSession = 'all';
 
@@ -108,7 +160,7 @@ export async function renderPyqView(container, { navigate }) {
       : yearFiltered.filter((q) => q.session === selectedSession);
     currentFiltered = filtered;
 
-    const offlineMissing = filtered.length === 0 && hasOfflineMissingForExam(selectedExamId, { includeAllPaper2: selectedExamId === 'kerala-set' });
+    const offlineMissing = filtered.length === 0 && hasOfflineMissingForExam(selectedExamId, { subjectId: selectedSubjectId });
     resultsEl.innerHTML = filtered.length === 0
       ? `
         <div class="alert ${offlineMissing ? 'alert-warning' : 'alert-info'}">
@@ -165,13 +217,20 @@ export async function renderPyqView(container, { navigate }) {
     }
   }
 
-  examSel.addEventListener('change', async (e) => {
+  examSel.addEventListener('change', (e) => {
     selectedExamId = e.target.value;
+    selectedSubjectId = '';
     selectedYear = 'all';
     selectedSession = 'all';
-    resultsEl.innerHTML = `<div class="alert alert-info">${escapeHTML(t('loadingQuestions'))}</div>`;
-    await ensureExamPacksLoaded(selectedExamId, { includeAllPaper2: selectedExamId === 'kerala-set' });
-    syncDependentControls({ updateYears: true, updateSessions: true });
+    subjectField.classList.add('hidden');
+    reload();
+  });
+
+  subjectSel.addEventListener('change', (e) => {
+    selectedSubjectId = e.target.value;
+    selectedYear = 'all';
+    selectedSession = 'all';
+    reload();
   });
 
   yearSel.addEventListener('change', (e) => {
@@ -187,5 +246,6 @@ export async function renderPyqView(container, { navigate }) {
 
   container.querySelector('#pyq-back-btn').addEventListener('click', () => navigate('home'));
 
+  syncSubjectControl();
   syncDependentControls({ updateYears: true, updateSessions: true });
 }

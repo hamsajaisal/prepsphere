@@ -245,7 +245,10 @@
         { "id": "set-p2-physics", "name": { "en": "Paper II — Physics", "ml": "പേപ്പർ II — ഫിസിക്സ് (Physics)" }, "permittedLanguages": ["en"] },
         { "id": "set-p2-chemistry", "name": { "en": "Paper II — Chemistry", "ml": "പേപ്പർ II — കെമിസ്ട്രി (Chemistry)" }, "permittedLanguages": ["en"] },
         { "id": "set-p2-geography", "name": { "en": "Paper II — Geography", "ml": "പേപ്പർ II — ജ്യോഗ്രഫി (Geography)" }, "permittedLanguages": ["en"] },
-        { "id": "set-p2-psychology", "name": { "en": "Paper II — Psychology", "ml": "പേപ്പർ II — സൈക്കോളജി (Psychology)" }, "permittedLanguages": ["en"] }
+        { "id": "set-p2-psychology", "name": { "en": "Paper II — Psychology", "ml": "പേപ്പർ II — സൈക്കോളജി (Psychology)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-social-work", "name": { "en": "Paper II — Social Work", "ml": "പേപ്പർ II — സോഷ്യൽ വർക്ക് (Social Work)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-home-science", "name": { "en": "Paper II — Home Science", "ml": "പേപ്പർ II — ഹോം സയൻസ് (Home Science)" }, "permittedLanguages": ["en"] },
+        { "id": "set-p2-journalism", "name": { "en": "Paper II — Journalism", "ml": "പേപ്പർ II — ജേണലിസം (Journalism)" }, "permittedLanguages": ["en"] }
       ]
     },
     {

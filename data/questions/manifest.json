@@ -307,6 +307,54 @@
       }
     },
     {
+      "id": "set-p2-social-work-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-social-work-pyq.json",
+      "questionCount": 840,
+      "version": "1.0.0",
+      "sizeKB": 978,
+      "title": {
+        "en": "Kerala SET Paper II — Social Work (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — സോഷ്യൽ വർക്ക് (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "840 Kerala SET Paper II Social Work questions from 7 sessions (Jan 2023 – Jan 2026) with answers and short explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II സോഷ്യൽ വർക്ക് ചോദ്യങ്ങൾ: ഉത്തരങ്ങളും ചെറു വിശദീകരണങ്ങളും."
+      }
+    },
+    {
+      "id": "set-p2-home-science-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-home-science-pyq.json",
+      "questionCount": 840,
+      "version": "1.0.0",
+      "sizeKB": 893,
+      "title": {
+        "en": "Kerala SET Paper II — Home Science (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ഹോം സയൻസ് (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "840 Kerala SET Paper II Home Science questions from 7 sessions (Jan 2023 – Jan 2026) with answers and short explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ഹോം സയൻസ് ചോദ്യങ്ങൾ: ഉത്തരങ്ങളും ചെറു വിശദീകരണങ്ങളും."
+      }
+    },
+    {
+      "id": "set-p2-journalism-pyq",
+      "examId": "kerala-set",
+      "file": "set-p2-journalism-pyq.json",
+      "questionCount": 840,
+      "version": "1.0.0",
+      "sizeKB": 881,
+      "title": {
+        "en": "Kerala SET Paper II — Journalism (7 Sessions PYQ Collection, 2023–2026, 840 Qs)",
+        "ml": "കേരള SET പേപ്പർ II — ജേണലിസം (7 സെഷൻ മുൻവർഷ ചോദ്യശേഖരം, 2023–2026, 840 ചോദ്യങ്ങൾ)"
+      },
+      "description": {
+        "en": "840 Kerala SET Paper II Journalism questions from 7 sessions (Jan 2023 – Jan 2026) with answers and short explanations.",
+        "ml": "2023 ജനുവരി മുതൽ 2026 ജനുവരി വരെയുള്ള 7 സെഷനുകളിലെ 840 കേരള SET പേപ്പർ II ജേണലിസം ചോദ്യങ്ങൾ: ഉത്തരങ്ങളും ചെറു വിശദീകരണങ്ങളും."
+      }
+    },
+    {
       "id": "ugc-net-paper1",
       "examId": "ugc-net",
       "file": "ugc-net-paper1.json",

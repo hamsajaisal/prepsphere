@@ -403,6 +403,22 @@
       }
     },
     {
+      "id": "ugc-net-2025-dec-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2025-dec-pyq-collection.json",
+      "questionCount": 545,
+      "version": "1.0.0",
+      "sizeKB": 678,
+      "title": {
+        "en": "UGC NET Paper I — 11 Shifts PYQ Collection (December 2025 Cycle)",
+        "ml": "UGC NET പേപ്പർ I — 11 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (December 2025)"
+      },
+      "description": {
+        "en": "545 questions from 11 shifts of the December 2025 cycle (31 December 2025 – 7 January 2026), with explanations. 1 question dropped by NTA and 4 with printing errors are left out; 3 answers are verified answers that differ from the provisional key.",
+        "ml": "December 2025 cycle-ലെ 11 ഷിഫ്റ്റുകളിൽ നിന്ന് 545 ചോദ്യങ്ങൾ, explanations സഹിതം. NTA ഒഴിവാക്കിയ 1 ചോദ്യവും printing പിഴവുള്ള 4 ചോദ്യങ്ങളും ഉൾപ്പെടുത്തിയിട്ടില്ല; 3 ഉത്തരങ്ങൾ provisional key-യിൽ നിന്ന് വ്യത്യസ്തമായ verified answers ആണ്."
+      }
+    },
+    {
       "id": "ugc-net-2026-june-pyq-collection",
       "examId": "ugc-net",
       "file": "ugc-net-2026-june-pyq-collection.json",

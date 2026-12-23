@@ -451,6 +451,38 @@
       }
     },
     {
+      "id": "ugc-net-2023-june-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2023-june-pyq-collection.json",
+      "questionCount": 884,
+      "version": "1.0.0",
+      "sizeKB": 1078,
+      "title": {
+        "en": "UGC NET Paper I — 18 Shifts PYQ Collection (June 2023 Cycle)",
+        "ml": "UGC NET പേപ്പർ I — 18 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (June 2023)"
+      },
+      "description": {
+        "en": "884 questions from 18 shifts of the June 2023 cycle (13–22 June 2023), with explanations. 16 questions dropped by NTA or without a correct option are left out.",
+        "ml": "June 2023 cycle-ലെ 18 ഷിഫ്റ്റുകളിൽ നിന്ന് 884 ചോദ്യങ്ങൾ, explanations സഹിതം. NTA ഒഴിവാക്കിയതോ ശരിയായ option ഇല്ലാത്തതോ ആയ 16 ചോദ്യങ്ങൾ ഉൾപ്പെടുത്തിയിട്ടില്ല."
+      }
+    },
+    {
+      "id": "ugc-net-2023-feb-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2023-feb-pyq-collection.json",
+      "questionCount": 1098,
+      "version": "1.0.0",
+      "sizeKB": 1338,
+      "title": {
+        "en": "UGC NET Paper I — 22 Shifts PYQ Collection (February–March 2023 Cycle)",
+        "ml": "UGC NET പേപ്പർ I — 22 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (February–March 2023)"
+      },
+      "description": {
+        "en": "1098 questions from 22 shifts of the February–March 2023 cycle (21 February – 15 March 2023), with explanations. 2 questions that cannot be shown correctly (no correct option or misprinted options) are left out.",
+        "ml": "February–March 2023 cycle-ലെ 22 ഷിഫ്റ്റുകളിൽ നിന്ന് 1098 ചോദ്യങ്ങൾ, explanations സഹിതം. ശരിയായ option ഇല്ലാത്തതോ options തെറ്റായി അച്ചടിച്ചതോ ആയ 2 ചോദ്യങ്ങൾ ഉൾപ്പെടുത്തിയിട്ടില്ല."
+      }
+    },
+    {
       "id": "ugc-net-2025-dec-pyq-collection",
       "examId": "ugc-net",
       "file": "ugc-net-2025-dec-pyq-collection.json",

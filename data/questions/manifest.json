@@ -403,6 +403,54 @@
       }
     },
     {
+      "id": "ugc-net-2024-dec-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2024-dec-pyq-collection.json",
+      "questionCount": 788,
+      "version": "1.0.0",
+      "sizeKB": 902,
+      "title": {
+        "en": "UGC NET Paper I — 16 Shifts PYQ Collection (December 2024 Cycle)",
+        "ml": "UGC NET പേപ്പർ I — 16 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (December 2024)"
+      },
+      "description": {
+        "en": "788 questions from 16 shifts of the December 2024 cycle (3–27 January 2025), with explanations. 12 questions dropped by NTA are left out.",
+        "ml": "December 2024 cycle-ലെ 16 ഷിഫ്റ്റുകളിൽ നിന്ന് 788 ചോദ്യങ്ങൾ, explanations സഹിതം. NTA ഒഴിവാക്കിയ 12 ചോദ്യങ്ങൾ ഉൾപ്പെടുത്തിയിട്ടില്ല."
+      }
+    },
+    {
+      "id": "ugc-net-2024-june-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2024-june-pyq-collection.json",
+      "questionCount": 1029,
+      "version": "1.0.0",
+      "sizeKB": 1210,
+      "title": {
+        "en": "UGC NET Paper I — 21 Shifts PYQ Collection (June 2024 Cycle)",
+        "ml": "UGC NET പേപ്പർ I — 21 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (June 2024)"
+      },
+      "description": {
+        "en": "1029 questions from 21 shifts of the June 2024 cycle re-exam (21 August – 5 September 2024), with explanations. 21 questions dropped by NTA are left out.",
+        "ml": "June 2024 cycle re-exam-ലെ 21 ഷിഫ്റ്റുകളിൽ നിന്ന് 1029 ചോദ്യങ്ങൾ, explanations സഹിതം. NTA ഒഴിവാക്കിയ 21 ചോദ്യങ്ങൾ ഉൾപ്പെടുത്തിയിട്ടില്ല."
+      }
+    },
+    {
+      "id": "ugc-net-2023-dec-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2023-dec-pyq-collection.json",
+      "questionCount": 697,
+      "version": "1.0.0",
+      "sizeKB": 860,
+      "title": {
+        "en": "UGC NET Paper I — 14 Shifts PYQ Collection (December 2023 Cycle)",
+        "ml": "UGC NET പേപ്പർ I — 14 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (December 2023)"
+      },
+      "description": {
+        "en": "697 questions from 14 shifts of the December 2023 cycle (6–14 December 2023), with explanations. 3 questions dropped by NTA are left out.",
+        "ml": "December 2023 cycle-ലെ 14 ഷിഫ്റ്റുകളിൽ നിന്ന് 697 ചോദ്യങ്ങൾ, explanations സഹിതം. NTA ഒഴിവാക്കിയ 3 ചോദ്യങ്ങൾ ഉൾപ്പെടുത്തിയിട്ടില്ല."
+      }
+    },
+    {
       "id": "ugc-net-2025-dec-pyq-collection",
       "examId": "ugc-net",
       "file": "ugc-net-2025-dec-pyq-collection.json",

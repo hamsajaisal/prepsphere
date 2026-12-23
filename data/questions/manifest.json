@@ -403,6 +403,22 @@
       }
     },
     {
+      "id": "ugc-net-2026-june-pyq-collection",
+      "examId": "ugc-net",
+      "file": "ugc-net-2026-june-pyq-collection.json",
+      "questionCount": 744,
+      "version": "1.0.0",
+      "sizeKB": 920,
+      "title": {
+        "en": "UGC NET Paper I — 15 Shifts PYQ Collection (June 2026 Cycle)",
+        "ml": "UGC NET പേപ്പർ I — 15 ഷിഫ്റ്റ് മുൻവർഷ ചോദ്യശേഖരം (June 2026)"
+      },
+      "description": {
+        "en": "744 questions from 15 shifts of the June 2026 cycle (22 June – 10 September 2026), with explanations. 5 questions dropped by NTA and 1 with no correct option are left out; 4 answers are verified answers that differ from the provisional key.",
+        "ml": "June 2026 cycle-ലെ 15 ഷിഫ്റ്റുകളിൽ നിന്ന് 744 ചോദ്യങ്ങൾ, explanations സഹിതം. NTA ഒഴിവാക്കിയ 5 ചോദ്യങ്ങളും ശരിയായ option ഇല്ലാത്ത 1 ചോദ്യവും ഉൾപ്പെടുത്തിയിട്ടില്ല; 4 ഉത്തരങ്ങൾ provisional key-യിൽ നിന്ന് വ്യത്യസ്തമായ verified answers ആണ്."
+      }
+    },
+    {
       "id": "set-p2-malayalam-pyq",
       "examId": "kerala-set",
       "file": "set-p2-malayalam-pyq.json",
